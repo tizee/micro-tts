@@ -60,6 +60,9 @@ rebuild them and the web package after a change to a model or to the dictionary.
 - Loops over numbers belong in `runtime/engine`, which is built for speed. All other code is built for size.
 - The `web` profile has no link-time optimization on purpose: with it, sound took four times as long as without.
 - Entry points of the engine that do much work need `#[inline(never)]`, or they are compiled for size inside the caller.
+- `engine.js` is the only file that knows the functions of `tomorin.wasm`. `worker.js` uses it, and so do apps with an own player. A change of
+  what it returns needs a new version and a line in `engine.d.ts`.
+- The app Bao keeps copies of `tomorin.wasm` and `engine.js`. After a build, `just voice` in its repository takes them over.
 - `Voice.speak()` must work with text that arrives in pieces of any size. `runtime/src/stream.rs` has the rules for cuts.
 - Test in a real browser and with Vite, in development and after a build. Worker and `.wasm` paths break there first.
 

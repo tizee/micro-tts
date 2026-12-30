@@ -5,10 +5,10 @@ This file is all that a person or a coding agent needs to add the voice to an ap
 
 ## Install
 
-Copy `tomorin-0.1.0.tgz` into your project, so that the install also works on other machines:
+Copy `tomorin-0.2.0.tgz` into your project, so that the install also works on other machines:
 
 ```sh
-npm install ./vendor/tomorin-0.1.0.tgz
+npm install ./vendor/tomorin-0.2.0.tgz
 ```
 
 Do not link the source folder: the Vite development server refuses files outside the project (HTTP 403).
@@ -49,6 +49,8 @@ export async function speakReply(voice, reply) {
 
 ## API
 
+This is the player. For an own player see [Make sound without the player](#make-sound-without-the-player).
+
 | Call | Effect |
 |---|---|
 | `await Voice.load()` | Fetches and unpacks the voice. Keep one per page: it holds a worker and about 13 MB |
@@ -62,6 +64,38 @@ export async function speakReply(voice, reply) {
 | `voice.close()` | Frees everything. This voice cannot speak again |
 
 Types are in `tomorin.d.ts`.
+
+## Make sound without the player
+
+`tomorin/engine` has no download, no worker and no player. Use it when the app stores `tomorin.wasm` itself, or wants a
+file for an `<audio>` element, which also plays on a locked phone. It blocks while it speaks, so call it in a worker:
+
+```js
+import { open, RATE } from 'tomorin/engine'
+
+const voice = await open(bytes) // The bytes of tomorin.wasm.
+voice.clear()
+voice.write(text)
+voice.end()
+for (let piece; (piece = voice.next()); ) samples.push(piece.sound) // Float32Array, RATE samples for each second.
+```
+
+| Call | Effect |
+|---|---|
+| `await open(bytes)` | Unpacks the voice. Keep one: it holds about 13 MB |
+| `voice.write(text)`, `voice.end()` | As above. Without `end()` the last sentence may stay silent |
+| `voice.next(speed)` | Says the next piece: `{ sound, skipped }`. Undefined when no piece is ready |
+| `voice.clear()` | Forgets all text, before a new reading |
+
+What an app learned that plays the sound with an `<audio>` element:
+
+- **Make one WAV file of all pieces.** The player of the system then holds, goes back and changes the speed with the same pitch.
+  17 minutes of speech took 4.5 seconds on an M5.
+- **Safari lets a player begin only in a tap**, and the sound is not ready then. Play a short silent file with `loop = true` in the
+  tap, and give the same element the real file later. Without `loop` the silence ends too early.
+- **To know which sentence is heard**, write one sentence after the other, take all pieces after each, and add up the samples. The
+  sound stays the same.
+- **Wait between two pieces** (`setTimeout`), so that the worker hears a wish to stop.
 
 ## What to send
 
@@ -79,7 +113,10 @@ Send the words that a person should hear, in the order in which they are shown.
 - The import is safe on a server, but `Voice.load()` needs a browser. In Next.js, call it in an effect or an event handler.
 - A Content-Security-Policy needs `script-src 'self' 'wasm-unsafe-eval'`, and `worker-src 'self'` if workers are limited.
 - The browser needs WebAssembly SIMD.
-- Tested in Chrome and in the WebKit build of Playwright. Not tested in Safari itself or on phones, so try those by hand.
+- `Voice` was tested in Chrome and in the WebKit build of Playwright, not in Safari itself or on phones.
+- `tomorin/engine` with an `<audio>` element was also heard on a real iPhone, in an app on the home screen (2026-12-30): pleasant, quick
+  to begin, goes on when the phone is locked, and can be held there. With the silent switch on there is no sound.
+- A worker that begins from a `blob:` needs `worker-src blob:`, and a WAV file in memory needs `media-src blob:`.
 
 ## Check the integration
 

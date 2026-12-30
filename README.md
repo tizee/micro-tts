@@ -26,6 +26,9 @@ speech.end()
 await speech.done
 ```
 
+For a file instead of a player, for example for an `<audio>` element that goes on when the phone is locked, use `tomorin/engine`.
+It takes the bytes of `tomorin.wasm` and gives samples.
+
 [runtime/web/README.md](runtime/web/README.md) has the whole guide, and `runtime/web/demo.html` is a demo.
 
 ## Use it on the command line
@@ -85,7 +88,7 @@ Whisper read public test sentences back. Its own mistakes count too, so the numb
 
 - English has a slight accent, and English words inside Mandarin are the least clear part.
 - Characters outside the national standard table have no reading. This includes most traditional characters.
-- Not tested in Safari itself or on phones.
+- The player of the web package was not tested in Safari itself or on phones. The engine without it was heard on an iPhone.
 
 ## Sources
 
