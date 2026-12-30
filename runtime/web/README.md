@@ -96,6 +96,10 @@ What an app learned that plays the sound with an `<audio>` element:
 - **To know which sentence is heard**, write one sentence after the other, take all pieces after each, and add up the samples. The
   sound stays the same.
 - **Wait between two pieces** (`setTimeout`), so that the worker hears a wish to stop.
+- **Limit the memory.** Sound takes 2.9 MB for each minute, so free a file when it was heard, and write a long one to the device
+  (`createSyncAccessHandle` in the worker) instead of collecting it.
+- **Limit one sentence** to about 100 characters. The engine starts with 9 MB, but one sentence of 400 characters without a mark took
+  79 MB, and WebAssembly never gives memory back. End the worker when it has nothing to do; a new one starts in some 40 ms.
 
 ## What to send
 
