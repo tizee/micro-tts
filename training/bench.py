@@ -1,7 +1,7 @@
 """Score folders of speech with one fixed ruler. Each folder holds NAME.wav and NAME.txt.
 
-.cache/chotu/venv/bin/python bench.py mos FOLDER...     UTMOS, only comparable for the same voice and text
-.cache/mlx/bin/python bench.py read FOLDER...           pronunciation error rate by Whisper read-back
+.cache/chotu/venv/bin/python training/bench.py mos FOLDER...     UTMOS, only comparable for the same voice and text
+.cache/mlx/bin/python training/bench.py read FOLDER...           pronunciation error rate by Whisper read-back
 """
 
 import re

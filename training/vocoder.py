@@ -1,7 +1,7 @@
 """Train a sub-1 MB single-speaker vocoder on the dry recording and teacher speech.
 
-.venv/bin/python vocoder.py train --minutes 480 --init runs/vocoder/v1/float.pt
-.venv/bin/python vocoder.py render runs/rvc/zero/06.wav ...
+.venv/bin/python training/vocoder.py train --minutes 480 --init runs/vocoder/v1/float.pt
+.venv/bin/python training/vocoder.py render runs/rvc/zero/06.wav ...
 
 Mel + F0 go in, a complex spectrum comes out. The network predicts phase, which
 WORLD and the hand-written pulse source got audibly wrong.
@@ -20,14 +20,16 @@ from torch.nn import functional as F
 from torch.nn.utils.parametrizations import weight_norm
 
 import pack
+from rmvpe import pitch, pitch_session
 
 RATE, HOP, FFT, MELS, HARMONICS = 24000, 240, 960, 80, 32
 OUT = Path('runs/vocoder')
 DRY = Path('audio-data/tomorin-dry.wav')
 CORPUS = Path('runs/corpus')
 CHECKPOINT = OUT / 'float.pt'
-MODEL = OUT / 'tomorin.bin'
-HELD_OUT = [(783.73, 791.08), (955.04, 964.27)]  # Seconds, as in voice.py.
+MODEL = OUT / 'tomorin.bin'  # What training writes.
+VOICE = Path('voice/vocoder.bin')  # The one in use. Replace it only after the listener agreed.
+HELD_OUT = [(783.73, 791.08), (955.04, 964.27)]  # Seconds, as in experiments/voice.py.
 SPEECH_CHECK = 20  # Teacher clips kept out of training.
 CROP = 51  # Frames, giving exactly half a second of audio.
 
@@ -46,17 +48,8 @@ def log_mel(x, fft=FFT, hop=HOP, mels=MELS):
     return torch.log((mel_bank(fft, mels, x.device) @ stft(x, fft, hop).abs()).clamp_min(1e-5))
 
 
-def pitch_session():
-    # Imported here so that training from cached features needs no RVC files.
-    import onnxruntime as ort
-
-    from rvc_compare import ASSETS
-    return ort.InferenceSession(str(ASSETS / 'rmvpe.onnx'), providers=['CPUExecutionProvider'])
-
-
 def analyze(path, session, level=None):
     """Return 24 kHz audio, log mel and F0 on a shared 10 ms frame clock."""
-    from rvc_compare import pitch
     x, rate = sf.read(path, dtype='float32', always_2d=True)
     x = x.mean(axis=1)
     if len(x) < rate or not np.isfinite(x).all() or not x.any():
@@ -293,12 +286,12 @@ def export(net, path=None):
 
 
 def load_int8(net=None, path=None):
-    return pack.restore(net or Vocoder(), *pack.read(path or MODEL))
+    return pack.restore(net or Vocoder(), *pack.read(path or VOICE))
 
 
 @torch.inference_mode()
-def render(paths):
-    net = load_int8()
+def render(paths, model):
+    net = load_int8(path=model)
     dry, _, _ = torch.load(OUT / 'dry.pt', weights_only=True)
     level = dry.square().mean().sqrt().item()
     session = pitch_session()
@@ -325,12 +318,14 @@ def main():
     command = sub.add_parser('train')
     command.add_argument('--minutes', type=float, required=True)
     command.add_argument('--init', type=Path, help='Continue from an earlier float.pt')
-    sub.add_parser('render').add_argument('paths', type=Path, nargs='+')
+    command = sub.add_parser('render')
+    command.add_argument('paths', type=Path, nargs='+')
+    command.add_argument('--model', type=Path, default=VOICE)
     args = parser.parse_args()
     if args.mode == 'train':
         train(args.minutes, args.init)
     else:
-        render(args.paths)
+        render(args.paths, args.model)
 
 
 if __name__ == '__main__':

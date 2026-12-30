@@ -1,4 +1,4 @@
-import sys; sys.path[:0]=['/tmp','.']
+import sys; sys.path[:0]=['/tmp','experiments','training']
 import numpy as np
 from bub import load,track
 from scipy import signal

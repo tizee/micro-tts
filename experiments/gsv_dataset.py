@@ -1,6 +1,6 @@
 """Slice the dry recording and transcribe it for GPT-SoVITS fine-tuning.
 
-.cache/mlx/bin/python gsv_dataset.py
+.cache/mlx/bin/python experiments/gsv_dataset.py
 """
 
 from pathlib import Path

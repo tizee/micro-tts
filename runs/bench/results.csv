@@ -24,3 +24,6 @@ ours round4,99 hard public,1602/5239,34/99,,within noise
 ours round4,24 new mixed sentences,22/203,12/24,,round3 8/203 and 19; two of the seven extra are only the spelling E-mail
 rust runtime (round3 weights),399 zh public,187/8362,280/399,,Python 201 and 279; difference within noise
 rust runtime (round3 weights),200 en public,61/2134,163/200,,Python 52 and 166; difference within noise
+dictionary,CPP test 10254 sentences,,,,96.94% right; most common reading 79.83%; pypinyin 88.12%
+dictionary,417 assistant words,,,,417 right
+ours round3,8404 syllables of zh399,,,,tones 70.7% recognised 1.5% wrong; checker fitted on the new teacher

@@ -3,7 +3,7 @@ import sys, numpy as np, soundfile as sf, torch
 from pathlib import Path
 from scipy import signal
 import acoustic as a, vocoder
-from rvc_compare import pitch
+from rmvpe import pitch
 from vocoder import RATE, HOP, fill, inputs
 S = vocoder.pitch_session()
 B = [(80, 1000), (1000, 2000), (2000, 4000), (4000, 8000), (8000, 11500)]

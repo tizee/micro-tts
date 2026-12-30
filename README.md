@@ -1,20 +1,114 @@
-# tomorin
+# micro-tts
 
-A very small offline voice for a personal assistant. It speaks Mandarin, English and a mix of both, in one voice.
+**A 1 MB offline voice that speaks Mandarin, English and a mix of both, natively and in the browser.**
 
-- **Small**: both networks and the pronunciation dictionary take 993,447 bytes. The web package is 1.06 MB to download.
-- **Fast**: about 500 times real time on one core of an M5, about 300 times in the browser.
-- **Self-contained**: the runtime has no dependencies, needs no server, and says text while it is still being written.
+[Results](#results) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Web guide](runtime/web/README.md) · [Training](training/README.md) · [What was tried](experiments/README.md)
 
-## Use it on the web
+`micro-tts` is a small speech synthesizer for a personal assistant. It reads a reply aloud while the reply is still being
+written. The library, the program and the web package are called `tomorin`, after the voice.
+
+| | |
+|---|---:|
+| Both networks and the pronunciation dictionary | **993 KB** |
+| Web package, compressed, with everything in it | **1.06 MB** |
+| Parameters | 957,077 |
+| Speed on one core of an Apple M5 | **about 500 times real time** |
+| Speed in WebAssembly on the same machine | **about 340 times real time** |
+| Time to the first sound in WebAssembly | under 10 ms after the text |
+| Dependencies of the runtime | **0** |
+
+- **It streams.** Give it text in pieces of any size, such as the tokens of a language model.
+- **It reads everyday text.** Dates, times, money, units, phone numbers, train numbers, links and Markdown become words.
+- **It stays on the device.** There is no server and no download besides the package.
+- **It is safe Rust.** `runtime` and `runtime/engine` forbid `unsafe` code.
+
+## Results
+
+Raw data: [results.csv](runs/bench/results.csv). [AGENTS.md](AGENTS.md#measure-again) lists the commands.
+
+### Clear speech
+
+Whisper large-v3-turbo listened to the voice, and its transcript was compared with the text. Mandarin is compared by
+pinyin without tones, so homophones count as right. The mistakes of Whisper count too.
+
+| Test | Sentences | Errors | Without any error |
+|---|---:|---:|---:|
+| Mandarin, from Seed-TTS-eval | 399 | **2.2%** (187 of 8,362 syllables) | 280 (70%) |
+| English, from Seed-TTS-eval | 200 | **2.9%** (61 of 2,134 words) | 163 (82%) |
+| Stuttering and tongue twisters, Seed-TTS-eval hard cases ¹ | 99 | 29.9% (1,565 of 5,239) | 38 (38%) |
+| English words inside Mandarin ¹ | 20 | 7.0% (14 of 199) | 12 (60%) |
+| Single short phrases ¹ | 48 | 1.3% (3 of 232) | 45 (94%) |
+
+¹ Measured with the Python code, which has the same weights. Many errors in the hard cases are Whisper repeating itself.
+The first two tests are random parts of Seed-TTS-eval, so do not compare them with published results for the whole set.
+
+### Right readings
+
+| Test | Result |
+|---|---:|
+| Characters with several readings, CPP test set, 10,254 sentences | **96.94%** |
+| The same with only the most common reading | 79.83% |
+| The same with pypinyin | 88.12% |
+| Words of a daily assistant, a list of our own ² | 417 of 417 |
+| Tones clearly wrong, measured on the pitch of 8,404 syllables | 1.5% |
+
+² The rules were written with this list, so it guards against steps back. It does not measure unknown text.
+
+### Speed
+
+Apple M5, one core. Median of 50 runs natively and of 40 runs in Node 26, which has the same engine as Chrome.
+
+| Text | Sound, native | Time, native | Time, WebAssembly | First sound, WebAssembly |
+|---|---:|---:|---:|---:|
+| 好的。 | 0.6 s | 1.2 ms | 2.2 ms | 2.2 ms |
+| One Mandarin sentence, 23 characters | 4.7 s | 8.5 ms | 15.1 ms | 7.0 ms |
+| Three Mandarin sentences | 12.0 s | 21.3 ms | 37.5 ms | 3.0 ms |
+| One English sentence, 12 words | 3.3 s | 6.3 ms | 11.7 ms | 5.5 ms |
+
+| | Native | WebAssembly |
+|---|---:|---:|
+| Start, once | 14 ms | 35 ms |
+| Memory | 20 MB | 13 MB |
+
+WebAssembly is measured in streaming mode. It speaks piece by piece and adds pauses, so its sound is up to 0.8 s longer.
+
+### Size
+
+| Part | Bytes |
+|---|---:|
+| `voice/text.bin`: text to spectrum, 439,891 parameters | 414,244 |
+| `voice/vocoder.bin`: spectrum to sound, 517,186 parameters | 481,201 |
+| `voice/lexicon.bin`: 7,957 characters, rules for readings, English spelling | 98,002 |
+| **The voice** | **993,447** |
+| `tomorin.wasm`: the voice and all code | 1,155,696 |
+| `tomorin.wasm`, gzip | 1,061,434 |
+| Native program with the voice in it | 1,542,256 |
+
+## Quick start
+
+You need Rust 1.88 or later. The voice is in the repository, so there is nothing else to download.
+
+### Command line
+
+```sh
+cd runtime
+cargo build --release
+target/release/tomorin say '早上好！今天 23~28℃。' out.wav
+echo '你 9:30 有个会。' | target/release/tomorin read > out.pcm
+```
+
+`read` starts to speak before the input ends. It writes 24 kHz, 16-bit, mono samples without a header.
+
+### Web
+
+You also need Node.js and the Rust target `wasm32-unknown-unknown`.
 
 ```sh
 cd runtime/web
 npm install && npm run build && npm pack
 ```
 
-Install the `.tgz` file in your project. To let a coding agent do the rest, point it to
-`node_modules/tomorin/README.md`. In short:
+Install the `.tgz` file in your project:
 
 ```js
 import { Voice } from 'tomorin'
@@ -26,71 +120,81 @@ speech.end()
 await speech.done
 ```
 
-For a file instead of a player, for example for an `<audio>` element that goes on when the phone is locked, use `tomorin/engine`.
-It takes the bytes of `tomorin.wasm` and gives samples.
+The [web guide](runtime/web/README.md) has the whole API, the traps of browsers, and `tomorin/engine`, which gives samples
+without a player. The guide is also in the package, so a coding agent can follow `node_modules/tomorin/README.md`.
+For a demo, run `python3 -m http.server` in `runtime/web` and open `/demo.html`.
 
-[runtime/web/README.md](runtime/web/README.md) has the whole guide, and `runtime/web/demo.html` is a demo.
+### Rust
 
-## Use it on the command line
-
-```sh
-cd runtime
-cargo build --release
-target/release/tomorin say '早上好！今天 23~28℃。' out.wav
-echo '你 9:30 有个会。' | target/release/tomorin read > out.pcm
+```rust
+let read = |path| std::fs::read(path).unwrap();
+let voice = tomorin::Voice::new(&read("voice/lexicon.bin"), &read("voice/text.bin"), &read("voice/vocoder.bin"))?;
+let sound = voice.speak("你好。", 1.0)?; // 24 kHz, one channel, f32
 ```
 
-`read` starts to speak before the input ends. It writes 24 kHz, 16-bit, mono samples without a header.
-Rust programs can use the library: see the example at the top of `runtime/src/lib.rs`.
+The crate is not on crates.io. Use `runtime/` as a path or Git dependency. `runtime/src/lib.rs` shows streaming.
 
 ## How it works
 
-1. **Text to words.** Numbers, dates, money, units, phone numbers and links become words. A `3/4` is always a fraction.
-2. **Words to phones.** A dictionary with rules for characters that have several readings. English words outside the
-   dictionary go through a tiny spelling network.
-3. **Phones to a spectrum.** A 440,000-parameter network predicts lengths, then the pitch, then the spectrum for that
-   pitch. Drawing the spectrum from a known pitch keeps the voice from sounding breathy.
+```mermaid
+flowchart LR
+  A["Text<br/>你 9:30 有个会"] --> B["Words<br/>你九点半有个会"]
+  B --> C["Phones and tones<br/>98 KB dictionary"]
+  C --> D["Length, pitch, spectrum<br/>440,000 parameters"]
+  D --> E["Sound, 24 kHz<br/>517,000 parameters"]
+```
+
+1. **Text to words.** Rules turn numbers, units and marks into words. `3/4` is always a fraction.
+2. **Words to phones.** A dictionary has rules for characters with several readings. English words outside of it go
+   through a spelling network of 33,000 parameters.
+3. **Phones to a spectrum.** The network predicts lengths, then the pitch, then the spectrum *for that pitch*. The last
+   step matters: with a spectrum that did not know its pitch, the voice sounded breathy.
 4. **Spectrum to sound.** A second network draws a complex spectrum for every 10 ms, and a Fourier transform makes the
    samples.
 
-The networks learned from a teacher, VoxCPM2, that imitates a short recording of the voice. Only the small networks ship.
+The networks learned from 167 minutes of speech by a large teacher, [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), that
+imitates a short recording. Whisper read every clip back, and clips with an error were dropped. Only the small networks
+ship, as 8-bit weights.
 
-## Folders
+## Repository
 
 | Path | Content |
 |---|---|
-| `runtime/` | Rust library, command line program and tests |
-| `runtime/engine/` | The numeric half: unpacking and the networks |
-| `runtime/web/` | WebAssembly package |
-| `frontend.py`, `lexicon.py` | Text rules and dictionary, the reference for the Rust code |
-| `acoustic.py`, `vocoder.py`, `pack.py` | Training and export of the two networks |
-| `corpus*.py`, `vox_*.py`, `clean.py` | Choose sentences, let the teacher read them, check the result |
-| `bench.py`, `tones.py`, `runtime/compare.py` | Measurements |
-| `runs/` | Scores, listening notes, logs, corpus texts, test scripts and the voice in use |
+| [`voice/`](voice) | The voice in use: two networks and the dictionary. The runtime builds them in |
+| [`runtime/`](runtime) | Rust library, command line program and tests |
+| [`runtime/engine/`](runtime/engine) | The numeric half: unpacking and the networks |
+| [`runtime/web/`](runtime/web) | WebAssembly package |
+| [`training/`](training) | Python: text rules, corpus, training, export and measurements |
+| [`experiments/`](experiments) | Earlier ways that were tried and left |
+| [`runs/`](runs) | Records: scores, listening notes, logs, test sentences and scripts of single runs |
 
-The other Python files at the top are earlier experiments: phrase banks, WORLD, RVC, Qwen and GPT-SoVITS.
-
-Sound files, training caches and third-party data are not in the repository. Without them the runtime builds, but
-training does not run.
-
-## Results
-
-Whisper read public test sentences back. Its own mistakes count too, so the numbers only compare versions.
-
-| Rust runtime | Errors | Perfect sentences |
-|---|---:|---:|
-| 399 Mandarin sentences | 187 of 8,362 syllables | 280 |
-| 200 English sentences | 61 of 2,134 words | 163 |
-
-`runs/bench/results.csv` holds all measurements. `runs/acoustic/scores.csv` holds the listening notes.
+Sound files, training caches and third-party data are not in the repository. The runtime builds without them, training
+does not run without them.
 
 ## Known limits
 
+- There is one voice and one style.
 - English has a slight accent, and English words inside Mandarin are the least clear part.
-- Characters outside the national standard table have no reading. This includes most traditional characters.
-- The player of the web package was not tested in Safari itself or on phones. The engine without it was heard on an iPhone.
+- Characters outside the Chinese national standard table have no reading. This includes most traditional characters.
+- The web player was not tested in Safari itself or on phones. The engine without the player was heard on an iPhone.
+
+## The voice
+
+The voice imitates a character from an anime, and so the actress behind her. This is an unofficial project without a
+connection to either. Do not use it to impersonate someone, and say that the speech is synthetic. Check the rights before
+you publish or sell something with this voice. The code works with another voice: [training](training/README.md) says how.
 
 ## Sources
 
-Teacher: VoxCPM2. Sentences: Tatoeba (CC BY 2.0 FR). Readings: pypinyin (MIT), CMUdict (BSD), CPP and mili-yomi-zh
-(both Apache-2.0). The voice imitates a character from an anime, so check the rights before you publish it.
+| Source | Used for | License |
+|---|---|---|
+| [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) | Teacher | Apache-2.0 |
+| [Tatoeba](https://tatoeba.org) | Sentences of the corpus | CC BY 2.0 FR |
+| [pypinyin](https://github.com/mozillazg/python-pinyin) | Readings of characters | MIT |
+| [CPP](https://github.com/kakaobrain/g2pM), mili-yomi-zh | Rules for characters with several readings | Apache-2.0 |
+| [CMUdict](https://github.com/cmusphinx/cmudict) | English pronunciations | BSD |
+| [Seed-TTS-eval](https://github.com/BytedanceSpeech/seed-tts-eval) | Test sentences only | See its page |
+
+## License
+
+No license has been chosen yet. Until then, all rights are reserved. [NOTICE](NOTICE) has the terms of the data inside the voice.

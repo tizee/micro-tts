@@ -1,6 +1,6 @@
 """Choose short sentences with varied openings. Long sentences rarely start with sounds like "c" or "ch".
 
-.venv/bin/python corpus_short.py    -> runs/corpus-short/texts.tsv
+.venv/bin/python training/corpus_short.py    -> runs/corpus-short/texts.tsv
 
 Ids: s Mandarin, a Mandarin status phrases, q English. Never train on t, v and u: they are the test set.
 Sentences come from Tatoeba (CC BY 2.0 FR). The status phrases are made here.

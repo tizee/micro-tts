@@ -87,7 +87,7 @@ def main():
     snr = 10 * np.log10(np.sum(pcm.astype(float)**2) / np.sum(error**2))
     MODEL.write_bytes(payload)
     print(f'{len(units)} units, {rate} Hz, {pcm.size/rate:.2f}s; codec SNR={snr:.2f} dB')
-    print(f'voice={len(payload)} bytes, with decoder={len(payload)+Path("tiny.py").stat().st_size} bytes')
+    print(f'voice={len(payload)} bytes, with decoder={len(payload)+Path(__file__).with_name("tiny.py").stat().st_size} bytes')
 
 
 if __name__ == '__main__':

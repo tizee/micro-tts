@@ -1,6 +1,6 @@
 """Offline comparison for the exported Tomorin 40 kHz F0 RVC v2 model.
 
-Run with .venv/bin/python rvc_compare.py /path/to/tomorin.
+Run with PYTHONPATH=training .venv/bin/python experiments/rvc_compare.py /path/to/tomorin.
 Add --no-index input.wav ... for conversion without a retrieval index.
 Source: RVC-Project/Retrieval-based-Voice-Conversion-WebUI, commit
 18fe9fc8e820b9845cdfdb3b20409f5f4b17113c, infer/module in .cache/rvc-src.
@@ -14,9 +14,7 @@ import sys
 from pathlib import Path
 from time import perf_counter
 
-import librosa
 import numpy as np
-import onnxruntime as ort
 import soundfile as sf
 import torch
 from scipy import signal
@@ -25,7 +23,8 @@ from transformers import HubertModel
 sys.path.insert(0, str(Path('.cache/rvc-src').resolve()))
 from infer.module.models import SynthesizerTrnMs768NSFsid
 
-ASSETS = Path('.cache/rvc-assets')
+from rmvpe import ASSETS, pitch, pitch_session
+
 OUT = Path('runs/rvc')
 REFERENCE = Path('runs/zh-01/audio/06.wav')
 
@@ -75,26 +74,6 @@ def retrieve(path, features):
     return out, codes[buckets].astype('f') * scale[buckets]
 
 
-def pitch(session, audio):
-    # RMVPE uses magnitude (not power), HTK mel bins and a 10 ms hop.
-    mag = abs(librosa.stft(audio, n_fft=1024, hop_length=160, pad_mode='reflect'))
-    bank = librosa.filters.mel(sr=16000, n_fft=1024, n_mels=128, fmin=30, fmax=8000, htk=True)
-    mel = np.log(np.maximum(bank @ mag, 1e-5))
-    n = mel.shape[1]
-    padded = np.pad(mel, ((0, 0), (0, -n % 32)))
-    prob = session.run(None, {'input': padded[None]})[0][0, :n]
-    bins = prob.argmax(1)[:, None] + np.arange(-4, 5)
-    weights = np.take_along_axis(np.pad(prob, ((0, 0), (4, 4))), bins + 4, axis=1)
-    avg = (bins * weights).sum(1) / np.maximum(weights.sum(1), 1e-8)
-    f0 = 10 * 2 ** ((1997.3794084376191 + 20 * avg) / 1200)
-    f0[prob.max(1) < 0.03] = 0
-    if not np.any(f0):
-        raise ValueError('No voiced frames')
-    mel_min, mel_max = np.log1p(np.array([50, 1100]) / 700)
-    coarse = 1 + (np.log1p(f0 / 700) - mel_min) * 254 / (mel_max - mel_min)
-    return torch.tensor(f0, dtype=torch.float32), torch.tensor(coarse.round().clip(1, 255), dtype=torch.long)
-
-
 def analyze(path, encoder, session):
     x, rate = sf.read(path, dtype='float32')
     if x.ndim != 1 or len(x) < rate or not np.isfinite(x).all() or not x.any():
@@ -133,7 +112,7 @@ def main():
     torch.set_num_threads(4)
     net = load_generator(args.folder / 'tomorin.pth')
     encoder = HubertModel.from_pretrained(ASSETS / 'hubert_base', local_files_only=True).eval()
-    session = ort.InferenceSession(str(ASSETS / 'rmvpe.onnx'), providers=['CPUExecutionProvider'])
+    session = pitch_session()
     if args.no_index:
         (OUT / 'zero').mkdir(parents=True, exist_ok=True)
         for path, output in zip(args.no_index, outputs):

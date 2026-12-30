@@ -1,8 +1,8 @@
 """Mandarin text to the vocoder's mel, F0 and voicing. Under 450 KB in INT8.
 
-CORPUS_ROOT=runs/corpus2 .venv/bin/python acoustic.py prepare
-python acoustic.py train --minutes 30            (PC or Mac, needs only the prepared file)
-.venv/bin/python acoustic.py speak '你好。' out.wav
+CORPUS_ROOT=runs/corpus2 .venv/bin/python training/acoustic.py prepare
+python training/acoustic.py train --minutes 30            (PC or Mac, needs only the prepared file)
+.venv/bin/python training/acoustic.py speak '你好。' out.wav
 """
 
 import argparse
@@ -27,6 +27,7 @@ from vocoder import HOP, MELS, RATE, Block, fill, inputs, load_int8
 ROOT = Path(os.environ.get('CORPUS_ROOT', 'runs/corpus2'))
 OUT = Path('runs/acoustic')
 DATA, CHECKPOINT, MODEL = OUT / 'data.pt', OUT / 'float.pt', OUT / 'tomorin-text.bin'
+VOICE = Path('voice/text.bin')  # The one in use. Replace it only after the listener agreed.
 HELD_OUT = 60  # Last clips, never trained on: 20 Mandarin, 20 English, 20 mixed.
 INITIALS = 'b p m f d t n l g k h j q x zh ch sh r z c s'.split()
 FINALS = ('a o e ê ai ei ao ou an en ang eng ong er i ii iii ia io ie iao iou ian in iang ing iong '
@@ -393,6 +394,7 @@ def main():
     command = sub.add_parser('speak')
     command.add_argument('text')
     command.add_argument('out', type=Path)
+    command.add_argument('--model', type=Path, default=VOICE)
     args = parser.parse_args()
     if args.mode == 'prepare':
         prepare()
@@ -400,10 +402,10 @@ def main():
         train(args.minutes)
     else:
         start = perf_counter()
-        audio = synthesize(args.text, load_int8(Acoustic(), MODEL), load_int8()).numpy()
+        audio = synthesize(args.text, load_int8(Acoustic(), args.model), load_int8()).numpy()
         elapsed = perf_counter() - start
         sf.write(args.out, audio * min(0.12 / np.sqrt(np.mean(audio**2)), 0.95 / abs(audio).max()), RATE)
-        size = sum(p.stat().st_size for p in (MODEL, vocoder.MODEL, lexicon.FILE))
+        size = sum(p.stat().st_size for p in (args.model, vocoder.VOICE, lexicon.FILE))
         print(f'{args.out} {len(audio)/RATE:.2f}s, load+synthesis={elapsed:.3f}s, voice files={size} bytes')
 
 

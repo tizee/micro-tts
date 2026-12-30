@@ -39,9 +39,9 @@ type Outcome = Result<(), Box<dyn std::error::Error>>;
 
 fn load() -> Result<Voice, tomorin::Error> {
     Voice::new(
-        include_bytes!("../../runs/lexicon.bin"),
-        include_bytes!("../../runs/acoustic/tomorin-text.bin"),
-        include_bytes!("../../runs/vocoder/tomorin.bin"),
+        include_bytes!("../../voice/lexicon.bin"),
+        include_bytes!("../../voice/text.bin"),
+        include_bytes!("../../voice/vocoder.bin"),
     )
 }
 

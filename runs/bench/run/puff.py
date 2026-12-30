@@ -1,7 +1,7 @@
 import numpy as np, soundfile as sf, torch, acoustic as a, vocoder
 from scipy import signal
 from pathlib import Path
-net=vocoder.load_int8(a.Acoustic(),a.MODEL); voc=vocoder.load_int8()
+net=vocoder.load_int8(a.Acoustic(),a.VOICE); voc=vocoder.load_int8()
 for d in ('listen','mixed'):
     for p in sorted(Path(f'runs/acoustic/{d}').glob('?.txt')):
         y=a.synthesize(p.read_text().strip(),net,voc).numpy(); sf.write(p.with_suffix('.wav'),y*min(.12/np.sqrt(np.mean(y**2)),.95/abs(y).max()),24000)

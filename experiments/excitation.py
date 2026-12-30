@@ -1,4 +1,4 @@
-"""Use .cache/world/bin/python excitation.py after continuous.py."""
+"""Use .cache/world/bin/python experiments/excitation.py after continuous.py."""
 
 from pathlib import Path
 

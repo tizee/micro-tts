@@ -1,6 +1,6 @@
 """How Mandarin characters and English words sound, in about 80 KB.
 
-.venv/bin/python lexicon.py build      -> runs/lexicon.bin, from pypinyin (MIT), CMUdict (BSD) and runs/en/g2p/40x4.pt
+.venv/bin/python training/lexicon.py build      -> voice/lexicon.bin, from pypinyin (MIT), CMUdict (BSD) and runs/en/g2p/40x4.pt
 
 Mandarin: the usual reading of every character in GB2312 and in the national standard table (names such as 珺),
 plus words that read differently, such as 银行.
@@ -23,7 +23,7 @@ from torch import nn
 import pack
 from vocoder import Block
 
-FILE = Path('runs/lexicon.bin')
+FILE = Path('voice/lexicon.bin')
 WIDTH, BLOCKS, LONGEST = 40, 4, 3
 COMMON, EVERYDAY = 20_000, 6000  # English words by frequency that must be right.
 WORDS = {  # Missing from CMUdict.

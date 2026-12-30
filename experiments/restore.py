@@ -1,6 +1,6 @@
 """Restore speech with Sidon v0.1 (arXiv 2509.17052, MIT): remove noise and roughness, keep the speaker.
 
-.venv/bin/python restore.py IN_FOLDER OUT_FOLDER
+.venv/bin/python experiments/restore.py IN_FOLDER OUT_FOLDER
 Weights: sarulab-speech/sidon-v0.1 in .cache/sidon. Output is 48 kHz with the input length.
 """
 

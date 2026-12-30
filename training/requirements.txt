@@ -1,0 +1,9 @@
+# The environment .venv, Python 3.12. The teacher (voxcpm) and Whisper (mlx-whisper) have their own, see README.md.
+librosa==1.0.1
+numpy==2.5.5
+onnxruntime==1.32.0
+pypinyin==0.56.0
+scipy==1.18.1
+soundfile==0.14.0
+torch==2.8.0
+torchaudio==2.8.0

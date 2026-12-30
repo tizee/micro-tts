@@ -12,8 +12,8 @@ wait_for() {  # name, tries of 30 s
     caffeinate -i sleep 30
   done; echo "$1 timeout"; return 1; }
 judge() { # folder
-  CORPUS_ROOT=$1 caffeinate -i .venv/bin/python -W ignore corpus.py clean 2>/dev/null | tail -1
-  CORPUS_ROOT=$1 caffeinate -i .cache/mlx/bin/python -W ignore corpus.py verify > "$1/verify.log" 2>&1; tail -1 "$1/verify.log"; }
+  CORPUS_ROOT=$1 caffeinate -i .venv/bin/python -W ignore training/corpus.py clean 2>/dev/null | tail -1
+  CORPUS_ROOT=$1 caffeinate -i .cache/mlx/bin/python -W ignore training/corpus.py verify > "$1/verify.log" 2>&1; tail -1 "$1/verify.log"; }
 S=runs/corpus-short; B=runs/corpus-shortb; date
 scp $O $S/texts.tsv mypc:D:/tiny-tts/texts-short.tsv
 cat <<'P' | pc
@@ -53,7 +53,7 @@ for d in ('corpus-short', 'corpus-shortb'):
 (out / 'kept.txt').write_text('\n'.join(new + old) + '\n')  # The same 60 clips stay held out at the end.
 print('short', len(new), 'total', len(new) + len(old))
 P
-CORPUS_ROOT=runs/corpus-bi2 caffeinate -i .venv/bin/python -W ignore acoustic.py prepare > runs/corpus-bi2/prepare.log 2>&1 || { tail -5 runs/corpus-bi2/prepare.log; exit 1; }
+CORPUS_ROOT=runs/corpus-bi2 caffeinate -i .venv/bin/python -W ignore training/acoustic.py prepare > runs/corpus-bi2/prepare.log 2>&1 || { tail -5 runs/corpus-bi2/prepare.log; exit 1; }
 tail -1 runs/corpus-bi2/prepare.log
 .venv/bin/python -W ignore - <<'P'
 import torch, acoustic as a

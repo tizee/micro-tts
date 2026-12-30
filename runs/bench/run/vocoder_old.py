@@ -1,7 +1,7 @@
 """Train a sub-1 MB single-speaker vocoder on the dry recording and teacher speech.
 
-.venv/bin/python vocoder.py train --minutes 480 --init runs/vocoder/v1/float.pt
-.venv/bin/python vocoder.py render runs/rvc/zero/06.wav ...
+.venv/bin/python training/vocoder.py train --minutes 480 --init runs/vocoder/v1/float.pt
+.venv/bin/python training/vocoder.py render runs/rvc/zero/06.wav ...
 
 Mel + F0 go in, a complex spectrum comes out. The network predicts phase, which
 WORLD and the hand-written pulse source got audibly wrong.
@@ -48,13 +48,13 @@ def pitch_session():
     # Imported here so that training from cached features needs no RVC files.
     import onnxruntime as ort
 
-    from rvc_compare import ASSETS
+    from rmvpe import ASSETS
     return ort.InferenceSession(str(ASSETS / 'rmvpe.onnx'), providers=['CPUExecutionProvider'])
 
 
 def analyze(path, session, level=None):
     """Return 24 kHz audio, log mel and F0 on a shared 10 ms frame clock."""
-    from rvc_compare import pitch
+    from rmvpe import pitch
     x, rate = sf.read(path, dtype='float32', always_2d=True)
     x = x.mean(axis=1)
     if len(x) < rate or not np.isfinite(x).all() or not x.any():

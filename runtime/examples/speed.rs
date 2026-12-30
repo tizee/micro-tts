@@ -16,9 +16,9 @@ fn median<T>(count: usize, mut f: impl FnMut() -> T) -> f64 {
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../runs");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../voice");
     let file = |name| fs::read(root.join(name));
-    let (lexicon, acoustic, vocoder) = (file("lexicon.bin")?, file("acoustic/tomorin-text.bin")?, file("vocoder/tomorin.bin")?);
+    let (lexicon, acoustic, vocoder) = (file("lexicon.bin")?, file("text.bin")?, file("vocoder.bin")?);
     let voice = Voice::new(&lexicon, &acoustic, &vocoder)?;
     println!("load {:.2} ms", median(30, || Voice::new(&lexicon, &acoustic, &vocoder)));
     for text in env::args().skip(1) {

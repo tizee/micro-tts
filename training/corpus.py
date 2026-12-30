@@ -1,20 +1,13 @@
-"""Build the Mandarin teacher corpus: text -> Qwen Mix25 -> RVC without an index.
+"""Choose the sentences of a teacher corpus and check what the teacher read.
 
-.cache/mlx/bin/python corpus.py select --count 1500
-.cache/mlx/bin/python corpus.py speak
-.venv/bin/python corpus.py convert /path/to/tomorin
-.cache/mlx/bin/python corpus.py verify
+.venv/bin/python training/corpus.py select --count 1500                      sentences from Tatoeba (CC BY 2.0 FR)
+CORPUS_ROOT=runs/corpus4 .venv/bin/python training/corpus.py clean           source/ to target/
+CORPUS_ROOT=runs/corpus4 .cache/mlx/bin/python training/corpus.py verify     list the clips to keep in kept.txt
 
-The current teacher is VoxCPM2 (vox_speak.py on the PC). With CORPUS_ROOT=runs/corpus2 its
-files go to source/, then run clean and verify:
-.venv/bin/python corpus.py clean
-
-Every stage resumes from the files already in runs/corpus. Sentences come from
-Tatoeba (CC BY 2.0 FR), exported to runs/corpus/tatoeba.tsv.
+The teacher, VoxCPM2, reads texts.tsv with vox_speak.py, and its files go to source/.
 """
 
 import argparse
-import json
 import os
 import re
 from collections import Counter
@@ -22,10 +15,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get('CORPUS_ROOT', 'runs/corpus'))
 TEXTS = ROOT / 'texts.tsv'
-CHECKED = ROOT / 'checked.jsonl'
-SEEDS = (42, 43)
 SECONDS_PER_SYLLABLE = (0.12, 0.45)
-MAX_TOKENS = 200  # 16 s at 12.5 Hz. The teacher sometimes never stops by itself.
 MEDIAN_F0 = (195, 380)  # Hz. The listener approved clips from 219 to 357 Hz.
 
 
@@ -132,78 +122,11 @@ def verify():
     print(f'kept {len(kept)} of {len(paths)}')
 
 
-def speak_all(limit):
-    import soundfile as sf
-
-    from fast import BASE, load, original_voice, pack, speak, unpack
-
-    source = ROOT / 'source'
-    source.mkdir(exist_ok=True)
-    done = set()
-    if CHECKED.exists():
-        done = {json.loads(line)['id'] for line in CHECKED.read_text(encoding='utf8').splitlines()}
-    original = original_voice()
-    q4 = unpack(pack(original))
-    voice = q4 + 0.25 * (original - q4)
-    model = load(str(BASE))
-    for name, text in rows()[:limit]:
-        if name in done:
-            continue
-        want = syllables(text, tone=False)
-        path = source / f'{name}.wav'
-        for seed in SEEDS:
-            speak(model, 'Chinese', text, name, vector=voice, seed=seed, out=source,
-                  max_tokens=MAX_TOKENS)
-            pace = sf.info(path).duration / len(want)
-            heard = transcribe(path)
-            # Compare sounds, not characters, so homophones do not count as misreadings.
-            low, high = SECONDS_PER_SYLLABLE
-            ok = syllables(heard, tone=False) == want and low < pace < high
-            if ok:
-                break
-        record = dict(id=name, text=text, heard=heard, seed=seed, pace=round(pace, 3), ok=ok)
-        with CHECKED.open('a', encoding='utf8') as f:
-            f.write(json.dumps(record, ensure_ascii=False) + '\n')
-
-
-def convert_all(folder):
-    import numpy as np
-    import onnxruntime as ort
-    import soundfile as sf
-    import torch
-    from transformers import HubertModel
-
-    from rvc_compare import ASSETS, analyze, convert, load_generator
-
-    target = ROOT / 'target'
-    target.mkdir(exist_ok=True)
-    torch.set_num_threads(4)
-    net = load_generator(folder / 'tomorin.pth')
-    encoder = HubertModel.from_pretrained(ASSETS / 'hubert_base', local_files_only=True).eval()
-    session = ort.InferenceSession(str(ASSETS / 'rmvpe.onnx'), providers=['CPUExecutionProvider'])
-    for line in CHECKED.read_text(encoding='utf8').splitlines():
-        record = json.loads(line)
-        output = target / f'{record["id"]}.wav'
-        if not record['ok'] or output.exists():
-            continue
-        with torch.inference_mode():
-            analyzed = analyze(ROOT / 'source' / output.name, encoder, session)
-            f0 = analyzed[1]
-            if not MEDIAN_F0[0] < f0[f0 > 0].median() < MEDIAN_F0[1]:
-                print(f'{output.name}: skipped for pitch')
-                continue
-            audio = convert(net, analyzed)
-        rms = np.sqrt(np.mean(audio**2))
-        if not np.isfinite(rms) or rms < 1e-5:
-            raise ValueError(f'Invalid conversion: {output}')
-        sf.write(output, audio * min(0.95 / abs(audio).max(), 0.12 / rms), 40000)
-
-
 def clean_all():
     import soundfile as sf
 
     from clean import RATE, clean, load
-    from vocoder import pitch_session
+    from rmvpe import pitch_session
 
     target = ROOT / 'target'
     target.mkdir(exist_ok=True)
@@ -237,21 +160,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='mode', required=True)
     sub.add_parser('select').add_argument('--count', type=int, required=True)
-    sub.add_parser('speak').add_argument('--limit', type=int)
-    sub.add_parser('convert').add_argument('folder', type=Path)
     sub.add_parser('verify')
     sub.add_parser('clean')
     args = parser.parse_args()
     if args.mode == 'select':
         select(args.count)
-    elif args.mode == 'speak':
-        speak_all(args.limit)
     elif args.mode == 'verify':
         verify()
-    elif args.mode == 'clean':
-        clean_all()
     else:
-        convert_all(args.folder)
+        clean_all()
 
 
 if __name__ == '__main__':

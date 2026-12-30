@@ -26,9 +26,9 @@ fn with<T>(f: impl FnOnce(&mut State) -> T) -> T {
 #[unsafe(no_mangle)]
 pub extern "C" fn load() -> bool {
     let voice = Voice::new(
-        include_bytes!("../../../runs/lexicon.bin"),
-        include_bytes!("../../../runs/acoustic/tomorin-text.bin"),
-        include_bytes!("../../../runs/vocoder/tomorin.bin"),
+        include_bytes!("../../../voice/lexicon.bin"),
+        include_bytes!("../../../voice/text.bin"),
+        include_bytes!("../../../voice/vocoder.bin"),
     );
     with(|s| match voice {
         Ok(voice) => s.voice = Some(voice),

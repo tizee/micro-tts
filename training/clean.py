@@ -1,6 +1,6 @@
 """Tame air blasts and breaths in speech without touching voiced sound.
 
-.venv/bin/python clean.py input.wav output.wav
+.venv/bin/python training/clean.py input.wav output.wav
 """
 
 import argparse
@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 from scipy import signal
+
+from rmvpe import pitch, pitch_session
 
 RATE, HOP = 24000, 240
 AIR_CAP = 10 ** (-7 / 20)  # Loudest unvoiced sound, relative to the median voiced level.
@@ -61,7 +63,6 @@ def clean(x, f0):
 
 
 def load(path, session):
-    from rvc_compare import pitch
     x, rate = sf.read(path, dtype='float32', always_2d=True)
     x = x.mean(axis=1)
     if len(x) < rate // 2 or not np.isfinite(x).all() or not x.any():
@@ -71,7 +72,6 @@ def load(path, session):
 
 
 def main():
-    from vocoder import pitch_session
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('target', type=Path)

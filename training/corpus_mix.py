@@ -1,6 +1,6 @@
 """Make more Mandarin sentences with English words, so that every word is heard often and in many places.
 
-.venv/bin/python corpus_mix.py 900    -> runs/corpus-mix/texts.tsv, ids x0000...
+.venv/bin/python training/corpus_mix.py 900    -> runs/corpus-mix/texts.tsv, ids x0000...
 """
 
 import random

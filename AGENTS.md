@@ -3,25 +3,28 @@
 **Do you want to add the voice to another app?** Then you need none of the rules below, and no change in this repository:
 
 - Web page: follow [runtime/web/README.md](runtime/web/README.md). The same file is inside the installed package.
-- Any other program: run `tomorin read` and see "Use it on the command line" in [README.md](README.md). Write UTF-8 text to
+- Any other program: run `tomorin read` and see [Command line](README.md#command-line). Write UTF-8 text to
   its input as it arrives, close the input at the end, and play what comes out. Kill the process to interrupt it.
 - Rust: use the crate in `runtime/`. The example is at the top of `runtime/src/lib.rs`.
 
-The rest of this file is for work on the voice itself. Read `README.md` first.
+The rest of this file is for work on the voice itself. Read `README.md` first, and `training/README.md` before you change
+Python code or train.
 
 ## Rules
 
-- **The user's ear decides.** Do not replace the voice in use (`runs/acoustic/tomorin-text.bin`, `runs/vocoder/tomorin.bin`)
-  before he has compared it blind and agreed. Better numbers are not enough.
-- **Size limit**: the two networks and `runs/lexicon.bin` stay below 1,000,000 bytes together.
+- **The user's ear decides.** Do not replace `voice/text.bin` or `voice/vocoder.bin` before he has compared the new
+  voice blind and agreed. Training writes to `runs/` for this reason. Better numbers are not enough.
+- **Size limit**: the three files in `voice/` stay below 1,000,000 bytes together.
 - **Mandarin first.** A change for English must not make Mandarin worse.
 - **No dependencies in the runtime.** `binaryen` is only a build tool. `runtime` and `runtime/engine` forbid `unsafe`.
-- **Never commit sound files.** `.gitignore` ignores all of `runs/` and then lists what to keep.
+- **Never commit sound files, or words written down from the recordings.** `.gitignore` ignores all of `runs/` and then lists
+  what to keep.
+- **Code in `training/` never imports from `experiments/`.** The other way is fine.
 - Commit only when asked.
 
 ## Python and Rust say the same
 
-The Python code is the reference. A change in one place needs the same change in the other:
+The Python code in `training/` is the reference. A change in one place needs the same change in the other:
 
 | Python | Rust |
 |---|---|
@@ -44,7 +47,7 @@ cargo test --release --workspace
 cargo clippy --release --workspace --all-targets
 cargo build --release --bins --examples     # compare.py runs an example
 cd ..
-export PYTHONPATH=. NUMBA_CACHE_DIR=$PWD/.cache/numba
+export PYTHONPATH=training NUMBA_CACHE_DIR=$PWD/.cache/numba
 .venv/bin/python runtime/compare.py text    # about a minute, must report 0 differences
 .venv/bin/python runtime/compare.py sound   # must report the same frame counts
 ```
@@ -66,30 +69,19 @@ rebuild them and the web package after a change to a model or to the dictionary.
 - `Voice.speak()` must work with text that arrives in pieces of any size. `runtime/src/stream.rs` has the rules for cuts.
 - Test in a real browser and with Vite, in development and after a build. Worker and `.wasm` paths break there first.
 
-## Python environments
+## Measure again
 
-| Command | For |
+| Number | Command |
 |---|---|
-| `.venv/bin/python` | Training, export, comparison. Python 3.12, torch 2.8 |
-| `.cache/mlx/bin/python` | Whisper: `bench.py read`, `corpus.py verify`. No librosa, so import that only where it is used |
-| `.cache/chotu/venv/bin/python` | `bench.py mos` |
+| Speed, native | `runtime/target/release/examples/speed 'text'` |
+| Speed, WebAssembly | `node runtime/web/speed.mjs 'text'` |
+| Errors, Seed-TTS-eval | `.venv/bin/python runs/bench/run/rust_exam.py TAG`, then `.cache/mlx/bin/python training/bench.py read runs/seed/TAG-zh400 runs/seed/TAG-en200` |
+| Readings, CPP | `.venv/bin/python runs/bench/run/poly.py` |
+| Readings, assistant words | `PYTHONPATH=training:runs/bench/run .venv/bin/python runs/bench/run/words.py` |
+| Tones | `.venv/bin/python training/tones.py speak voice/text.bin runs/seed/zh399.txt` |
 
-Set `HF_HOME=$PWD/.cache/hf HF_HUB_OFFLINE=1 TORCH_HOME=$PWD/.cache/torch`. Teacher and long training runs use a PC with
-an NVIDIA card over SSH. `remote_train.sh` and `round4.sh` in `runs/bench/run/` show the whole chain.
-
-## Train and judge
-
-1. Texts go to `runs/NAME/texts.tsv`. The teacher reads them with `vox_speak.py`.
-2. `CORPUS_ROOT=runs/NAME`, then `corpus.py clean` and `corpus.py verify`. Clips that Whisper cannot read back are dropped.
-3. `acoustic.py prepare`, then `acoustic.py train --minutes N`.
-4. Compare with `runs/bench/run/exam.sh`, `tones.py speak` and a blind test. Write the results to
-   `runs/bench/results.csv` and the user's words to `runs/acoustic/scores.csv`.
-
-- The last 60 clips of a corpus are held out. In `corpus-short`, never train on ids that start with `t`, `v` or `u`.
-- Before a new teacher reads a whole corpus, compare its brightness with the old one (`runs/bench/run/dull_src.py`).
-  Round four was rejected because its reference recording was dull, after everything had been read and trained.
-- Whisper errors are not always wrong sounds. Of 12 clips that Whisper misheard, the user missed at most 2.
-- `runs/bench/run/*_old.py` and `acoustic_r2.py` are copies for older models. Do not update them.
+All Python commands need `PYTHONPATH=training`. After a change of the voice, write new numbers to `README.md` and
+`runs/bench/results.csv`.
 
 ## Do not copy from chotu-tts-rs
 

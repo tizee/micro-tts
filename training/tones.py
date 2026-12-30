@@ -1,8 +1,8 @@
 """Check Mandarin tones from the pitch of finished audio, without speech recognition.
 
-.venv/bin/python tones.py fit               Learn what each tone looks like from the teacher, runs/tones.pt
-.venv/bin/python tones.py corpus            List teacher clips whose tones disagree with their labels
-.venv/bin/python tones.py speak MODEL.npz TEXTS.txt     Say every line and score the tones
+.venv/bin/python training/tones.py fit               Learn what each tone looks like from the teacher, runs/tones.pt
+.venv/bin/python training/tones.py corpus            List teacher clips whose tones disagree with their labels
+.venv/bin/python training/tones.py speak MODEL.bin TEXTS.txt     Say every line and score the tones
 
 A syllable is clearly wrong if the intended tone gets under 10% and another tone over 70%.
 """
@@ -120,8 +120,9 @@ def corpus():
 def speak(model, lines):
     """Return rows for verdict() and the text of each. The pitch is measured on the audio, not taken from the model."""
     import vocoder
-    from rvc_compare import pitch
     from scipy import signal
+
+    from rmvpe import pitch
     net, voice, session = vocoder.load_int8(acoustic.Acoustic(), model), vocoder.load_int8(), vocoder.pitch_session()
     rows = []
     for line in lines:

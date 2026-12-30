@@ -1,6 +1,6 @@
 """Choose the English and mixed Mandarin-English sentences for the teacher.
 
-.venv/bin/python corpus_en.py --english 1200 --mixed 600    -> runs/corpus-en/texts.tsv
+.venv/bin/python training/corpus_en.py --english 1200 --mixed 600    -> runs/corpus-en/texts.tsv
 
 English sentences come from Tatoeba (CC BY 2.0 FR). Pronunciations come from CMUdict (BSD).
 Ids start with e for English and m for mixed.

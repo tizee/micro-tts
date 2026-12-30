@@ -2,7 +2,7 @@
 /.cache/
 /audio-data/
 
-# Experiments: 7 GB, mostly sound. Keep only the records, the scripts and the voice in use.
+# Experiments: 7 GB, mostly sound. Keep only the records and the scripts. The voice in use is in voice/.
 /runs/**
 !/runs/**/
 !/runs/**/*.csv
@@ -19,19 +19,18 @@
 !/runs/bench/en.tsv
 !/runs/bench/run/polywords.txt
 !/runs/ref2/plain.tsv
-!/runs/lora/*.json
 !/runs/lora/test.tsv
-!/runs/speak/ja.json
+!/runs/lora/meta.json
 !/runs/corpus/checked.jsonl
-!/runs/gsv/dataset/tomorin.list
 !/runs/seed/*.txt
-!/runs/lexicon.bin
-!/runs/acoustic/tomorin-text.bin
-!/runs/vocoder/tomorin.bin
 # To train on, or to build the dictionary again.
 !/runs/acoustic/round3/float.pt
 !/runs/vocoder/float.pt
 !/runs/en/g2p/40x4.pt
+# Written down from recordings of others: lines of an anime and song texts. Never publish them.
+/runs/lora/data.json
+/runs/speak/ja.json
+/runs/gsv/dataset/tomorin.list
 
 __pycache__/
 /runtime/target/

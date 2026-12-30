@@ -1,6 +1,6 @@
 """Zero-shot Mandarin with VoxCPM2, cloned from the real recording or from clip B.
 
-.cache/vox/bin/python vox_compare.py
+.cache/vox/bin/python experiments/vox_compare.py
 Weights: openbmb/VoxCPM2 revision 7936080b41163874f38610f46f438e2c0757f9fd.
 """
 

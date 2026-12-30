@@ -1,8 +1,8 @@
 """Mandarin text to the vocoder's mel, F0 and voicing. Under 450 KB in INT8.
 
-CORPUS_ROOT=runs/corpus2 .venv/bin/python acoustic.py prepare
-python acoustic.py train --minutes 30            (PC or Mac, needs only the prepared file)
-.venv/bin/python acoustic.py speak '你好。' out.wav
+CORPUS_ROOT=runs/corpus2 .venv/bin/python training/acoustic.py prepare
+python training/acoustic.py train --minutes 30            (PC or Mac, needs only the prepared file)
+.venv/bin/python training/acoustic.py speak '你好。' out.wav
 """
 
 import argparse

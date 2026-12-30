@@ -3,7 +3,7 @@
 # requires-python = ">=3.12,<3.13"
 # dependencies = ["qwen-tts==0.1.1", "torch==2.8.0", "torchaudio==2.8.0", "numpy", "soundfile", "huggingface-hub"]
 # ///
-"""Run from the repository root: uv run voice.py demo, then uv run voice.py zh '你好。'"""
+"""Run from the repository root: uv run experiments/voice.py demo, then uv run experiments/voice.py zh '你好。'"""
 
 import argparse
 from pathlib import Path

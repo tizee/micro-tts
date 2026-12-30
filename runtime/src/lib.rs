@@ -2,7 +2,7 @@
 //!
 //! ```no_run
 //! let read = |path| std::fs::read(path).unwrap();
-//! let voice = tomorin::Voice::new(&read("lexicon.bin"), &read("tomorin-text.bin"), &read("tomorin.bin"))?;
+//! let voice = tomorin::Voice::new(&read("lexicon.bin"), &read("text.bin"), &read("vocoder.bin"))?;
 //! let sound = voice.speak("你好。", 1.0)?; // 24 kHz, one channel
 //!
 //! // Say a text while it is still being written.

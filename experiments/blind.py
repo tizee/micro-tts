@@ -3,7 +3,7 @@
 # requires-python = ">=3.12,<3.13"
 # dependencies = ["mlx-audio==0.6.13", "numpy", "soundfile", "huggingface-hub"]
 # ///
-"""After voice.py demo and fast.py demo, run uv run blind.py runs/zh-01."""
+"""After voice.py demo and fast.py demo, run uv run experiments/blind.py runs/zh-01."""
 
 import argparse
 import json

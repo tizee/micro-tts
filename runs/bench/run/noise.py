@@ -1,6 +1,6 @@
 import numpy as np, torch, acoustic as a, vocoder
 from vocoder import fill, inputs
-net=vocoder.load_int8(a.Acoustic(),a.MODEL); voc=vocoder.load_int8()
+net=vocoder.load_int8(a.Acoustic(),a.VOICE); voc=vocoder.load_int8()
 def parts(t):
     ph=a.phonemes(t); s=torch.tensor([[a.INDEX[p[0]] for p in ph]])
     x,l=net.encode(s,torch.tensor([[p[1] for p in ph]])); fr=torch.maximum(torch.expm1(l[0]).round().long(),torch.tensor([0 if p[2]<0 else 2 for p in ph]))

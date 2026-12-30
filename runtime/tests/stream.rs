@@ -4,9 +4,9 @@ use std::{error::Error, fs, path::Path};
 use tomorin::{Phone, Reader, Voice};
 
 fn voice() -> Result<Voice, Box<dyn Error>> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../runs");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../voice");
     let file = |name| fs::read(root.join(name));
-    Ok(Voice::new(&file("lexicon.bin")?, &file("acoustic/tomorin-text.bin")?, &file("vocoder/tomorin.bin")?)?)
+    Ok(Voice::new(&file("lexicon.bin")?, &file("text.bin")?, &file("vocoder.bin")?)?)
 }
 
 #[test]

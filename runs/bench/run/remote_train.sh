@@ -2,8 +2,8 @@
 # Train the text model on the PC and fetch it. remote_train.sh NAME MINUTES
 set -eo pipefail
 O="-o LogLevel=ERROR -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes ${PC_OPTIONS?}"
-cd "$(dirname "$0")/../../.."; mkdir -p "runs/acoustic/$1"; cp acoustic.py "runs/acoustic/$1/acoustic.py"
-scp $O acoustic.py vocoder.py frontend.py lexicon.py pack.py mypc:D:/tiny-tts/
+cd "$(dirname "$0")/../../.."; mkdir -p "runs/acoustic/$1"; cp training/acoustic.py "runs/acoustic/$1/acoustic.py"
+scp $O training/{acoustic,vocoder,frontend,lexicon,pack,rmvpe}.py mypc:D:/tiny-tts/
 a=$(shasum -a 256 runs/acoustic/data.pt | cut -c1-64); b=$(echo '(Get-FileHash D:/tiny-tts/runs/acoustic/data.pt).Hash.ToLower()' | runs/bench/run/pc.sh | tr -d '\r\n ')
 [ "$a" = "$b" ] || scp $O runs/acoustic/data.pt mypc:D:/tiny-tts/runs/acoustic/data.pt
 cat <<P | runs/bench/run/pc.sh

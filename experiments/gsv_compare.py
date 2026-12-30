@@ -18,12 +18,8 @@ from TTS_infer_pack.TTS import TTS, TTS_Config
 
 # Singing in Japanese blurred the Mandarin consonants, so the approved Mandarin clip
 # B leads. In the mixed setup, real recordings only contribute timbre.
-REFERENCES = {
-    'B': '早上好。今天的测试已经全部通过了，要听详细报告吗？',
-    'mixed': '早上好。今天的测试已经全部通过了，要听详细报告吗？',
-    'ref14': '(words of the recording)',
-    'ref727': '(words of the recording)',
-}
+SPOKEN = '早上好。今天的测试已经全部通过了，要听详细报告吗？'
+REFERENCES = ('B', 'mixed', 'ref14', 'ref727')  # The words of ref14 and ref727 stand in a .txt file beside the sound.
 TEXTS = {
     'evening': '晚上好。文件备份已经完成了，今天辛苦了，早点休息吧。',
     'review': '今天的代码检查已经完成。还有两个警告，需要我帮你看一下吗？',
@@ -46,12 +42,13 @@ def main():
         if version in tuned:
             config['vits_weights_path'] = tuned[version].as_posix()
         tts = TTS(TTS_Config({'custom': config}))
-        for ref, prompt in REFERENCES.items():
+        for ref in REFERENCES:
             if len(sys.argv) > 3 and ref not in sys.argv[3:]:
                 continue
             if ref == 'mixed' and base != 'v2ProPlus':
                 continue  # Only the v2 family can blend several timbre references.
             main_ref = 'B' if ref == 'mixed' else ref
+            prompt = SPOKEN if main_ref == 'B' else (folder / f'{ref}.txt').read_text(encoding='utf8').strip()
             extra = [str(folder / f'{n}.wav') for n in ('ref14', 'ref727')] if ref == 'mixed' else []
             for name, text in TEXTS.items():
                 start = perf_counter()

@@ -1,4 +1,4 @@
-import sys,json; sys.path[:0]=['/tmp','.']
+import sys,json; sys.path[:0]=['/tmp','experiments','training']
 import numpy as np, soundfile as sf
 from pathlib import Path
 from scipy import signal

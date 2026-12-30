@@ -3,7 +3,7 @@ import sys, numpy as np, torch
 from collections import defaultdict
 from pathlib import Path
 import acoustic as a, clean as c
-from vocoder import pitch_session
+from rmvpe import pitch_session
 S = pitch_session()
 C = {x['name']: x for x in torch.load(a.DATA, weights_only=True)}
 names = [n for n in (Path('runs/corpus2/kept.txt').read_text().split()) if n in C][::4]

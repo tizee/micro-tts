@@ -1,4 +1,4 @@
-import sys,json; sys.path.insert(0,'.')
+import sys,json; sys.path[:0]=['experiments','training']
 import numpy as np, soundfile as sf, onnxruntime as ort
 from scipy import signal
 import rvc_compare as r

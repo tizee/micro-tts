@@ -3,7 +3,7 @@
 # requires-python = ">=3.12,<3.13"
 # dependencies = ["mlx-audio==0.6.13", "numpy", "soundfile", "huggingface-hub"]
 # ///
-"""Apple Silicon: run voice.py demo once, then uv run fast.py demo."""
+"""Apple Silicon: run voice.py demo once, then uv run experiments/fast.py demo."""
 
 import argparse
 from pathlib import Path

@@ -23,8 +23,8 @@ read_all() {  # folder seed ids
   check $1; }
 check() {  # folder
   T=$S/$1
-  CORPUS_ROOT=$T caffeinate -i .venv/bin/python -W ignore corpus.py clean 2>/dev/null | tail -1
-  CORPUS_ROOT=$T caffeinate -i .cache/mlx/bin/python -W ignore corpus.py verify > $T/verify.log 2>&1; tail -1 $T/verify.log; date; }
+  CORPUS_ROOT=$T caffeinate -i .venv/bin/python -W ignore training/corpus.py clean 2>/dev/null | tail -1
+  CORPUS_ROOT=$T caffeinate -i .cache/mlx/bin/python -W ignore training/corpus.py verify > $T/verify.log 2>&1; tail -1 $T/verify.log; date; }
 failed() { .venv/bin/python - "$@" <<'P'
 import sys
 from collections import Counter
@@ -53,7 +53,7 @@ spare = [x for x in kept if x[0] == 'x'][:60 - len(held)]; held = spare + held  
 (s / 'kept.txt').write_text('\n'.join([x for x in kept if x not in held] + held) + '\n'); print('total', len(kept), 'held out', len(held), 'of them new', len(spare))
 P
 cp -n runs/acoustic/data.pt runs/acoustic/round3/data.pt || true
-CORPUS_ROOT=$S caffeinate -i .venv/bin/python -W ignore acoustic.py prepare > $S/prepare.log 2>&1 || { tail -5 $S/prepare.log; exit 1; }
+CORPUS_ROOT=$S caffeinate -i .venv/bin/python -W ignore training/acoustic.py prepare > $S/prepare.log 2>&1 || { tail -5 $S/prepare.log; exit 1; }
 tail -1 $S/prepare.log
 .venv/bin/python -W ignore - <<'P'
 import torch, acoustic as a

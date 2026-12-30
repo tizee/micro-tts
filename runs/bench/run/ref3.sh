@@ -8,5 +8,5 @@ for _ in $(seq 80); do
 done
 echo "teacher: ${r:-timeout}"; mkdir -p runs/ref2/out3; ssh -T $O mypc 'tar -cf - -C D:/tiny-tts/ref2/out3 .' | tar -xf - -C runs/ref2/out3
 find runs/ref2/out3 -name '*.wav' | wc -l
-PYTHONPATH=. .venv/bin/python -W ignore runs/bench/run/ref3.py 2>/dev/null
-.cache/mlx/bin/python -W ignore bench.py read runs/ref2/clean3/*
+PYTHONPATH=training .venv/bin/python -W ignore runs/bench/run/ref3.py 2>/dev/null
+.cache/mlx/bin/python -W ignore training/bench.py read runs/ref2/clean3/*

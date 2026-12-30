@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0, '.')
+import sys; sys.path.insert(0, 'training')
 import numpy as np, soundfile as sf, torch, acoustic as a, vocoder
 from pathlib import Path
 n, v = vocoder.load_int8(a.Acoustic(), Path('runs/acoustic/bi1/tomorin-text.npz')).eval(), vocoder.load_int8()

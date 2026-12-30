@@ -1,7 +1,7 @@
 """Hold the Rust runtime against the Python code it copies.
 
-PYTHONPATH=. .venv/bin/python runtime/compare.py text     every phone, on real sentences and on random hard text
-PYTHONPATH=. .venv/bin/python runtime/compare.py sound    spectrum, pitch and samples, without the random breath
+PYTHONPATH=training .venv/bin/python runtime/compare.py text     every phone, on real sentences and on random hard text
+PYTHONPATH=training .venv/bin/python runtime/compare.py sound    spectrum, pitch and samples, without the random breath
 """
 
 import random
@@ -61,7 +61,7 @@ def compare_text():
 def compare_sound():
     texts = [t for f, n in (('zh399', 60), ('en200', 40), ('hard100', 10)) for t in Path(f'runs/seed/{f}.txt').read_text().splitlines()[:n]]
     texts = [t for t in texts if expected(t) != 'ERROR'] + ['嗯。', '好', 'OK', '是，不是！']
-    net, voice, rows = load_int8(acoustic.Acoustic(), acoustic.MODEL), load_int8(), []
+    net, voice, rows = load_int8(acoustic.Acoustic(), acoustic.VOICE), load_int8(), []
     with tempfile.TemporaryDirectory() as folder:
         phones(texts, folder)
         for i, text in enumerate(texts):
