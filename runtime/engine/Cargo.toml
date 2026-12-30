@@ -1,0 +1,9 @@
+[package]
+name = "tomorin-engine"
+version = "0.1.0"
+edition = "2024"
+description = "The numeric half of the voice"
+publish = false
+
+[lints]
+workspace = true

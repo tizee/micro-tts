@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>tomorin</title>
+<style>
+  body { font: 1rem/1.6 system-ui; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color-scheme: light dark }
+  textarea { box-sizing: border-box; width: 100%; font: inherit }
+</style>
+<h1>tomorin</h1>
+<p><label for="text">要读的文字</label></p>
+<textarea id="text" rows="7">早上好！今天 23~28℃，降水概率 30%，出门记得带伞。
+你 9:30 有个会，10 点半要取快递，取件码是 482913。
+昨天你走了 8,532 步，睡了 7.5h，还不错哦~
+Your flight MU5101 leaves at 7:00 PM. 需要我提前叫车吗？</textarea>
+<p>
+  <button id="live">像回复一样边写边读</button>
+  <button id="whole">整段读</button>
+  <button id="stop">停止</button>
+</p>
+<p id="state" role="status">正在加载声音</p>
+<script type="module">
+  import { Voice } from './tomorin.js'
+  const [text, live, whole, stop, state] = ['text', 'live', 'whole', 'stop', 'state'].map((id) => document.getElementById(id))
+  const show = (promise) => promise.then(() => (state.textContent = '读完了'), (error) => (state.textContent = String(error)))
+  const voice = await Voice.load()
+  state.textContent = '可以开始'
+  live.onclick = async () => {
+    const speech = voice.speak()
+    state.textContent = '正在读'
+    show(speech.done)
+    for (const token of text.value.match(/[^]{1,3}/g)) {
+      speech.write(token)
+      await new Promise((resolve) => setTimeout(resolve, 60))
+    }
+    speech.end()
+  }
+  whole.onclick = () => {
+    state.textContent = '正在读'
+    show(voice.speak(text.value).done)
+  }
+  stop.onclick = () => voice.stop()
+</script>

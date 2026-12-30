@@ -1,0 +1,40 @@
+[package]
+name = "tomorin"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Offline Mandarin and English speech in one voice, without dependencies"
+publish = false
+
+[dependencies]
+tomorin-engine = { path = "engine" }
+
+[lints]
+workspace = true
+
+[workspace]
+members = ["engine", "web"]
+
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# For the browser: everything but the numeric half is small. No LTO, because it handles all code alike and slows the loops.
+[profile.web]
+inherits = "release"
+lto = "off"
+
+[profile.web.package]
+tomorin = { opt-level = "z" }
+tomorin-web = { opt-level = "z" }

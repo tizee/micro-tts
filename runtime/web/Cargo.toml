@@ -1,0 +1,15 @@
+[package]
+name = "tomorin-web"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "The voice as one WebAssembly file"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+tomorin = { path = ".." }
+
+[lints]
+workspace = true

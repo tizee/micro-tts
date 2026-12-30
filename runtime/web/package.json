@@ -1,0 +1,13 @@
+{
+  "name": "tomorin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline Mandarin and English speech in the browser, in one voice",
+  "type": "module",
+  "exports": { ".": { "types": "./tomorin.d.ts", "default": "./tomorin.js" } },
+  "files": ["tomorin.js", "tomorin.d.ts", "worker.js", "tomorin.wasm"],
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "devDependencies": { "binaryen": "134.0.0" }
+}

@@ -1,0 +1,85 @@
+"""Hold the Rust runtime against the Python code it copies.
+
+PYTHONPATH=. .venv/bin/python runtime/compare.py text     every phone, on real sentences and on random hard text
+PYTHONPATH=. .venv/bin/python runtime/compare.py sound    spectrum, pitch and samples, without the random breath
+"""
+
+import random
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import torch
+
+import acoustic
+from vocoder import fill, inputs, load_int8
+
+PIECES = ('0 1 2 2 3 5 05 10 12 20 24 30 59 60 100 101 1000 1010 2000 2026 12345 10010 200000 1,234 12,34 1,2345 2,000,000 100000000 '
+          '13800138000 1234567890123 1.5 0.05 3.14159 1.2.3 v2.0.1 V1.0 . .. ... … …… —— - -- – ~ ～ / : : :: % % ° °C ℃ ms s min mins h kg km cm mm m '
+          '年 月 日 号 个 第 第2 2个 点 分 秒 台 倍 一 不 不是 一个 一样 十一 一月 星期一 地 慢慢地 高高兴兴地 重启 太长了 银行 行 长大 调 得 了 都 '
+          'A a A B API GPU OK README NASA U.S. I I\'m it\'s API\'s boss\'s DON\'T don’t ’ ‘ “ ” " \' ` * # _ a_b x-ray and/or v V hello Room Docker '
+          'issue cache tomorin qwen zzzzq strengths antidisestablishmentarianism ， 。 ！ ？ 、 ； ： , ! ? ; ( ) （ ） [ ] 【 】 《 》 １２ ３.５ 岤 é + = $ ¥ ￥ € £ $2 ¥1.50 $3.05 £0.01 12.00 & @ × → | • ▪ · 「 」 ㎡ °F g L ml kcal m/s /h /天 / 次/ 元 元/ 万 亿 million AM PM am p.m. G1234 A2039 CA-981 SF 010-62345678 138-0013-8000 400-820-8820 号 码 验证码 是 为 3/4 12/25 5/3 120/80 1/2 0/5 24/7 2026/1/5 2026-13-40 98年 08年 26年 10年 底 代 前 年3月 到 2到3 2-3 1000+ + ~5 ~~ -5 - https://a.com/b?c=1. http:// www.x.cn 链接 网址： [文](http://a.b/c) ![x](y) example.com a@b.co Dr. Mrs. vs. U.S. e.g. notes.txt Ａ ＋ ％ ／ － ＠ －5 half').split()
+
+
+def phones(texts, *folder):
+    """What both sides say for every text. Errors count as the same whatever the words."""
+    with tempfile.NamedTemporaryFile('w', suffix='.txt') as f:
+        f.write('\n'.join(texts))
+        f.flush()
+        out = subprocess.run([Path(__file__).parent / 'target/release/examples/stages', f.name, *folder],
+                             capture_output=True, text=True, check=True).stdout
+    return ['ERROR' if line.startswith('ERROR') else line for line in out.splitlines()]
+
+
+def expected(text):
+    try:
+        out = acoustic.phonemes(text)
+    except ValueError:
+        return 'ERROR'
+    return ' '.join(f'{s}:{t}' for s, t, _ in out) if len(out) > 1 else 'ERROR'  # Python speaks an empty text as noise.
+
+
+def compare_text():
+    rng = random.Random(7)
+    real = [t for f in ('zh400', 'en200', 'hard100') for t in Path(f'runs/seed/{f}.txt').read_text().splitlines()]
+    real += [line.split('\t')[1] for line in Path('runs/corpus4/texts.tsv').read_text().splitlines()]
+    real += [line.split('\t')[1] for line in open('runs/cpp/labels.tsv')][::4]
+    words = [w for w in {line.split()[0].split('(')[0] for line in open('runs/en/cmudict.dict')} if re.fullmatch("[a-z']+", w)]
+    words = rng.sample(sorted(words), 20_000)
+    odd = [''.join(rng.choice(PIECES) + rng.choice(['', '', ' ']) for _ in range(rng.randint(1, 8))) for _ in range(200_000)]
+    for name, texts in (('real sentences', real), ('English words', words), ('random hard text', odd)):
+        bad = [(t, a, b) for t, a, b in zip(texts, map(expected, texts), phones(texts), strict=True) if a != b]
+        print(f'{name}: {len(texts)} texts, {len(bad)} differ')
+        for t, a, b in bad[:12]:
+            print(f'  {t!r}\n    python {a}\n    rust   {b}')
+
+
+@torch.inference_mode()
+def compare_sound():
+    texts = [t for f, n in (('zh399', 60), ('en200', 40), ('hard100', 10)) for t in Path(f'runs/seed/{f}.txt').read_text().splitlines()[:n]]
+    texts = [t for t in texts if expected(t) != 'ERROR'] + ['嗯。', '好', 'OK', '是，不是！']
+    net, voice, rows = load_int8(acoustic.Acoustic(), acoustic.MODEL), load_int8(), []
+    with tempfile.TemporaryDirectory() as folder:
+        phones(texts, folder)
+        for i, text in enumerate(texts):
+            x, frames = acoustic.plan(acoustic.phonemes(text), net)
+            index, place = acoustic.expand(frames)
+            mel, pitch, voiced = net.decode(x, index[None], place[None])
+            hz = 300 * torch.exp(pitch[0] / 4) * (voiced[0] > 0)
+            sound = voice(inputs(mel, fill(hz)[None], (hz > 0).float()[None]))[0].numpy()
+            mine = {k: np.fromfile(f'{folder}/{i}.{k}', 'f4') for k in ('mel', 'hz', 'sound')}
+            if len(mine['hz']) != len(hz) or len(mine['sound']) != len(sound):
+                raise SystemExit(f'{text}: {len(mine["hz"])} frames, Python has {len(hz)}')
+            error = mine['sound'] - sound
+            rows.append((abs(mine['mel'].reshape(-1, 80).T - mel[0].numpy()).max(), abs(mine['hz'] - hz.numpy()).max(),
+                         10 * np.log10((sound**2).sum() / (error**2).sum())))
+    mel, hz, clean = map(np.array, zip(*rows))
+    print(f'{len(texts)} texts, same frame counts. Largest difference: mel {mel.max():.1e}, pitch {hz.max():.1e} Hz. '
+          f'Sound against difference: median {np.median(clean):.0f} dB, worst {clean.min():.0f} dB')
+
+
+if __name__ == '__main__':
+    {'text': compare_text, 'sound': compare_sound}[sys.argv[1]]()
