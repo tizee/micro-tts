@@ -122,7 +122,7 @@ def verify():
     print(f'kept {len(kept)} of {len(paths)}')
 
 
-def clean_all():
+def clean_all(pitch):
     import soundfile as sf
 
     from clean import RATE, clean, load
@@ -144,7 +144,7 @@ def clean_all():
         low, high = SECONDS_PER_SYLLABLE
         if not low < pace < high:
             skipped['pace'] += 1
-        elif not MEDIAN_F0[0] < np_median(f0) < MEDIAN_F0[1]:
+        elif not pitch[0] < np_median(f0) < pitch[1]:
             skipped['pitch'] += 1
         else:
             sf.write(output, clean(x, f0), RATE)
@@ -161,14 +161,15 @@ def main():
     sub = parser.add_subparsers(dest='mode', required=True)
     sub.add_parser('select').add_argument('--count', type=int, required=True)
     sub.add_parser('verify')
-    sub.add_parser('clean')
+    sub.add_parser('clean').add_argument('--pitch', type=float, nargs=2, default=MEDIAN_F0, metavar=('LOW', 'HIGH'),
+                                         help='Drop clips whose median pitch in Hz is outside')
     args = parser.parse_args()
     if args.mode == 'select':
         select(args.count)
     elif args.mode == 'verify':
         verify()
     else:
-        clean_all()
+        clean_all(args.pitch)
 
 
 if __name__ == '__main__':

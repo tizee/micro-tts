@@ -129,11 +129,9 @@ def prepare():
     bundle = torchaudio.pipelines.MMS_FA
     aligner, letters = bundle.get_model(with_star=False).eval(), bundle.get_dict(star=None)
     texts, session = dict(rows()), vocoder.pitch_session()
-    dry = torch.load(vocoder.OUT / 'dry.pt', weights_only=True)[0]
-    volume = dry.square().mean().sqrt().item()  # The loudness the vocoder was trained at.
     clips, dropped = [], 0
     for name in (ROOT / 'kept.txt').read_text().split():
-        audio, mel, f0 = vocoder.analyze(ROOT / 'target' / f'{name}.wav', session, volume)
+        audio, mel, f0 = vocoder.analyze(ROOT / 'target' / f'{name}.wav', session, vocoder.LEVEL)
         phones = phonemes(texts[name])
         units = spellings(texts[name])
         low = torch.from_numpy(resample_poly(audio.numpy(), 2, 3).astype('f'))[None]
@@ -307,14 +305,14 @@ def sentences(clip):
                    mel=clip['mel'][:, first:last], f0=clip['f0'][first:last])
 
 
-def train(minutes, batch_size=16):
+def train(minutes, init, batch_size=16):
     device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
     clips = torch.load(DATA, weights_only=True)
     held = HELD_OUT if len(clips) > 5 * HELD_OUT else 1
     pool, checks = clips[:-held], [collate(clips[-held:], device)]
     pool += [part for clip in pool for part in sentences(clip)]
     torch.manual_seed(42)
-    net = Acoustic().to(device)
+    net = (load_int8(Acoustic(), init).train() if init else Acoustic()).to(device)
     critics = nn.ModuleList([MelCritic(32), MelCritic(48)]).to(device)
     g_opt = torch.optim.AdamW(net.parameters(), 1e-3, betas=(0.8, 0.99), weight_decay=0.01)
     d_opt = torch.optim.AdamW(critics.parameters(), 2e-4, betas=(0.8, 0.99))
@@ -390,22 +388,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='mode', required=True)
     sub.add_parser('prepare')
-    sub.add_parser('train').add_argument('--minutes', type=float, required=True)
+    command = sub.add_parser('train')
+    command.add_argument('--minutes', type=float, required=True)
+    command.add_argument('--init', type=Path, help='Continue from a finished network, such as voice/text.bin')
     command = sub.add_parser('speak')
     command.add_argument('text')
     command.add_argument('out', type=Path)
     command.add_argument('--model', type=Path, default=VOICE)
+    command.add_argument('--vocoder', type=Path, default=vocoder.VOICE)
     args = parser.parse_args()
     if args.mode == 'prepare':
         prepare()
     elif args.mode == 'train':
-        train(args.minutes)
+        train(args.minutes, args.init)
     else:
         start = perf_counter()
-        audio = synthesize(args.text, load_int8(Acoustic(), args.model), load_int8()).numpy()
+        audio = synthesize(args.text, load_int8(Acoustic(), args.model), load_int8(path=args.vocoder)).numpy()
         elapsed = perf_counter() - start
         sf.write(args.out, audio * min(0.12 / np.sqrt(np.mean(audio**2)), 0.95 / abs(audio).max()), RATE)
-        size = sum(p.stat().st_size for p in (args.model, vocoder.VOICE, lexicon.FILE))
+        size = sum(p.stat().st_size for p in (args.model, args.vocoder, lexicon.FILE))
         print(f'{args.out} {len(audio)/RATE:.2f}s, load+synthesis={elapsed:.3f}s, voice files={size} bytes')
 
 

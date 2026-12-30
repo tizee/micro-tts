@@ -1,6 +1,6 @@
-"""Train a sub-1 MB single-speaker vocoder on the dry recording and teacher speech.
+"""Train a sub-1 MB single-speaker vocoder on teacher speech and, if there is one, a long real recording.
 
-.venv/bin/python training/vocoder.py train --minutes 480 --init runs/vocoder/v1/float.pt
+CORPUS_ROOT=runs/corpus2 .venv/bin/python training/vocoder.py train --minutes 120 --init voice/vocoder.bin
 .venv/bin/python training/vocoder.py render runs/rvc/zero/06.wav ...
 
 Mel + F0 go in, a complex spectrum comes out. The network predicts phase, which
@@ -8,6 +8,7 @@ WORLD and the hand-written pulse source got audibly wrong.
 """
 
 import argparse
+import os
 from pathlib import Path
 from time import perf_counter
 
@@ -24,12 +25,13 @@ from rmvpe import pitch, pitch_session
 
 RATE, HOP, FFT, MELS, HARMONICS = 24000, 240, 960, 80, 32
 OUT = Path('runs/vocoder')
-DRY = Path('audio-data/tomorin-dry.wav')
-CORPUS = Path('runs/corpus')
+RECORDING = Path('audio-data/tomorin-dry.wav')
+CORPUS = Path(os.environ.get('CORPUS_ROOT', 'runs/corpus'))
+LEVEL = 0.1314  # RMS of every clip in training, for both networks.
 CHECKPOINT = OUT / 'float.pt'
 MODEL = OUT / 'tomorin.bin'  # What training writes.
 VOICE = Path('voice/vocoder.bin')  # The one in use. Replace it only after the listener agreed.
-HELD_OUT = [(783.73, 791.08), (955.04, 964.27)]  # Seconds, as in experiments/voice.py.
+HELD_OUT = [(783.73, 791.08), (955.04, 964.27)]  # Seconds of RECORDING, as in experiments/voice.py.
 SPEECH_CHECK = 20  # Teacher clips kept out of training.
 CROP = 51  # Frames, giving exactly half a second of audio.
 
@@ -162,43 +164,41 @@ def held_out_mask(frames):
     return mask
 
 
-def load_clips():
-    """Return [(audio, mel, f0)] with the dry recording first, then teacher speech."""
+def load_recording():
+    """The long recording as a list of one, or an empty list without it."""
+    if not RECORDING.exists():
+        return []
     cache = OUT / 'dry.pt'
     if not cache.exists():
-        torch.save(analyze(DRY, pitch_session()), cache)
-    dry = torch.load(cache, weights_only=True)
+        torch.save(analyze(RECORDING, pitch_session(), LEVEL), cache)
+    clip = torch.load(cache, weights_only=True)
+    if HELD_OUT[-1][1] > len(clip[0]) / RATE:
+        raise ValueError(f'HELD_OUT lies outside of {RECORDING}')
+    return [clip]
+
+
+def load_speech():
     names = (CORPUS / 'kept.txt').read_text().split()
-    cache = OUT / 'speech.pt'
+    cache = CORPUS / 'speech.pt'
     speech = torch.load(cache, weights_only=True) if cache.exists() else {}
     if list(speech) != names:
-        session, level = pitch_session(), dry[0].square().mean().sqrt().item()
-        speech = {n: analyze(CORPUS / 'target' / f'{n}.wav', session, level) for n in names}
+        session = pitch_session()
+        speech = {n: analyze(CORPUS / 'target' / f'{n}.wav', session, LEVEL) for n in names}
         torch.save(speech, cache)
-    return [dry, *speech.values()]
-
-
-def warm_start(net, path):
-    # Older checkpoints had fewer harmonics. Start the new input channels at zero.
-    state = torch.load(path, map_location='cpu', weights_only=True)
-    old = state['pre.weight']
-    count = (old.shape[1] - MELS - 2) // 2
-    weight = torch.zeros_like(net.pre.weight, device='cpu')
-    weight[:, :MELS + 2 + count] = old[:, :MELS + 2 + count]
-    weight[:, MELS + 2 + HARMONICS:][:, :count] = old[:, MELS + 2 + count:]
-    net.load_state_dict(state | {'pre.weight': weight})
+    return list(speech.values())
 
 
 def train(minutes, init):
     device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
     OUT.mkdir(parents=True, exist_ok=True)
-    clips = load_clips()
-    if len(clips) < 2 * SPEECH_CHECK:
-        raise ValueError(f'Only {len(clips) - 1} teacher clips')
+    recording, speech = load_recording(), load_speech()
+    if len(speech) < 2 * SPEECH_CHECK:
+        raise ValueError(f'Only {len(speech)} teacher clips')
+    clips = recording + speech
     pools, checks, frame, sample = ([], []), ([], []), [], []
     frames = samples = 0
     for i, (audio, _, f0) in enumerate(clips):
-        n, kind = len(f0), int(i > 0)
+        n, kind = len(f0), int(i >= len(recording))
         # Start only where the whole crop exists inside one clip. MPS does not check
         # index bounds, so a start past the end would silently read garbage.
         first = np.arange(n - CROP + 1)
@@ -213,8 +213,8 @@ def train(minutes, init):
             pools[kind].append(first + frames)
         frame.append(torch.arange(n) * HOP + samples)
         frames, samples = frames + n, samples + len(audio)
-    pools = [torch.from_numpy(np.concatenate(p)) for p in pools]
-    checks = [torch.from_numpy(np.concatenate(c)) for c in checks]
+    pools = [torch.from_numpy(np.concatenate(p)) for p in pools if p]
+    checks = [torch.from_numpy(np.concatenate(c)) for c in checks if c]
     audio = torch.cat([c[0] for c in clips]).to(device)
     mel = torch.cat([c[1] for c in clips], dim=1).to(device)
     hz = torch.cat([fill(c[2]) for c in clips]).to(device)
@@ -227,23 +227,20 @@ def train(minutes, init):
         return inputs(mel[:, i].transpose(0, 1), hz[i], voiced[i]), audio[j]
 
     torch.manual_seed(42)
-    net = Vocoder()
-    if init:
-        warm_start(net, init)
-    net = net.to(device)
+    net = (load_int8(path=init) if init else Vocoder()).to(device)
     critics = nn.ModuleList([*(Critic(period=p) for p in (2, 3, 5, 7, 11)),
                              *(Critic(fft=n) for n in (512, 1024, 2048))]).to(device)
     g_opt = torch.optim.AdamW(net.parameters(), 5e-4, betas=(0.8, 0.99))
     d_opt = torch.optim.AdamW(critics.parameters(), 3e-4, betas=(0.8, 0.99))
     print(f'{sum(p.numel() for p in net.parameters())} parameters, '
-          f'{len(pools[0])} dry and {len(pools[1])} speech crops, {device}')
+          f'{" real and ".join(str(len(p)) for p in pools)} teacher crops, {device}')
     start, step, budget = perf_counter(), 0, minutes * 60
     # A trained generator only needs to wait until the new critics are useful.
     warm = 0 if init else 0.1
     while (progress := (perf_counter() - start) / budget) < 1:
         for opt, base in ((g_opt, 5e-4), (d_opt, 3e-4)):
             opt.param_groups[0]['lr'] = base * (0.05 + 0.95 * (1 - progress))
-        x, real = batch(torch.cat([p[torch.randint(len(p), (8,))] for p in pools]))
+        x, real = batch(torch.cat([p[torch.randint(len(p), (16 // len(pools),))] for p in pools]))
         fake = net(x)
         loss = spectral = mel_loss(fake, real)
         if progress > warm:
@@ -274,7 +271,7 @@ def train(minutes, init):
             torch.save(critics.state_dict(), OUT / 'critics.pt')
             export(net)
             print(f'{step} {perf_counter()-start:.0f}s held-out mel L1 '
-                  f'dry={error[0]:.4f} speech={error[1]:.4f}', flush=True)
+                  + ' '.join(f'{n}={e:.4f}' for n, e in zip(('real', 'teacher')[-len(error):], error)), flush=True)
     torch.save(net.state_dict(), CHECKPOINT)
     print(f'{step} steps, {(perf_counter()-start)/step:.3f}s per step')
     export(net)
@@ -292,14 +289,13 @@ def load_int8(net=None, path=None):
 @torch.inference_mode()
 def render(paths, model):
     net = load_int8(path=model)
-    dry, _, _ = torch.load(OUT / 'dry.pt', weights_only=True)
-    level = dry.square().mean().sqrt().item()
     session = pitch_session()
-    clips = {p.stem: analyze(p, session, level) for p in paths}
-    for i, (a, b) in enumerate(HELD_OUT, 1):
-        path = OUT / f'held{i}-source.wav'
-        sf.write(path, dry[round(a * RATE):round(b * RATE)].numpy(), RATE, subtype='FLOAT')
-        clips[f'held{i}'] = analyze(path, session)
+    clips = {p.stem: analyze(p, session, LEVEL) for p in paths}
+    for audio, *_ in load_recording():
+        for i, (a, b) in enumerate(HELD_OUT, 1):
+            path = OUT / f'held{i}-source.wav'
+            sf.write(path, audio[round(a * RATE):round(b * RATE)].numpy(), RATE, subtype='FLOAT')
+            clips[f'held{i}'] = analyze(path, session)
     for name, (audio, mel, f0) in clips.items():
         start = perf_counter()
         fake = net(inputs(mel[None], fill(f0)[None], (f0 > 0).float()[None]))[0]
@@ -317,7 +313,7 @@ def main():
     sub = parser.add_subparsers(dest='mode', required=True)
     command = sub.add_parser('train')
     command.add_argument('--minutes', type=float, required=True)
-    command.add_argument('--init', type=Path, help='Continue from an earlier float.pt')
+    command.add_argument('--init', type=Path, help='Continue from a finished network, such as voice/vocoder.bin')
     command = sub.add_parser('render')
     command.add_argument('paths', type=Path, nargs='+')
     command.add_argument('--model', type=Path, default=VOICE)

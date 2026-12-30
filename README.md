@@ -4,7 +4,7 @@
 
 **A 1 MB offline voice that speaks Mandarin, English and a mix of both, natively and in the browser.**
 
-[Results](#results) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Web guide](runtime/web/README.md) · [Training](training/README.md) · [What was tried](experiments/README.md)
+[Results](#results) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Web guide](runtime/web/README.md) · [Your own voice](training/new-voice.md) · [Training](training/README.md) · [What was tried](experiments/README.md)
 
 `micro-tts` is a small speech synthesizer for a personal assistant. It reads a reply aloud while the reply is still being
 written. The library, the program and the web package are called `tomorin`, after the voice.
@@ -170,8 +170,14 @@ ship, as 8-bit weights.
 | [`experiments/`](experiments) | Earlier ways that were tried and left |
 | [`runs/`](runs) | Records: scores, listening notes, logs, test sentences and scripts of single runs |
 
-Sound files, training caches and third-party data are not in the repository. The runtime builds without them, training
-does not run without them.
+The repository holds the finished voice, but no recordings, no sound of the teacher and no training weights. Training starts
+from the finished files or from zero.
+
+## Make your own voice
+
+The guide [Make your own voice](training/new-voice.md) shows how to change the voice or to tune this one, step by step. You need
+about ten seconds of speech, an NVIDIA card for the teacher and a night. The text rules, the dictionary and the runtime stay as
+they are.
 
 ## Known limits
 
@@ -184,7 +190,7 @@ does not run without them.
 
 The voice imitates a character from an anime, and so the actress behind her. This is an unofficial project without a
 connection to either. Do not use it to impersonate someone, and say that the speech is synthetic. Check the rights before
-you publish or sell something with this voice. The code works with another voice: [training](training/README.md) says how.
+you publish or sell something with this voice. The code also works with [your own voice](training/new-voice.md).
 
 ## Sources
 

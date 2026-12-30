@@ -17,7 +17,7 @@ Python code or train.
 - **Size limit**: the three files in `voice/` stay below 1,000,000 bytes together.
 - **Mandarin first.** A change for English must not make Mandarin worse.
 - **No dependencies in the runtime.** `binaryen` is only a build tool. `runtime` and `runtime/engine` forbid `unsafe`.
-- **Never commit sound files, or words written down from the recordings.** `.gitignore` ignores all of `runs/` and then lists
+- **Never commit sound files, training weights, or words written down from the recordings.** `.gitignore` ignores all of `runs/` and then lists
   what to keep.
 - **Code in `training/` never imports from `experiments/`.** The other way is fine.
 - **`README.md` and `README.zh-CN.md` say the same.** Change both.

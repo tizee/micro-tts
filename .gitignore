@@ -1,8 +1,12 @@
 /.venv/
 /.cache/
 /audio-data/
+# The teacher and its environment, see training/new-voice.md.
+/vox/
+/voxcpm2/
 
-# Experiments: 7 GB, mostly sound. Keep only the records and the scripts. The voice in use is in voice/.
+# Experiments: 7 GB, mostly sound. Keep only the records and the scripts, no training weights.
+# The finished voice is in voice/, and training can start from it.
 /runs/**
 !/runs/**/
 !/runs/**/*.csv
@@ -23,10 +27,6 @@
 !/runs/lora/meta.json
 !/runs/corpus/checked.jsonl
 !/runs/seed/*.txt
-# To train on, or to build the dictionary again.
-!/runs/acoustic/round3/float.pt
-!/runs/vocoder/float.pt
-!/runs/en/g2p/40x4.pt
 # Written down from recordings of others: lines of an anime and song texts. Never publish them.
 /runs/lora/data.json
 /runs/speak/ja.json

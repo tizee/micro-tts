@@ -1,4 +1,5 @@
-"""Read runs/corpus/texts.tsv with VoxCPM2 on the PC. Resumes from existing files.
+"""Read a list of sentences with VoxCPM2 in the voice of a recording. Needs an NVIDIA card and the model in the folder voxcpm2.
+Resumes from existing files.
 
 vox/Scripts/python.exe vox_speak.py texts.tsv ref.wav out --seed 42 [--ids retry.txt]
 """

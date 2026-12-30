@@ -1,7 +1,7 @@
 # Training
 
 Python code for the voice: from sentences to the three files in [`voice/`](../voice). Run everything from the root of the
-repository.
+repository. **To change or tune the voice, follow [Make your own voice](new-voice.md).** This page is the reference.
 
 | File | Work |
 |---|---|
@@ -13,8 +13,6 @@ repository.
 | `vocoder.py` | The network from a spectrum to sound |
 | `pack.py` | 8-bit weights in LZMA blocks |
 | `bench.py`, `tones.py` | Whisper read-back, quality score and tone check |
-
-The spelling network for English was trained by `runs/bench/run/g2p.py`.
 
 ## Environments
 
@@ -34,12 +32,13 @@ Set `HF_HOME=$PWD/.cache/hf HF_HUB_OFFLINE=1 TORCH_HOME=$PWD/.cache/torch` when 
 
 | Path | Content |
 |---|---|
-| `audio-data/tomorin-dry.wav` | The recording of the voice. Use your own for another voice |
+| `audio-data/tomorin-dry.wav` | A long real recording, 16 minutes here. Optional, only for the vocoder |
 | `.cache/rvc-assets/rmvpe.onnx` | Pitch model, source in `rmvpe.py` |
-| `runs/corpus/tatoeba.tsv`, `runs/en/eng_sentences.tsv.bz2` | Mandarin and English sentences of Tatoeba |
-| `runs/en/cmudict.dict` | CMUdict |
-| `runs/cpp/` | CPP and the labels of mili-yomi-zh |
-| `runs/hanzi/level-{1,2,3}.txt` | The Chinese national standard table of characters |
+| `runs/corpus/tatoeba.tsv`, `runs/en/eng_sentences.tsv.bz2` | Sentences of Tatoeba, only to choose other texts. The chosen ones are in the repository |
+| `runs/en/cmudict.dict` | CMUdict, only for a new dictionary |
+| `runs/cpp/` | CPP and the labels of mili-yomi-zh, only for a new dictionary |
+| `runs/hanzi/level-{1,2,3}.txt` | The Chinese national standard table of characters, only for a new dictionary |
+| `runs/en/g2p/40x4.pt` | The spelling network, only for a new dictionary. `runs/bench/run/g2p.py 40 4 MINUTES` makes it |
 
 ## Steps
 
