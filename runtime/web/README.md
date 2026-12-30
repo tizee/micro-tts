@@ -5,7 +5,7 @@ This file is all that a person or a coding agent needs to add the voice to an ap
 
 ## Install
 
-Copy `tomorin-0.2.0.tgz` into your project, so that the install also works on other machines:
+Copy `tomorin-0.3.0.tgz` into your project, so that the install also works on other machines:
 
 ```sh
 npm install ./vendor/tomorin-0.2.0.tgz
@@ -84,7 +84,7 @@ for (let piece; (piece = voice.next()); ) samples.push(piece.sound) // Float32Ar
 |---|---|
 | `await open(bytes)` | Unpacks the voice. Keep one: it holds about 13 MB |
 | `voice.write(text)`, `voice.end()` | As above. Without `end()` the last sentence may stay silent |
-| `voice.next(speed)` | Says the next piece: `{ sound, skipped }`. Undefined when no piece is ready |
+| `voice.next(speed)` | Says the next piece: `{ sound, skipped, marks }`. Undefined when no piece is ready |
 | `voice.clear()` | Forgets all text, before a new reading |
 
 What an app learned that plays the sound with an `<audio>` element:
@@ -93,8 +93,10 @@ What an app learned that plays the sound with an `<audio>` element:
   17 minutes of speech took 4.5 seconds on an M5.
 - **Safari lets a player begin only in a tap**, and the sound is not ready then. Play a short silent file with `loop = true` in the
   tap, and give the same element the real file later. Without `loop` the silence ends too early.
-- **To know which sentence is heard**, write one sentence after the other, take all pieces after each, and add up the samples. The
-  sound stays the same.
+- **To mark the words while they are heard**, use `marks`. Each has the place in the text, counted from `clear()`, and the second in this
+  piece at which it begins to sound; add the length of the pieces before. The voice decides these times itself before it makes the
+  sound, so they are exact and need no recognition afterwards. A number or a word is one mark, however long it is said.
+  Follow `audio.currentTime` in `requestAnimationFrame`: `timeupdate` comes only some four times a second.
 - **Wait between two pieces** (`setTimeout`), so that the worker hears a wish to stop.
 - **Limit the memory.** Sound takes 2.9 MB for each minute, so free a file when it was heard, and write a long one to the device
   (`createSyncAccessHandle` in the worker) instead of collecting it.

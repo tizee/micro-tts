@@ -12,5 +12,20 @@ export interface Engine {
   /** The text is complete. */
   end(): void
   /** Say the next piece. Undefined when no piece is ready. `speed` is 0.5 to 2. */
-  next(speed?: number): { sound: Float32Array<ArrayBuffer>; skipped: string } | undefined
+  next(speed?: number): Piece | undefined
+}
+
+export interface Piece {
+  sound: Float32Array<ArrayBuffer>
+  /** Characters left out. */
+  skipped: string
+  /** One for every Chinese character, word and number that is said, in order. */
+  marks: Mark[]
+}
+
+export interface Mark {
+  /** Where it stands in all text since `clear`, as an index of the string. */
+  text: number
+  /** When it begins, in seconds from the start of this piece. */
+  at: number
 }

@@ -34,10 +34,12 @@ static ONES: [&str; 20] = [
 ];
 static TENS: [&str; 10] = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 
-pub fn phones(text: &str, lexicon: &Lexicon) -> Result<Vec<Phone>, Error> {
+/// Phones, and for each the character of `text` that it belongs to.
+pub fn phones(text: &str, lexicon: &Lexicon) -> Result<(Vec<Phone>, Vec<usize>), Error> {
     let mut out = vec![Phone::new(",", 0)?]; // A sentence starts from silence, like after a comma.
+    let mut from = vec![0];
     let after_sound = |out: &[Phone]| out.last().is_some_and(|p| !p.is_pause());
-    for chunk in split(text)? {
+    for (chunk, at) in split(text)? {
         match chunk {
             Chunk::Pause(mark) => {
                 if after_sound(&out) {
@@ -46,24 +48,28 @@ pub fn phones(text: &str, lexicon: &Lexicon) -> Result<Vec<Phone>, Error> {
             }
             Chunk::Word(word) => out.extend(spell(&word, lexicon)?),
             Chunk::Hanzi(run) => {
-                for syllable in lexicon.chinese(&run)? {
+                for (syllable, at) in lexicon.chinese(&run)?.into_iter().zip(at) {
                     let tone = syllable.bytes().last().filter(u8::is_ascii_digit).ok_or(Error::Corrupt("tone"))? - b'0';
                     let (start, end) = parts(&syllable[..syllable.len() - 1]);
                     if !start.is_empty() {
                         out.push(Phone::new(&start, tone)?);
                     }
                     out.push(Phone::new(&end, tone)?);
+                    from.resize(out.len(), at);
                 }
+                continue;
             }
         }
+        from.resize(out.len(), at.first().copied().unwrap_or_default());
     }
     if out.len() == 1 {
         return Err(Error::Empty);
     }
     if after_sound(&out) {
         out.push(Phone::new(".", 0)?);
+        from.push(from.last().copied().unwrap_or_default());
     }
-    Ok(out)
+    Ok((out, from))
 }
 
 /// Split a syllable without its tone into the initial and the full final: jun is j + vn, you is iou.
@@ -150,8 +156,21 @@ fn pause(c: char) -> Option<&'static str> {
     })
 }
 
-/// Pauses, Latin words and runs of Chinese characters, after numbers became words.
-fn split(text: &str) -> Result<Vec<Chunk>, Error> {
+/// Text on its way to words. Every character knows which one of the written text it comes from.
+struct Text {
+    chars: Vec<char>,
+    from: Vec<usize>,
+}
+
+impl std::ops::Deref for Text {
+    type Target = [char];
+    fn deref(&self) -> &[char] {
+        &self.chars
+    }
+}
+
+/// Pauses, Latin words and runs of Chinese characters, after numbers became words. With each, where its characters come from.
+fn split(text: &str) -> Result<Vec<(Chunk, Vec<usize>)>, Error> {
     let text = normalize(text)?;
     let known = |c: char| hanzi(c) || letter(c) || c == '\'' || c.is_whitespace() || pause(c).is_some();
     let bad: String = text.iter().filter(|c| !known(**c)).collect();
@@ -167,11 +186,11 @@ fn split(text: &str) -> Result<Vec<Chunk>, Error> {
     while i < text.len() {
         let (run, word) = (count(&text, i, hanzi), count(&text, i, |c| letter(c) || c == '\''));
         if run > 0 {
-            out.push(Chunk::Hanzi(text[i..i + run].to_vec()));
+            out.push((Chunk::Hanzi(text[i..i + run].to_vec()), text.from[i..i + run].to_vec()));
         } else if word > 0 {
-            out.push(Chunk::Word(text[i..i + word].iter().collect()));
+            out.push((Chunk::Word(text[i..i + word].iter().collect()), vec![text.from[i]]));
         } else if let Some(mark) = pause(text[i]) {
-            out.push(Chunk::Pause(mark));
+            out.push((Chunk::Pause(mark), vec![text.from[i]]));
         }
         i += (run + word).max(1);
     }
@@ -179,21 +198,34 @@ fn split(text: &str) -> Result<Vec<Chunk>, Error> {
 }
 
 /// Go through the text once. `rule` sees the text and a position, and returns how much to replace with what.
-fn replace(text: &[char], rule: impl Fn(&[char], usize) -> Option<(usize, String)>) -> Vec<char> {
+fn replace(text: &Text, rule: impl Fn(&[char], usize) -> Option<(usize, String)>) -> Text {
     go_through(text, &rule)
 }
 
 type Rule<'a> = &'a dyn Fn(&[char], usize) -> Option<(usize, String)>;
 
 /// One copy for all rules. As part of `replace`, the loop would be compiled again for each of them.
-fn go_through(text: &[char], rule: Rule) -> Vec<char> {
-    let (mut out, mut i) = (Vec::with_capacity(text.len()), 0);
+fn go_through(text: &Text, rule: Rule) -> Text {
+    let mut out = Text { chars: Vec::with_capacity(text.len()), from: Vec::with_capacity(text.len()) };
+    let mut i = 0;
     while i < text.len() {
         if let Some((size, new)) = rule(text, i) {
-            out.extend(new.chars());
+            // What a rule leaves as it was keeps its place. The rest comes from the first character that changed.
+            let mut old = i;
+            let mut same = true;
+            for c in new.chars() {
+                same &= old < i + size && text[old] == c;
+                while !same && old + 1 < i + size && text[old].is_whitespace() {
+                    old += 1;
+                }
+                out.chars.push(c);
+                out.from.push(text.from[old.min(i + size - 1)]);
+                old += usize::from(same);
+            }
             i += size;
         } else {
-            out.push(text[i]);
+            out.chars.push(text[i]);
+            out.from.push(text.from[i]);
             i += 1;
         }
     }
@@ -235,7 +267,7 @@ fn values(t: &[char], i: usize) -> [Option<usize>; 2] {
 }
 
 /// Numbers followed by something that `rule` reads, with spaces between them. `rule` returns the end and the words.
-fn measured(t: &[char], rule: impl Fn(&[char], &[char], usize) -> Option<(usize, String)>) -> Vec<char> {
+fn measured(t: &Text, rule: impl Fn(&[char], &[char], usize) -> Option<(usize, String)>) -> Text {
     replace(t, |t, i| {
         values(t, i).into_iter().flatten().find_map(|end| rule(&t[i..end], t, spaces(t, end)).map(|(end, new)| (end - i, new)))
     })
@@ -311,7 +343,7 @@ fn markdown_link(t: &[char], i: usize) -> Option<(String, usize)> {
     fits.then(|| (t[open + 1..close].iter().collect(), end + 1))
 }
 
-fn normalize(text: &str) -> Result<Vec<char>, Error> {
+fn normalize(text: &str) -> Result<Text, Error> {
     // Full-width letters and signs, but not the Chinese marks, and other forms of the hyphen.
     let narrow = |c: char| match c {
         '！' | '（' | '）' | '，' | '：' | '；' | '？' => c,
@@ -319,7 +351,8 @@ fn normalize(text: &str) -> Result<Vec<char>, Error> {
         '−' | '–' => '-',
         _ => c,
     };
-    let t: Vec<char> = text.chars().map(narrow).collect();
+    let chars: Vec<char> = text.chars().map(narrow).collect();
+    let t = Text { from: (0..chars.len()).collect(), chars };
     let t = replace(&t, |t, i| markdown_link(t, i).map(|(words, end)| (end - i, words)));
     // Bare numbers stay Mandarin.
     let english = !t.iter().any(|c| hanzi(*c)) && t.windows(3).any(|w| w.iter().all(|c| letter(*c)));
@@ -529,7 +562,7 @@ fn position(sign: char) -> Option<usize> {
 }
 
 /// 3-5, 10% ~ 20%
-fn ranges(t: &[char], word: &str) -> Vec<char> {
+fn ranges(t: &Text, word: &str) -> Text {
     replace(t, |t, i| {
         let sign = spaces(t, i);
         let next = spaces(t, sign + 1);
@@ -544,7 +577,7 @@ fn about(t: &[char], i: usize) -> Option<usize> {
     (matches!(t[i], '~' | '～') && at(t, next, digit)).then_some(next - i)
 }
 
-fn equals(t: &[char], word: &str) -> Vec<char> {
+fn equals(t: &Text, word: &str) -> Text {
     replace(t, |t, i| {
         let sign = spaces(t, i);
         let next = spaces(t, sign + 1);
@@ -557,7 +590,7 @@ fn minus(t: &[char], i: usize) -> bool {
 }
 
 /// Read 8:30, and 8:30:05 if `seconds`, otherwise 8:30 AM.
-fn clocks(t: &[char], seconds: bool, say: &dyn Fn([usize; 3], &str) -> String) -> Result<Vec<char>, Error> {
+fn clocks(t: &Text, seconds: bool, say: &dyn Fn([usize; 3], &str) -> String) -> Result<Text, Error> {
     let find = |t: &[char], i: usize| {
         let edge = |c: char| digit(c) || c == ':';
         let hour = count(t, i, digit);
@@ -679,7 +712,7 @@ fn english_money(t: &[char], i: usize) -> Option<(usize, String)> {
     Some((end - i, format!(" {} {name}{} {cents}", english_value(&whole), plural(whole == ['1']))))
 }
 
-fn normalize_english(t: &[char]) -> Result<Vec<char>, Error> {
+fn normalize_english(t: &Text) -> Result<Text, Error> {
     let t = replace(t, |t, i| {
         let ([year, month, day], end) = date(t, i)?;
         let name = MONTHS.get(month.checked_sub(1)?)?;
@@ -722,7 +755,7 @@ mod tests {
         for line in include_str!("../tests/everyday.tsv").lines() {
             let (text, want) = line.split_once('\t').unwrap_or_default();
             let said = split(text).map(|chunks| {
-                let words = chunks.into_iter().map(|c| match c {
+                let words = chunks.into_iter().map(|(c, _)| match c {
                     Chunk::Pause(mark) => mark.to_owned(),
                     Chunk::Word(word) => word,
                     Chunk::Hanzi(run) => run.into_iter().collect(),

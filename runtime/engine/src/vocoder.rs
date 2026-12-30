@@ -12,7 +12,8 @@ use std::f32::consts::TAU;
 
 /// Samples per second.
 pub const RATE: usize = 24_000;
-const HOP: usize = 240;
+/// Samples in a frame.
+pub const HOP: usize = 240;
 const FFT: usize = 960;
 const BINS: usize = FFT / 2 + 1;
 const WIDTH: usize = 128;

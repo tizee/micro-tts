@@ -25,7 +25,7 @@ pub use tomorin_engine::{Frames, Phone, RATE, SYMBOLS};
 
 use lexicon::Lexicon;
 use std::fmt;
-use tomorin_engine::{Acoustic, Corrupt, Vocoder, read};
+use tomorin_engine::{Acoustic, Corrupt, HOP, Vocoder, read};
 
 /// Why there is no sound.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -74,6 +74,15 @@ const GAIN: f32 = 0.89;
 const AFTER_COMMA: f32 = 0.27;
 const AFTER_SENTENCE: f32 = 0.55;
 
+/// When a part of a text begins to sound.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Mark {
+    /// Which character of the text, counted in `char`s.
+    pub text: usize,
+    /// Which sample of the sound.
+    pub sample: usize,
+}
+
 /// Sound for a text that may hold anything.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Reading {
@@ -81,6 +90,8 @@ pub struct Reading {
     pub sound: Vec<f32>,
     /// Characters left out.
     pub skipped: String,
+    /// One for every Chinese character, word and number that is said, in order. A number is one, however many words it has.
+    pub marks: Vec<Mark>,
 }
 
 /// Dictionary and both networks, ready to speak.
@@ -110,12 +121,26 @@ impl Voice {
 
     /// Text to 24 kHz samples. `speed` 1 is the natural pace. Fails if a character has no known reading.
     pub fn speak(&self, text: &str, speed: f32) -> Result<Vec<f32>, Error> {
-        let mut frames = self.frames(&self.phones(text)?, speed)?;
+        Ok(self.speak_marked(text, speed)?.0)
+    }
+
+    fn speak_marked(&self, text: &str, speed: f32) -> Result<(Vec<f32>, Vec<Mark>), Error> {
+        let (phones, from) = text::phones(text, &self.lexicon)?;
+        let mut frames = self.frames(&phones, speed)?;
         frames.breathe();
+        // The sound begins in the middle of the first frame, so frame n is at sample n * HOP.
+        let mut marks: Vec<Mark> = Vec::new();
+        let mut frame = 0;
+        for ((phone, text), length) in phones.iter().zip(from).zip(&frames.lengths) {
+            if !phone.is_pause() && marks.last().is_none_or(|m| m.text < text) {
+                marks.push(Mark { text, sample: frame * HOP });
+            }
+            frame += length;
+        }
         let mut sound = self.sound(&frames);
         // The same gain for every text, so that the pieces of a stream fit together.
         sound.iter_mut().for_each(|v| *v = (*v * GAIN).clamp(-1.0, 1.0));
-        Ok(sound)
+        Ok((sound, marks))
     }
 
     /// Like `speak`, for one piece of a longer text that nobody checked. Leaves out what cannot be said, and ends with
@@ -124,12 +149,12 @@ impl Voice {
         let pause = if text.trim_end().ends_with(['，', ',']) { AFTER_COMMA } else { AFTER_SENTENCE };
         let (mut text, mut skipped) = (text.to_owned(), String::new());
         loop {
-            match self.speak(&text, speed) {
-                Ok(mut sound) => {
+            match self.speak_marked(&text, speed) {
+                Ok((mut sound, marks)) => {
                     sound.resize(sound.len() + (pause / speed * RATE as f32) as usize, 0.0);
-                    return Ok(Reading { sound, skipped });
+                    return Ok(Reading { sound, skipped, marks });
                 }
-                Err(Error::Empty) => return Ok(Reading { sound: Vec::new(), skipped }),
+                Err(Error::Empty) => return Ok(Reading { sound: Vec::new(), skipped, marks: Vec::new() }),
                 Err(Error::Unreadable(bad)) => {
                     text = text.chars().map(|c| if bad.contains(c) { ' ' } else { c }).collect();
                     skipped += &bad;
@@ -146,7 +171,7 @@ impl Voice {
 
     /// First step: how the text is said.
     pub fn phones(&self, text: &str) -> Result<Vec<Phone>, Error> {
-        text::phones(text, &self.lexicon)
+        Ok(text::phones(text, &self.lexicon)?.0)
     }
 
     /// Second step: spectrum and pitch.

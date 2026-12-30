@@ -17,7 +17,7 @@ pub use acoustic::{Acoustic, Frames};
 pub use pack::read;
 pub use phone::{Phone, SYMBOLS};
 pub use speller::Speller;
-pub use vocoder::{RATE, Vocoder};
+pub use vocoder::{HOP, RATE, Vocoder};
 
 /// A voice file is damaged or belongs to another version.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

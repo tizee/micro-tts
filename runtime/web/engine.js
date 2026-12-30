@@ -25,7 +25,10 @@ export async function open(bytes) {
       const size = wasm.next(speed)
       if (size < 0) throw new Error(note())
       if (size === 0) return undefined
-      return { sound: new Float32Array(wasm.memory.buffer, wasm.sound(), size).slice(), skipped: note() }
+      const pairs = new Uint32Array(wasm.memory.buffer, wasm.marks(), wasm.marks_size())
+      const marks = []
+      for (let i = 0; i < pairs.length; i += 2) marks.push({ text: pairs[i], at: pairs[i + 1] / RATE })
+      return { sound: new Float32Array(wasm.memory.buffer, wasm.sound(), size).slice(), skipped: note(), marks }
     },
   }
 }

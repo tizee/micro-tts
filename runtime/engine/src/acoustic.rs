@@ -23,6 +23,8 @@ pub struct Frames {
     pub mel: Vec<[f32; MELS]>,
     /// Pitch in Hz, 0 where the voice does not vibrate.
     pub hz: Vec<f32>,
+    /// How many frames every phone lasts.
+    pub lengths: Vec<usize>,
 }
 
 impl Frames {
@@ -105,7 +107,7 @@ impl Acoustic {
         let mut mel = vec![[0.0; MELS]; frames];
         self.head.apply(x.as_flattened(), WIDTH, mel.as_flattened_mut());
         mel.as_flattened_mut().iter_mut().for_each(|v| *v = *v * 3.0 - 5.0);
-        Frames { mel, hz }
+        Frames { mel, hz, lengths: counts }
     }
 
     /// A code for every phone, and how many frames it lasts.

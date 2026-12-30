@@ -10,6 +10,10 @@ struct State {
     pieces: Vec<String>,
     input: Vec<u8>,
     sound: Vec<f32>,
+    /// Pairs: a place in the whole text, counted as JavaScript does, and the sample of `sound` at which it begins.
+    marks: Vec<u32>,
+    /// How much of the text lies before the next piece, counted in the same way.
+    before: usize,
     /// Characters left out, or what went wrong.
     note: String,
 }
@@ -67,6 +71,7 @@ pub extern "C" fn clear() {
     with(|s| {
         s.reader = Reader::new();
         s.pieces.clear();
+        s.before = 0;
     });
 }
 
@@ -88,10 +93,19 @@ pub extern "C" fn next(speed: f32) -> i32 {
 impl State {
     fn next(&mut self, speed: f32) -> Result<(), Error> {
         self.sound.clear();
+        self.marks.clear();
         let voice = self.voice.as_ref().ok_or(Error::Corrupt("not loaded"))?;
         while self.sound.is_empty() && !self.pieces.is_empty() {
-            let reading = voice.read(&self.pieces.remove(0), speed)?;
+            let piece = self.pieces.remove(0);
+            let reading = voice.read(&piece, speed)?;
             self.sound = reading.sound;
+            let mut places = vec![self.before];
+            places.extend(piece.chars().scan(self.before, |place, c| {
+                *place += c.len_utf16();
+                Some(*place)
+            }));
+            self.marks = reading.marks.iter().flat_map(|m| [places[m.text] as u32, m.sample as u32]).collect();
+            self.before += piece.encode_utf16().count();
             self.note += &reading.skipped;
         }
         Ok(())
@@ -102,6 +116,18 @@ impl State {
 #[unsafe(no_mangle)]
 pub extern "C" fn sound() -> *const f32 {
     with(|s| s.sound.as_ptr())
+}
+
+/// When each part of the text begins, for the sound of the last `next`: pairs of a place in the text and a sample.
+#[unsafe(no_mangle)]
+pub extern "C" fn marks() -> *const u32 {
+    with(|s| s.marks.as_ptr())
+}
+
+/// How many numbers `marks` has.
+#[unsafe(no_mangle)]
+pub extern "C" fn marks_size() -> usize {
+    with(|s| s.marks.len())
 }
 
 /// What `next` or `load` had to say, as UTF-8.
