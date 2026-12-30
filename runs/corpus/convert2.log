@@ -1,0 +1,331 @@
+runs/corpus/source/00000.wav: 806 frames, F0 median=233.7 Hz
+runs/corpus/source/00001.wav: 822 frames, F0 median=294.3 Hz
+runs/corpus/source/00003.wav: 702 frames, F0 median=367.1 Hz
+runs/corpus/source/00004.wav: 830 frames, F0 median=279.5 Hz
+runs/corpus/source/00005.wav: 862 frames, F0 median=259.3 Hz
+runs/corpus/source/00007.wav: 694 frames, F0 median=268.6 Hz
+runs/corpus/source/00008.wav: 774 frames, F0 median=239.4 Hz
+runs/corpus/source/00009.wav: 918 frames, F0 median=257.1 Hz
+runs/corpus/source/00012.wav: 990 frames, F0 median=267.7 Hz
+runs/corpus/source/00013.wav: 854 frames, F0 median=291.9 Hz
+runs/corpus/source/00014.wav: 694 frames, F0 median=288.3 Hz
+runs/corpus/source/00015.wav: 878 frames, F0 median=238.9 Hz
+runs/corpus/source/00016.wav: 534 frames, F0 median=348.6 Hz
+runs/corpus/source/00017.wav: 1046 frames, F0 median=296.5 Hz
+runs/corpus/source/00018.wav: 686 frames, F0 median=240.4 Hz
+runs/corpus/source/00019.wav: 934 frames, F0 median=236.0 Hz
+runs/corpus/source/00020.wav: 966 frames, F0 median=239.1 Hz
+runs/corpus/source/00021.wav: 526 frames, F0 median=230.7 Hz
+runs/corpus/source/00022.wav: 822 frames, F0 median=281.1 Hz
+runs/corpus/source/00023.wav: 710 frames, F0 median=332.4 Hz
+runs/corpus/source/00024.wav: 542 frames, F0 median=223.6 Hz
+runs/corpus/source/00025.wav: 750 frames, F0 median=258.8 Hz
+runs/corpus/source/00026.wav: 494 frames, F0 median=314.6 Hz
+runs/corpus/source/00027.wav: 670 frames, F0 median=222.8 Hz
+runs/corpus/source/00028.wav: 710 frames, F0 median=349.8 Hz
+runs/corpus/source/00029.wav: 686 frames, F0 median=275.0 Hz
+runs/corpus/source/00030.wav: 494 frames, F0 median=230.7 Hz
+runs/corpus/source/00031.wav: 654 frames, F0 median=238.3 Hz
+runs/corpus/source/00032.wav: 934 frames, F0 median=266.6 Hz
+runs/corpus/source/00033.wav: 670 frames, F0 median=257.0 Hz
+runs/corpus/source/00034.wav: 774 frames, F0 median=256.5 Hz
+runs/corpus/source/00035.wav: 686 frames, F0 median=404.0 Hz
+00035.wav: skipped for pitch
+runs/corpus/source/00036.wav: 702 frames, F0 median=198.9 Hz
+00036.wav: skipped for pitch
+runs/corpus/source/00037.wav: 742 frames, F0 median=255.9 Hz
+runs/corpus/source/00038.wav: 550 frames, F0 median=268.3 Hz
+runs/corpus/source/00039.wav: 542 frames, F0 median=206.6 Hz
+00039.wav: skipped for pitch
+runs/corpus/source/00042.wav: 630 frames, F0 median=267.7 Hz
+runs/corpus/source/00043.wav: 510 frames, F0 median=321.6 Hz
+runs/corpus/source/00044.wav: 462 frames, F0 median=316.1 Hz
+runs/corpus/source/00045.wav: 470 frames, F0 median=319.3 Hz
+runs/corpus/source/00046.wav: 942 frames, F0 median=264.2 Hz
+runs/corpus/source/00047.wav: 606 frames, F0 median=221.7 Hz
+runs/corpus/source/00050.wav: 598 frames, F0 median=279.3 Hz
+runs/corpus/source/00051.wav: 822 frames, F0 median=232.8 Hz
+runs/corpus/source/00052.wav: 462 frames, F0 median=294.0 Hz
+runs/corpus/source/00053.wav: 582 frames, F0 median=346.1 Hz
+runs/corpus/source/00054.wav: 998 frames, F0 median=265.3 Hz
+runs/corpus/source/00055.wav: 910 frames, F0 median=215.2 Hz
+00055.wav: skipped for pitch
+runs/corpus/source/00056.wav: 942 frames, F0 median=228.1 Hz
+runs/corpus/source/00057.wav: 646 frames, F0 median=262.5 Hz
+runs/corpus/source/00058.wav: 646 frames, F0 median=324.2 Hz
+runs/corpus/source/00059.wav: 598 frames, F0 median=197.8 Hz
+00059.wav: skipped for pitch
+runs/corpus/source/00060.wav: 742 frames, F0 median=315.3 Hz
+runs/corpus/source/00061.wav: 862 frames, F0 median=258.5 Hz
+runs/corpus/source/00062.wav: 422 frames, F0 median=346.4 Hz
+runs/corpus/source/00063.wav: 454 frames, F0 median=277.1 Hz
+runs/corpus/source/00064.wav: 502 frames, F0 median=324.3 Hz
+runs/corpus/source/00066.wav: 702 frames, F0 median=256.8 Hz
+runs/corpus/source/00067.wav: 550 frames, F0 median=213.8 Hz
+00067.wav: skipped for pitch
+runs/corpus/source/00069.wav: 774 frames, F0 median=330.0 Hz
+runs/corpus/source/00070.wav: 502 frames, F0 median=176.3 Hz
+00070.wav: skipped for pitch
+runs/corpus/source/00071.wav: 486 frames, F0 median=283.7 Hz
+runs/corpus/source/00073.wav: 486 frames, F0 median=262.7 Hz
+runs/corpus/source/00074.wav: 678 frames, F0 median=191.9 Hz
+00074.wav: skipped for pitch
+runs/corpus/source/00075.wav: 574 frames, F0 median=240.4 Hz
+runs/corpus/source/00077.wav: 598 frames, F0 median=239.5 Hz
+runs/corpus/source/00078.wav: 446 frames, F0 median=153.7 Hz
+00078.wav: skipped for pitch
+runs/corpus/source/00080.wav: 950 frames, F0 median=319.7 Hz
+runs/corpus/source/00081.wav: 694 frames, F0 median=242.2 Hz
+runs/corpus/source/00084.wav: 494 frames, F0 median=307.4 Hz
+runs/corpus/source/00085.wav: 422 frames, F0 median=300.5 Hz
+runs/corpus/source/00086.wav: 486 frames, F0 median=205.8 Hz
+00086.wav: skipped for pitch
+runs/corpus/source/00087.wav: 870 frames, F0 median=193.8 Hz
+00087.wav: skipped for pitch
+runs/corpus/source/00088.wav: 662 frames, F0 median=293.9 Hz
+runs/corpus/source/00090.wav: 558 frames, F0 median=297.6 Hz
+runs/corpus/source/00091.wav: 478 frames, F0 median=285.7 Hz
+runs/corpus/source/00092.wav: 814 frames, F0 median=333.3 Hz
+runs/corpus/source/00094.wav: 918 frames, F0 median=322.4 Hz
+runs/corpus/source/00095.wav: 638 frames, F0 median=294.5 Hz
+runs/corpus/source/00097.wav: 678 frames, F0 median=244.9 Hz
+runs/corpus/source/00098.wav: 806 frames, F0 median=257.2 Hz
+runs/corpus/source/00099.wav: 566 frames, F0 median=357.6 Hz
+runs/corpus/source/00100.wav: 894 frames, F0 median=285.1 Hz
+runs/corpus/source/00102.wav: 806 frames, F0 median=195.7 Hz
+00102.wav: skipped for pitch
+runs/corpus/source/00103.wav: 534 frames, F0 median=263.1 Hz
+runs/corpus/source/00104.wav: 486 frames, F0 median=200.7 Hz
+00104.wav: skipped for pitch
+runs/corpus/source/00105.wav: 430 frames, F0 median=227.9 Hz
+runs/corpus/source/00106.wav: 398 frames, F0 median=277.1 Hz
+runs/corpus/source/00107.wav: 934 frames, F0 median=259.6 Hz
+runs/corpus/source/00108.wav: 454 frames, F0 median=352.5 Hz
+runs/corpus/source/00110.wav: 422 frames, F0 median=246.2 Hz
+runs/corpus/source/00112.wav: 582 frames, F0 median=316.9 Hz
+runs/corpus/source/00113.wav: 446 frames, F0 median=260.6 Hz
+runs/corpus/source/00114.wav: 774 frames, F0 median=234.3 Hz
+runs/corpus/source/00117.wav: 462 frames, F0 median=291.8 Hz
+runs/corpus/source/00118.wav: 462 frames, F0 median=356.3 Hz
+runs/corpus/source/00120.wav: 542 frames, F0 median=210.3 Hz
+00120.wav: skipped for pitch
+runs/corpus/source/00121.wav: 510 frames, F0 median=250.3 Hz
+runs/corpus/source/00122.wav: 494 frames, F0 median=246.5 Hz
+runs/corpus/source/00123.wav: 510 frames, F0 median=362.3 Hz
+runs/corpus/source/00124.wav: 510 frames, F0 median=196.0 Hz
+00124.wav: skipped for pitch
+runs/corpus/source/00126.wav: 398 frames, F0 median=338.6 Hz
+runs/corpus/source/00127.wav: 454 frames, F0 median=214.4 Hz
+00127.wav: skipped for pitch
+runs/corpus/source/00128.wav: 734 frames, F0 median=206.5 Hz
+00128.wav: skipped for pitch
+runs/corpus/source/00129.wav: 462 frames, F0 median=207.4 Hz
+00129.wav: skipped for pitch
+runs/corpus/source/00130.wav: 542 frames, F0 median=262.5 Hz
+runs/corpus/source/00131.wav: 550 frames, F0 median=349.8 Hz
+runs/corpus/source/00132.wav: 582 frames, F0 median=202.2 Hz
+00132.wav: skipped for pitch
+runs/corpus/source/00133.wav: 798 frames, F0 median=255.9 Hz
+runs/corpus/source/00134.wav: 494 frames, F0 median=195.9 Hz
+00134.wav: skipped for pitch
+runs/corpus/source/00136.wav: 438 frames, F0 median=215.7 Hz
+00136.wav: skipped for pitch
+runs/corpus/source/00137.wav: 422 frames, F0 median=319.1 Hz
+runs/corpus/source/00138.wav: 502 frames, F0 median=198.1 Hz
+00138.wav: skipped for pitch
+runs/corpus/source/00140.wav: 590 frames, F0 median=263.0 Hz
+runs/corpus/source/00141.wav: 614 frames, F0 median=290.8 Hz
+runs/corpus/source/00143.wav: 374 frames, F0 median=347.2 Hz
+runs/corpus/source/00144.wav: 766 frames, F0 median=243.7 Hz
+runs/corpus/source/00145.wav: 478 frames, F0 median=191.1 Hz
+00145.wav: skipped for pitch
+runs/corpus/source/00146.wav: 526 frames, F0 median=277.7 Hz
+runs/corpus/source/00148.wav: 406 frames, F0 median=227.0 Hz
+runs/corpus/source/00149.wav: 662 frames, F0 median=219.6 Hz
+00149.wav: skipped for pitch
+runs/corpus/source/00152.wav: 582 frames, F0 median=259.5 Hz
+runs/corpus/source/00153.wav: 486 frames, F0 median=225.6 Hz
+runs/corpus/source/00154.wav: 590 frames, F0 median=402.9 Hz
+00154.wav: skipped for pitch
+runs/corpus/source/00155.wav: 558 frames, F0 median=299.5 Hz
+runs/corpus/source/00156.wav: 430 frames, F0 median=253.1 Hz
+runs/corpus/source/00157.wav: 414 frames, F0 median=176.7 Hz
+00157.wav: skipped for pitch
+runs/corpus/source/00158.wav: 566 frames, F0 median=363.4 Hz
+runs/corpus/source/00159.wav: 438 frames, F0 median=256.9 Hz
+runs/corpus/source/00160.wav: 670 frames, F0 median=247.5 Hz
+runs/corpus/source/00161.wav: 462 frames, F0 median=298.0 Hz
+runs/corpus/source/00162.wav: 486 frames, F0 median=236.8 Hz
+runs/corpus/source/00163.wav: 414 frames, F0 median=285.2 Hz
+runs/corpus/source/00164.wav: 758 frames, F0 median=199.3 Hz
+00164.wav: skipped for pitch
+runs/corpus/source/00165.wav: 486 frames, F0 median=206.1 Hz
+00165.wav: skipped for pitch
+runs/corpus/source/00166.wav: 766 frames, F0 median=207.6 Hz
+00166.wav: skipped for pitch
+runs/corpus/source/00167.wav: 422 frames, F0 median=191.2 Hz
+00167.wav: skipped for pitch
+runs/corpus/source/00168.wav: 910 frames, F0 median=219.2 Hz
+00168.wav: skipped for pitch
+runs/corpus/source/00169.wav: 638 frames, F0 median=268.1 Hz
+runs/corpus/source/00172.wav: 510 frames, F0 median=208.7 Hz
+00172.wav: skipped for pitch
+runs/corpus/source/00174.wav: 470 frames, F0 median=295.0 Hz
+runs/corpus/source/00175.wav: 526 frames, F0 median=352.5 Hz
+runs/corpus/source/00176.wav: 686 frames, F0 median=303.0 Hz
+runs/corpus/source/00177.wav: 438 frames, F0 median=277.1 Hz
+runs/corpus/source/00178.wav: 542 frames, F0 median=219.0 Hz
+00178.wav: skipped for pitch
+runs/corpus/source/00182.wav: 550 frames, F0 median=254.0 Hz
+runs/corpus/source/00183.wav: 438 frames, F0 median=354.7 Hz
+runs/corpus/source/00184.wav: 494 frames, F0 median=277.6 Hz
+runs/corpus/source/00186.wav: 534 frames, F0 median=258.9 Hz
+runs/corpus/source/00187.wav: 462 frames, F0 median=254.8 Hz
+runs/corpus/source/00188.wav: 438 frames, F0 median=222.3 Hz
+runs/corpus/source/00189.wav: 430 frames, F0 median=225.9 Hz
+runs/corpus/source/00190.wav: 438 frames, F0 median=220.8 Hz
+runs/corpus/source/00191.wav: 470 frames, F0 median=320.6 Hz
+runs/corpus/source/00193.wav: 550 frames, F0 median=249.6 Hz
+runs/corpus/source/00194.wav: 638 frames, F0 median=242.5 Hz
+runs/corpus/source/00196.wav: 454 frames, F0 median=258.2 Hz
+runs/corpus/source/00197.wav: 550 frames, F0 median=407.3 Hz
+00197.wav: skipped for pitch
+runs/corpus/source/00198.wav: 654 frames, F0 median=288.9 Hz
+runs/corpus/source/00199.wav: 398 frames, F0 median=354.3 Hz
+runs/corpus/source/00200.wav: 558 frames, F0 median=249.3 Hz
+runs/corpus/source/00201.wav: 462 frames, F0 median=193.8 Hz
+00201.wav: skipped for pitch
+runs/corpus/source/00203.wav: 566 frames, F0 median=292.7 Hz
+runs/corpus/source/00205.wav: 486 frames, F0 median=237.0 Hz
+runs/corpus/source/00206.wav: 606 frames, F0 median=297.3 Hz
+runs/corpus/source/00207.wav: 534 frames, F0 median=305.4 Hz
+runs/corpus/source/00208.wav: 422 frames, F0 median=275.3 Hz
+runs/corpus/source/00209.wav: 550 frames, F0 median=327.1 Hz
+runs/corpus/source/00211.wav: 462 frames, F0 median=245.4 Hz
+runs/corpus/source/00212.wav: 494 frames, F0 median=320.1 Hz
+runs/corpus/source/00213.wav: 454 frames, F0 median=384.4 Hz
+00213.wav: skipped for pitch
+runs/corpus/source/00214.wav: 742 frames, F0 median=223.2 Hz
+runs/corpus/source/00215.wav: 422 frames, F0 median=212.6 Hz
+00215.wav: skipped for pitch
+runs/corpus/source/00216.wav: 494 frames, F0 median=301.0 Hz
+runs/corpus/source/00217.wav: 606 frames, F0 median=290.0 Hz
+runs/corpus/source/00218.wav: 398 frames, F0 median=233.4 Hz
+runs/corpus/source/00219.wav: 518 frames, F0 median=325.9 Hz
+runs/corpus/source/00220.wav: 398 frames, F0 median=437.8 Hz
+00220.wav: skipped for pitch
+runs/corpus/source/00221.wav: 470 frames, F0 median=268.4 Hz
+runs/corpus/source/00222.wav: 470 frames, F0 median=241.4 Hz
+runs/corpus/source/00224.wav: 470 frames, F0 median=242.0 Hz
+runs/corpus/source/00225.wav: 430 frames, F0 median=253.5 Hz
+runs/corpus/source/00226.wav: 726 frames, F0 median=225.3 Hz
+runs/corpus/source/00228.wav: 494 frames, F0 median=282.8 Hz
+runs/corpus/source/00229.wav: 734 frames, F0 median=223.6 Hz
+runs/corpus/source/00230.wav: 710 frames, F0 median=195.4 Hz
+00230.wav: skipped for pitch
+runs/corpus/source/00231.wav: 518 frames, F0 median=269.4 Hz
+runs/corpus/source/00232.wav: 470 frames, F0 median=251.1 Hz
+runs/corpus/source/00233.wav: 974 frames, F0 median=216.0 Hz
+00233.wav: skipped for pitch
+runs/corpus/source/00234.wav: 470 frames, F0 median=305.9 Hz
+runs/corpus/source/00236.wav: 430 frames, F0 median=362.1 Hz
+runs/corpus/source/00237.wav: 454 frames, F0 median=294.6 Hz
+runs/corpus/source/00238.wav: 670 frames, F0 median=270.4 Hz
+runs/corpus/source/00239.wav: 630 frames, F0 median=371.8 Hz
+runs/corpus/source/00240.wav: 422 frames, F0 median=210.6 Hz
+00240.wav: skipped for pitch
+runs/corpus/source/00241.wav: 502 frames, F0 median=209.4 Hz
+00241.wav: skipped for pitch
+runs/corpus/source/00242.wav: 446 frames, F0 median=282.1 Hz
+runs/corpus/source/00243.wav: 526 frames, F0 median=240.0 Hz
+runs/corpus/source/00244.wav: 598 frames, F0 median=226.4 Hz
+runs/corpus/source/00245.wav: 646 frames, F0 median=279.7 Hz
+runs/corpus/source/00246.wav: 494 frames, F0 median=248.2 Hz
+runs/corpus/source/00247.wav: 686 frames, F0 median=239.1 Hz
+runs/corpus/source/00248.wav: 462 frames, F0 median=333.9 Hz
+runs/corpus/source/00249.wav: 574 frames, F0 median=282.3 Hz
+runs/corpus/source/00250.wav: 462 frames, F0 median=252.7 Hz
+runs/corpus/source/00251.wav: 670 frames, F0 median=274.2 Hz
+runs/corpus/source/00252.wav: 470 frames, F0 median=239.5 Hz
+runs/corpus/source/00253.wav: 534 frames, F0 median=266.8 Hz
+runs/corpus/source/00254.wav: 366 frames, F0 median=274.0 Hz
+runs/corpus/source/00255.wav: 430 frames, F0 median=203.1 Hz
+00255.wav: skipped for pitch
+runs/corpus/source/00256.wav: 406 frames, F0 median=282.2 Hz
+runs/corpus/source/00257.wav: 534 frames, F0 median=277.1 Hz
+runs/corpus/source/00258.wav: 726 frames, F0 median=218.3 Hz
+00258.wav: skipped for pitch
+runs/corpus/source/00259.wav: 774 frames, F0 median=269.1 Hz
+runs/corpus/source/00260.wav: 526 frames, F0 median=370.3 Hz
+runs/corpus/source/00261.wav: 502 frames, F0 median=274.0 Hz
+runs/corpus/source/00262.wav: 510 frames, F0 median=260.1 Hz
+runs/corpus/source/00263.wav: 390 frames, F0 median=418.5 Hz
+00263.wav: skipped for pitch
+runs/corpus/source/00264.wav: 670 frames, F0 median=204.2 Hz
+00264.wav: skipped for pitch
+runs/corpus/source/00265.wav: 446 frames, F0 median=329.6 Hz
+runs/corpus/source/00266.wav: 558 frames, F0 median=279.2 Hz
+runs/corpus/source/00267.wav: 694 frames, F0 median=353.8 Hz
+runs/corpus/source/00268.wav: 726 frames, F0 median=231.3 Hz
+runs/corpus/source/00269.wav: 454 frames, F0 median=332.1 Hz
+runs/corpus/source/00270.wav: 430 frames, F0 median=217.9 Hz
+00270.wav: skipped for pitch
+runs/corpus/source/00272.wav: 606 frames, F0 median=262.3 Hz
+runs/corpus/source/00273.wav: 454 frames, F0 median=230.1 Hz
+runs/corpus/source/00274.wav: 390 frames, F0 median=272.9 Hz
+runs/corpus/source/00275.wav: 430 frames, F0 median=228.9 Hz
+runs/corpus/source/00276.wav: 414 frames, F0 median=300.4 Hz
+runs/corpus/source/00277.wav: 478 frames, F0 median=196.6 Hz
+00277.wav: skipped for pitch
+runs/corpus/source/00278.wav: 542 frames, F0 median=393.3 Hz
+00278.wav: skipped for pitch
+runs/corpus/source/00279.wav: 662 frames, F0 median=307.6 Hz
+runs/corpus/source/00280.wav: 686 frames, F0 median=263.7 Hz
+runs/corpus/source/00281.wav: 638 frames, F0 median=356.6 Hz
+runs/corpus/source/00282.wav: 414 frames, F0 median=244.3 Hz
+runs/corpus/source/00283.wav: 614 frames, F0 median=257.5 Hz
+runs/corpus/source/00284.wav: 454 frames, F0 median=236.1 Hz
+runs/corpus/source/00286.wav: 422 frames, F0 median=249.9 Hz
+runs/corpus/source/00287.wav: 494 frames, F0 median=356.6 Hz
+runs/corpus/source/00288.wav: 606 frames, F0 median=225.7 Hz
+runs/corpus/source/00289.wav: 382 frames, F0 median=286.5 Hz
+runs/corpus/source/00291.wav: 494 frames, F0 median=229.3 Hz
+runs/corpus/source/00293.wav: 622 frames, F0 median=200.4 Hz
+00293.wav: skipped for pitch
+runs/corpus/source/00294.wav: 422 frames, F0 median=345.9 Hz
+runs/corpus/source/00295.wav: 470 frames, F0 median=246.3 Hz
+runs/corpus/source/00297.wav: 918 frames, F0 median=269.5 Hz
+runs/corpus/source/00298.wav: 462 frames, F0 median=315.1 Hz
+runs/corpus/source/00299.wav: 406 frames, F0 median=218.1 Hz
+00299.wav: skipped for pitch
+runs/corpus/source/00300.wav: 478 frames, F0 median=323.3 Hz
+runs/corpus/source/00302.wav: 534 frames, F0 median=345.5 Hz
+runs/corpus/source/00303.wav: 470 frames, F0 median=225.4 Hz
+runs/corpus/source/00304.wav: 550 frames, F0 median=347.8 Hz
+runs/corpus/source/00305.wav: 558 frames, F0 median=215.0 Hz
+00305.wav: skipped for pitch
+runs/corpus/source/00306.wav: 486 frames, F0 median=329.7 Hz
+runs/corpus/source/00307.wav: 542 frames, F0 median=264.7 Hz
+runs/corpus/source/00308.wav: 502 frames, F0 median=433.3 Hz
+00308.wav: skipped for pitch
+runs/corpus/source/00309.wav: 566 frames, F0 median=262.2 Hz
+runs/corpus/source/00310.wav: 494 frames, F0 median=294.4 Hz
+runs/corpus/source/00311.wav: 398 frames, F0 median=406.4 Hz
+00311.wav: skipped for pitch
+runs/corpus/source/00312.wav: 422 frames, F0 median=330.1 Hz
+runs/corpus/source/00313.wav: 542 frames, F0 median=280.2 Hz
+runs/corpus/source/00314.wav: 534 frames, F0 median=243.1 Hz
+runs/corpus/source/00315.wav: 446 frames, F0 median=200.2 Hz
+00315.wav: skipped for pitch
+runs/corpus/source/00316.wav: 510 frames, F0 median=231.7 Hz
+runs/corpus/source/00317.wav: 438 frames, F0 median=241.2 Hz
+runs/corpus/source/00318.wav: 438 frames, F0 median=183.2 Hz
+00318.wav: skipped for pitch
+runs/corpus/source/00319.wav: 846 frames, F0 median=254.6 Hz
+runs/corpus/source/00320.wav: 422 frames, F0 median=318.3 Hz
+runs/corpus/source/00321.wav: 542 frames, F0 median=266.2 Hz
+runs/corpus/source/00322.wav: 382 frames, F0 median=261.6 Hz
+runs/corpus/source/00323.wav: 454 frames, F0 median=270.3 Hz
+runs/corpus/source/00324.wav: 462 frames, F0 median=203.6 Hz
+00324.wav: skipped for pitch
+runs/corpus/source/00325.wav: 486 frames, F0 median=256.2 Hz

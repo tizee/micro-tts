@@ -1,0 +1,10 @@
+{
+ "P1": "tunede8",
+ "P2": "tunede4",
+ "P3": "zeroshot-mixed",
+ "P4": "tunede12",
+ "Q1": "tunede8",
+ "Q2": "qwen+rvc",
+ "Q3": "tunede4",
+ "Q4": "tunede12"
+}

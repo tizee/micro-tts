@@ -1,0 +1,10 @@
+"""Everyday words that must stay right. A public score alone let 鸭子 and 跑得快 break."""
+import lexicon as L
+W = '''鸭子 ya1 zi5|拳头 quan2 tou5|跑得快 pao3 de5 kuai4|银行 yin2 hang2|三行代码 san1 hang2 dai4 ma3|行数太多 hang2 shu4 tai4 duo1|重试一下 chong2 shi4 yi2 xia4|重新运行 chong2 xin1 yun4 xing2|数据为空 shu4 ju4 wei2 kong1|因为 yin1 wei4|成为 cheng2 wei2|为什么 wei4 shen2 me5|还没有完成 hai2 mei2 you3 wan2 cheng2|还给你 huan2 gei3 ni3|都在等你 dou1 zai4 deng3 ni3|我们都会 wo3 men5 dou1 hui4|首都 shou3 du1|了解 liao3 jie3|吃完了 chi1 wan2 le5|长度 chang2 du4|队长 dui4 zhang3|最长的 zui4 chang2 de5|得到 de2 dao4|变得很好 bian4 de5 hen3 hao3|目的地 mu4 di4 di4|慢慢地走 man4 man4 de5 zou3|调用函数 diao4 yong4 han2 shu4|调整参数 tiao2 zheng3 can1 shu4|参与 can1 yu4|人参 ren2 shen1|朝鲜 chao2 xian3|音乐 yin1 yue4|快乐 kuai4 le4|只有 zhi3 you3|一只猫 yi4 zhi1 mao1|出差 chu1 chai1|便宜 pian2 yi5|方便 fang1 bian4|大部分 da4 bu4 fen5|充分 chong1 fen4|分支 fen1 zhi1|弟弟 di4 di5|妻子 qi1 zi5|存储 cun2 chu3|卷心菜 juan3 xin1 cai4|当成 dang4 cheng2|正当 zheng4 dang4|应该 ying1 gai1|响应 xiang3 ying4|应用 ying4 yong4|处理 chu3 li3|到处 dao4 chu4|空间 kong1 jian1|有空 you3 kong4|传输 chuan2 shu1|转发 zhuan3 fa1|头发 tou2 fa5|降低 jiang4 di1|投降 tou2 xiang2|觉得 jue2 de5|睡觉 shui4 jiao4|背景 bei4 jing3|没有 mei2 you3|淹没 yan1 mo4|好奇 hao4 qi2|爱好 ai4 hao4|兴趣 xing4 qu4|高兴 gao1 xing4|会议 hui4 yi4|会计 kuai4 ji4|更新 geng1 xin1|更好 geng4 hao3|切换 qie1 huan4|一切 yi2 qie4|模式 mo2 shi4|模样 mu2 yang4|角色 jue2 se4|角度 jiao3 du4|量一下 liang2 yi2 xia4|数量 shu4 liang4|数一数 shu3 yi4 shu3|曲奇 qu3 qi2|落下 luo4 xia4|血压 xue4 ya1'''
+def check():
+    bad = [(w, ' '.join(L.chinese(w)), s) for w, s in (x.split(' ', 1) for x in W.split('|')) if ' '.join(L.chinese(w)) != s]
+    print(f'everyday words right {len(W.split("|")) - len(bad)}/{len(W.split("|"))}', bad); return bad
+if __name__ == '__main__':
+    from pypinyin import lazy_pinyin, Style
+    check(); import frontend
+    p = lambda w: ' '.join(lazy_pinyin(w, style=Style.TONE3, neutral_tone_with_five=True)); print('pypinyin wrong, 一 and 不 aside:', [(w, p(w)) for w, s in (x.split(' ', 1) for x in W.split('|')) if p(w) != s and '一' not in w and '不' not in w])

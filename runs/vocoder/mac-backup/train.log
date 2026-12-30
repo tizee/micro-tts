@@ -1,0 +1,3 @@
+517186 parameters, 96048 dry and 171368 speech crops, mps
+500 123s held-out mel L1 dry=0.2835 speech=0.2153
+1000 308s held-out mel L1 dry=0.2982 speech=0.2316

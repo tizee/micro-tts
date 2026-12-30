@@ -1,0 +1,43 @@
+real 727 against real 14: 0.881
+                        sim727   sim14     <1k    1-2k    2-4k    4-8k     8k+   H1-H2  HNRlow  HNRmid      F0  spread
+short sentences also in the corpus: 0
+                      like        F0    HNR<1k      1-2k    2-3.5k    3.5-6k unvoiced% unv.level     range       sec
+teacher4 zh          0.953     244.3      19.3       1.3      -2.3      -4.3      35.1     -13.5      14.9       3.1
+teacher4 en          0.887     238.9      18.8       0.3      -2.7      -4.4      33.5     -14.4      14.6       2.9
+teacher4 mix         0.956     254.1      18.5       1.4      -1.9      -4.3      34.7     -14.3      16.6       3.0
+round3 zh            0.944     265.4      24.2       4.0      -1.0      -3.2      30.6     -11.3      11.6       2.6
+round3 en            0.840     258.4      23.8       4.7      -1.0      -3.6      23.2     -12.8      12.9       2.4
+round3 mix           0.941     276.1      22.8       2.9      -1.2      -3.2      30.0     -11.8      13.8       2.6
+round3 short         0.885     264.6      21.3       2.0      -1.7      -3.2      31.0     -10.9      11.8       1.1
+round3 words         0.923     273.4      22.6       3.6      -0.9      -3.4      27.6     -11.9      12.6       1.9
+round4 zh            0.957     233.7      19.5       1.0      -2.3      -4.4      34.4     -12.6      13.9       2.7
+round4 en            0.906     229.9      19.7       1.3      -2.3      -4.5      26.2     -13.7      13.9       2.4
+round4 mix           0.957     246.8      19.5       1.1      -2.1      -4.2      34.2     -12.9      15.1       2.6
+round4 short         0.880     234.1      16.2      -0.3      -2.8      -4.6      36.9     -11.9      13.9       1.1
+round4 words         0.957     240.6      19.5       1.0      -2.3      -4.6      32.9     -13.5      14.1       2.0
+runs/judge4/round3-zh: error 1.2% (3/242), perfect sentences 18/20
+runs/judge4/round3-en: error 4.4% (6/135), perfect sentences 12/18
+runs/judge4/round3-mix: error 6.7% (12/180), perfect sentences 11/18
+runs/judge4/round3-short: error 1.3% (3/232), perfect sentences 45/48
+runs/judge4/round3-words: error 3.9% (8/203), perfect sentences 19/24
+runs/judge4/round4-zh: error 1.7% (4/242), perfect sentences 16/20
+runs/judge4/round4-en: error 3.0% (4/135), perfect sentences 14/18
+runs/judge4/round4-mix: error 4.4% (8/180), perfect sentences 13/18
+runs/judge4/round4-short: error 2.2% (5/232), perfect sentences 44/48
+runs/judge4/round4-words: error 10.8% (22/203), perfect sentences 12/24
+NOT READ zh400 354: Cannot read these characters: 岤
+NOT READ hard100 081: Cannot read these characters: 攞
+runs/seed/round4-zh400: error 2.8% (230/8362), perfect sentences 244/399
+runs/seed/round4-en200: error 2.4% (51/2134), perfect sentences 168/200
+runs/seed/round4-hard100: error 30.6% (1602/5239), perfect sentences 34/99
+runs/seed/round3-en200: error 2.4% (52/2134), perfect sentences 166/200
+runs/seed/round3-hard100: error 29.9% (1565/5239), perfect sentences 38/99
+runs/seed/round3-zh400: error 2.4% (201/8362), perfect sentences 279/399
+== tones, checker fitted on the old teacher
+8404 syllables: recognised 72.5%, clearly wrong 2.1%
+8050 syllables: recognised 63.2%, clearly wrong 4.7%
+27255 syllables. Unseen teacher clips: recognised 66.8%, clearly wrong 2.9%
+== tones, checker fitted on the new teacher
+8404 syllables: recognised 70.7%, clearly wrong 1.5%
+8050 syllables: recognised 66.1%, clearly wrong 2.1%
+DONE

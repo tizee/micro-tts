@@ -1,0 +1,8 @@
+{
+ "R1": "ref-after",
+ "R2": "ref-before",
+ "R3": "ref-after+output",
+ "S1": "ref-before",
+ "S2": "ref-after",
+ "S3": "ref-after+output"
+}

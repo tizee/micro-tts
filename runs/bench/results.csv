@@ -1,0 +1,26 @@
+system,texts,error,perfect,utmos,notes
+chotu v0.3 int8_all af_heart,20 en,3/140,17/20,4.36,Apache-2.0; config.json says 4.31 for all voices
+teacher VoxCPM2,20 zh held-out,0/242,20/20,2.43,clips were already filtered by the same Whisper
+ours v1 old start,20 zh held-out,5/242,15/20,2.20,
+ours v1 comma start,20 zh held-out,5/242,16/20,2.30,current default
+ours v2 critic edges,20 zh held-out,11/242,12/20,2.21,rejected; also 37/48 vs 42/48 short sentences
+teacher VoxCPM2,6 en,-,-,2.98,same voice in English
+ours v1 comma start + breath noise,20 zh held-out,4/242,16/20,2.31,current default; 42/48 short sentences
+ours bi1,20 zh held-out,5/242,16/20,2.23,rejected as default: 35/48 short sentences; 46/48 after a spoken lead-in
+ours bi1,20 en held-out,16/150,9/20,2.36,teacher 1/150 and UTMOS 3.00
+ours bi1,20 mixed held-out,20/199,11/20,2.23,teacher 1/199 and UTMOS 2.58
+ours bi-pitch,20 zh held-out,7/242,14/20,2.32,spectrum drawn from known pitch; clarity equals teacher; 39/48 short sentences
+ours bi-pitch,20 en held-out,17/150,11/20,2.54,
+ours bi-pitch,20 mixed held-out,10/199,15/20,2.27,
+ours round3,399 zh public (岤 skipped),201/8362,279/399,,current default bi3 with the same dictionary 228/8362 and 264; difference within noise; tones 72.5% recognised 2.1% wrong
+ours round3,200 en public,52/2134,166/200,,bi3 55/2134 and 160
+ours round3,99 hard public,1565/5239,38/99,,bi3 1056 and 31; most extra errors are Whisper repeating itself on stuttered text
+ours round3,20 zh held-out,3/242,18/20,,45/48 short sentences
+ours round3,20 en held-out,10/150,12/20,,
+ours round3,20 mixed held-out,14/199,12/20,,
+ours round4,399 zh public,230/8362,244/399,,significantly worse than round3 (sign test p=0.002)
+ours round4,200 en public,51/2134,168/200,,same as round3
+ours round4,99 hard public,1602/5239,34/99,,within noise
+ours round4,24 new mixed sentences,22/203,12/24,,round3 8/203 and 19; two of the seven extra are only the spelling E-mail
+rust runtime (round3 weights),399 zh public,187/8362,280/399,,Python 201 and 279; difference within noise
+rust runtime (round3 weights),200 en public,61/2134,163/200,,Python 52 and 166; difference within noise

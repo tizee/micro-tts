@@ -1,0 +1,19 @@
+  01483 1/8 他岁数和你差不多。 -> 她虽说和你差不多
+  01484 1/12 赞扬比批评更容易让人接受。 -> 再扬笔批评,更容易让人接受。
+  01489 1/14 这场雨使她心头蒙上了一层阴云。 -> 这场雨使她心头能上了一层阴云。
+  01491 1/8 塔林离这里很远吗？ -> 塔琳你这里很远吗
+  01496 1/28 金融泡沫会导致实体经济的萎缩，并可能最终造成经济的全面衰退。 -> 金融泡沫会得致尸体经济的萎缩,并可能最终造成经济的全面衰退。
+  01498 1/14 我们软弱的反对派不足以阻止他。 -> 我们软弱地反对派不足以阻止他。
+  e1008 1/6 The job matched his interests perfectly. -> That job matched his interests perfectly.
+  e1096 1/6 The tank can hold thirty gallons. -> The tank can hold 30 gallons.
+  e1146 1/14 I opine that languages with ambiguous syllabic boundaries are not really good for haiku. -> I opined that languages with ambiguous syllabic boundaries are not really good for haiku.
+  e1174 1/4 They're singing a cappella. -> They're singing a capella.
+  m0376 1/10 Browser 出错了，需要重新处理。 -> Browzer出错了,需要重新处理。
+  m0394 1/5 你会用 Chrome 吗？ -> 你会用黒吗
+  m0404 1/11 今天的 cache 比昨天多了两个。 -> 今天的cash比昨天多了两个。
+  m0433 6/5 你会用 Slack 吗？ -> 日本人是阿雲
+  m0539 1/13 你的 pull request 快要过期了，记得处理。 -> 你的破request快要过期了,记得处理。
+  m0556 1/11 用 Java 打开这个 cache 就可以了。 -> 向Java打开这个Cache就可以了
+  x0001 2/10 每次 rollback 都会生成一个 email。 -> 每次rule back 都会生成一个email
+  x0002 1/8 昨天的 menu 你看了吗？ -> 昨天的Menu你看了么
+runs/judge4/c2-timing: error 4.0% (24/593), perfect sentences 42/60

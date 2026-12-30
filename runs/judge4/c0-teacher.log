@@ -1,0 +1,5 @@
+  e1174 1/4 They're singing a cappella. -> They're singing a capella.
+  m0404 1/11 今天的 cache 比昨天多了两个。 -> 今天的cash比昨天多了两个
+  m0575 2/10 Email 太慢了，我们换一个吧。 -> E-mail太慢了我们换一个吧
+  m0583 2/12 你的 CI 快要过期了，记得处理。 -> 你的C还快要过期了,记得处理。
+runs/judge4/c0-teacher: error 1.0% (6/593), perfect sentences 56/60

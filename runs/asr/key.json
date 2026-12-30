@@ -1,0 +1,44 @@
+{
+ "1": {
+  "id": "01194",
+  "text": "我无法区分青蛙和蟾蜍。",
+  "complains": "whisper",
+  "whisper": "我无法区分青蛙和腾虫",
+  "tinyasr": "我无法区分青蛙和蟾蜍。"
+ },
+ "2": {
+  "id": "01433",
+  "text": "我的额头烧得很烫。",
+  "complains": "tinyasr",
+  "whisper": "我的额头烧得很烫。",
+  "tinyasr": "我对额头烧得很烫。"
+ },
+ "3": {
+  "id": "01097",
+  "text": "他们钻进了玉米地。",
+  "complains": "whisper",
+  "whisper": "他们专件了优优独播剧场——YoYo Television Series Exclusive",
+  "tinyasr": "他们钻进了玉米地，"
+ },
+ "4": {
+  "id": "00598",
+  "text": "谁把电视插头拔了？",
+  "complains": "whisper",
+  "whisper": "谁把电视敲头拔了",
+  "tinyasr": "谁把电视插头拔了？"
+ },
+ "5": {
+  "id": "00280",
+  "text": "生命是一袭华美的袍子，爬满了虱子。",
+  "complains": "tinyasr",
+  "whisper": "生命是一袭华美的袍子，爬满了虱子。",
+  "tinyasr": "生命是一袭华美的袍子，爬满了狮子。"
+ },
+ "6": {
+  "id": "00611",
+  "text": "她大惊小怪地皱了皱鼻子。",
+  "complains": "tinyasr",
+  "whisper": "她大惊小怪地皱了皱鼻子。",
+  "tinyasr": "他大惊小怪的皱了皱鼻子。"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "X1": "v5dev-B",
+ "X2": "qwen+rvc",
+ "X3": "v2ProPlus-mixed",
+ "X4": "v2ProPlus-B",
+ "Y1": "v2ProPlus-B",
+ "Y2": "v5dev-B",
+ "Y3": "qwen+rvc",
+ "Y4": "v2ProPlus-mixed"
+}

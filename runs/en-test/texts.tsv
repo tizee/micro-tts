@@ -1,0 +1,12 @@
+e01	Good morning. All the tests passed, and the build is ready.
+e02	There are two warnings. Would you like me to take a look?
+e03	I think this problem is a little more difficult than we expected.
+e04	The weather is lovely today, so remember to go outside for a while.
+e05	She usually watches three or four videos before breakfast.
+e06	Your backup failed. Should I try again?
+m01	你的 pull request 已经合并到 main 分支了。
+m02	GitHub 上有两个新的 issue，等你处理。
+m03	我用 Python 写了一个小工具，可以自动检查 log 文件。
+m04	Docker 容器重启以后，server 就恢复正常了。
+m05	这个 bug 是 cache 没有更新造成的。
+m06	今天的 meeting 改到下午三点，记得看一下 email。

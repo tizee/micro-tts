@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eo pipefail
+export NUMBA_CACHE_DIR=$PWD/.cache/numba HF_HOME=$PWD/.cache/hf HF_HUB_OFFLINE=1
+O="-o LogLevel=ERROR -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes ${PC_OPTIONS?}"
+for _ in $(seq 80); do
+  r=$(echo 'if (Test-Path D:/tiny-tts/vox-ref2.done) { Get-Content D:/tiny-tts/vox-ref2.done }' | runs/bench/run/pc.sh | tr -d '\r' | tail -1)
+  [ -n "$r" ] && break; sleep 15
+done
+echo "teacher: ${r:-timeout}"; mkdir -p runs/ref2/out; ssh -T $O mypc 'tar -cf - -C D:/tiny-tts/ref2/out .' | tar -xf - -C runs/ref2/out
+find runs/ref2/out -name '*.wav' | wc -l
+PYTHONPATH=. .venv/bin/python -W ignore runs/bench/run/ref2.py 2>/dev/null
+.cache/mlx/bin/python -W ignore bench.py read runs/ref2/clean/*

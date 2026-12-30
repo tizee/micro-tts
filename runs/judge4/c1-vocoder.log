@@ -1,0 +1,10 @@
+  e0960 2/5 Goose down retains the heat. -> Ghostone retains the heat.
+  e1096 1/6 The tank can hold thirty gallons. -> The tank can hold 30 gallons.
+  e1110 1/6 They claimed they saw a UFO. -> They claim they saw a UFO.
+  e1174 1/4 They're singing a cappella. -> They're singing a capella.
+  m0404 1/11 今天的 cache 比昨天多了两个。 -> 今天的cash比昨天多了两个
+  m0448 1/11 等 CPU 完成以后，我会告诉你。 -> 让CPU完成以后,我会告诉你。
+  m0539 1/13 你的 pull request 快要过期了，记得处理。 -> 你的Pore Request快要过期了,记得处理。
+  m0575 3/10 Email 太慢了，我们换一个吧。 -> 音乐要太慢了我们换一个吧
+  x0001 1/10 每次 rollback 都会生成一个 email。 -> 每次Rubak都会生成一个Email。
+runs/judge4/c1-vocoder: error 2.0% (12/593), perfect sentences 51/60

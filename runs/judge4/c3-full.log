@@ -1,0 +1,14 @@
+  01483 1/8 他岁数和你差不多。 -> 她随时和你差不多。
+  01489 1/14 这场雨使她心头蒙上了一层阴云。 -> 这场雨使她心头能上了一层阴云。
+  01497 1/20 麦狄尼的建筑整合了历史风格、外国文化和媚俗。 -> 麦迪尼的建筑整合了历史风格、外国文化和魅所。
+  01498 1/14 我们软弱的反对派不足以阻止他。 -> 我们软弱地反对派不足以阻止他
+  e1096 1/6 The tank can hold thirty gallons. -> The tank can hold 30 gallons.
+  e1110 1/6 They claimed they saw a UFO. -> They claimed they saw UFO.
+  e1146 1/14 I opine that languages with ambiguous syllabic boundaries are not really good for haiku. -> I opined that languages with ambiguous syllabic boundaries are not really good for haiku.
+  e1174 1/4 They're singing a cappella. -> They're singing a capella.
+  m0368 1/11 用 Slack 打开这个 prompt 就可以了。 -> 向 Slack 打开这个 prompt 就可以了
+  m0376 1/10 Browser 出错了，需要重新处理。 -> Browzer出错了,需要重新处理。
+  m0404 2/11 今天的 cache 比昨天多了两个。 -> 今天的开始比昨天多了两个
+  m0433 2/5 你会用 Slack 吗？ -> 你会用slagmo
+  m0482 2/8 Key 和 script 都没有问题。 -> 其他Script都没有问题
+runs/judge4/c3-full: error 2.7% (16/593), perfect sentences 47/60

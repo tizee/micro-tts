@@ -1,0 +1,13 @@
+z1	早上好，今天有三个会议，第一个在十点开始。
+z2	代码已经改好了，测试全部通过，可以提交了。
+z3	没关系，慢慢来，我会一直在这里帮你。
+z4	服务器已经重启，日志里没有发现新的错误。
+z5	明天下午可能会下雨，出门记得带伞。
+z6	你想先听好消息，还是先处理这个问题？
+m1	我刚刚检查了 GitHub，新的 pull request 已经准备好了。
+m2	Apple 里面的 issue 找不到了，你能再看看吗？
+m3	这个 cache 太大了，我用 Docker 重新跑一遍。
+e1	Good morning. You have three meetings today.
+e2	Good morning, everyone. The build is ready for review.
+e3	I found two errors in the log, but both are easy to fix.
+e4	Would you like me to send the email now?

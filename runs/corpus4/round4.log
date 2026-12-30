@@ -1,0 +1,42 @@
+Wed Dec 30 03:13:22 +08 2026
+4510 cleaned, skipped {'pitch': 19, 'pace': 21}
+kept 3844 of 4510
+Wed Dec 30 03:47:13 +08 2026
+kept {'0': '1305/1500', 'e': '1113/1200', 'm': '462/600', 's': '120/167', 'a': '73/87', 'q': '119/134', 'x': '652/862'}
+0
+697 cleaned, skipped {'pace': 8, 'pitch': 1}
+kept 346 of 697
+Wed Dec 30 04:33:00 +08 2026
+kept {'0': '1401/1500', 'e': '1162/1200', 'm': '527/600', 's': '143/167', 'a': '81/87', 'q': '124/134', 'x': '752/862'}
+0
+358 cleaned, skipped {'pace': 2}
+kept 106 of 358
+Wed Dec 30 04:57:22 +08 2026
+kept {'0': '1424/1500', 'e': '1172/1200', 'm': '548/600', 's': '150/167', 'a': '83/87', 'q': '126/134', 'x': '793/862'}
+total 4296 held out 60 of them new 4
+4124 clips, 212.3 min, dropped 172
+clips 4124 phones 110304 zero 54 over 0.6 s 31
+0
+Wed Dec 30 05:12:11 +08 2026
+result: exit 0 
+12500 215s train mel=0.682 held-out {'mel': 0.675, 'pitch': 0.352, 'voice': 0.228, 'length': 0.08}
+25000 425s train mel=0.621 held-out {'mel': 0.662, 'pitch': 0.358, 'voice': 0.227, 'length': 0.077}
+37500 634s train mel=0.589 held-out {'mel': 0.65, 'pitch': 0.355, 'voice': 0.22, 'length': 0.067}
+50000 844s train mel=0.584 held-out {'mel': 0.656, 'pitch': 0.371, 'voice': 0.227, 'length': 0.072}
+62500 1053s train mel=0.553 held-out {'mel': 0.649, 'pitch': 0.365, 'voice': 0.219, 'length': 0.066}
+75000 1456s train mel=0.618 held-out {'mel': 0.706, 'pitch': 0.359, 'voice': 0.218, 'length': 0.065}
+87500 1893s train mel=0.670 held-out {'mel': 0.73, 'pitch': 0.366, 'voice': 0.223, 'length': 0.065}
+100000 2330s train mel=0.683 held-out {'mel': 0.714, 'pitch': 0.373, 'voice': 0.217, 'length': 0.066}
+112500 2768s train mel=0.671 held-out {'mel': 0.714, 'pitch': 0.361, 'voice': 0.214, 'length': 0.067}
+125000 3205s train mel=0.639 held-out {'mel': 0.713, 'pitch': 0.364, 'voice': 0.217, 'length': 0.065}
+137500 3641s train mel=0.648 held-out {'mel': 0.706, 'pitch': 0.362, 'voice': 0.218, 'length': 0.066}
+150000 4078s train mel=0.650 held-out {'mel': 0.713, 'pitch': 0.36, 'voice': 0.219, 'length': 0.065}
+162500 4515s train mel=0.681 held-out {'mel': 0.704, 'pitch': 0.364, 'voice': 0.217, 'length': 0.064}
+175000 4954s train mel=0.610 held-out {'mel': 0.703, 'pitch': 0.388, 'voice': 0.217, 'length': 0.067}
+187500 5391s train mel=0.611 held-out {'mel': 0.693, 'pitch': 0.367, 'voice': 0.212, 'length': 0.065}
+200000 5828s train mel=0.634 held-out {'mel': 0.691, 'pitch': 0.37, 'voice': 0.215, 'length': 0.066}
+212500 6267s train mel=0.628 held-out {'mel': 0.691, 'pitch': 0.368, 'voice': 0.217, 'length': 0.064}
+225000 6704s train mel=0.601 held-out {'mel': 0.691, 'pitch': 0.371, 'voice': 0.215, 'length': 0.065}
+237500 7141s train mel=0.603 held-out {'mel': 0.687, 'pitch': 0.371, 'voice': 0.212, 'length': 0.065}
+239202 steps, runs\acoustic\tomorin-text.bin: 411940 bytes
+Wed Dec 30 07:12:39 +08 2026

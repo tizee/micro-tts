@@ -1,0 +1,24 @@
+== tones
+runs/acoustic/round3/tomorin-text.bin
+8404 syllables: recognised 72.5%, clearly wrong 2.1%
+runs/acoustic/tomorin-text.bin
+8449 syllables: recognised 71.1%, clearly wrong 2.1%
+== round3
+NOT READ zh400 354: Cannot read these characters: 岤
+NOT READ hard100 081: Cannot read these characters: 攞
+runs/seed/round3-zh400: error 2.4% (201/8362), perfect sentences 279/399
+runs/seed/round3-en200: error 2.4% (52/2134), perfect sentences 166/200
+runs/seed/round3-hard100: error 29.9% (1565/5239), perfect sentences 38/99
+== bi3 with the new dictionary
+NOT READ zh400 354: Cannot read these characters: 岤
+NOT READ hard100 081: Cannot read these characters: 攞
+runs/seed/bi3dict-zh400: error 2.7% (228/8362), perfect sentences 264/399
+runs/seed/bi3dict-en200: error 2.6% (55/2134), perfect sentences 160/200
+runs/seed/bi3dict-hard100: error 20.2% (1056/5239), perfect sentences 31/99
+round3-zh400      399 wav
+round3-en200      200 wav
+round3-hard100       99 wav
+bi3dict-zh400      399 wav
+bi3dict-en200      200 wav
+bi3dict-hard100       99 wav
+DONE
