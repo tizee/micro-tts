@@ -3,12 +3,13 @@
   "version": "0.2.0",
   "private": true,
   "description": "Offline Mandarin and English speech in the browser, in one voice",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "exports": {
     ".": { "types": "./tomorin.d.ts", "default": "./tomorin.js" },
     "./engine": { "types": "./engine.d.ts", "default": "./engine.js" }
   },
-  "files": ["tomorin.js", "tomorin.d.ts", "worker.js", "engine.js", "engine.d.ts", "tomorin.wasm"],
+  "files": ["tomorin.js", "tomorin.d.ts", "worker.js", "engine.js", "engine.d.ts", "tomorin.wasm", "NOTICE"],
   "scripts": {
     "build": "./build.sh"
   },

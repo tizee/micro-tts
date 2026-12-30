@@ -1,4 +1,11 @@
 micro-tts
+Copyright (c) 2026 tizee
+
+The original work in this repository is under the MIT + NO CLAUDE License (MITNC-1.0), see LICENSE. The license text was
+written by Tyr Chen for chotu-tts-rs (https://github.com/tyrchen/chotu-tts-rs).
+
+Material of others keeps its own license, and MITNC-1.0 adds no limits to it. This includes the sentences of Tatoeba and
+Seed-TTS-eval (https://github.com/BytedanceSpeech/seed-tts-eval) in runs/.
 
 voice/lexicon.bin, and so the programs and the .wasm file that contain it, hold data made from:
 

@@ -35,4 +35,6 @@
 __pycache__/
 /runtime/target/
 /runtime/web/tomorin.wasm
+/runtime/web/LICENSE
+/runtime/web/NOTICE
 /runtime/web/node_modules/

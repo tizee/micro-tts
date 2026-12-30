@@ -131,6 +131,12 @@ Send the words that a person should hear, in the order in which they are shown.
 - [ ] The second reply does not fetch `tomorin.wasm` again.
 - [ ] It works in the production build, not only in development.
 
+## License
+
+MIT + NO CLAUDE License (MITNC-1.0), see `LICENSE`. You may use the package in your own project, with any tool, also with Claude
+Code. Anthropic and its affiliates may not use it. Pass on `LICENSE` and `NOTICE` with the package. The license does not cover the
+rights of the character and the actress that the voice imitates.
+
 ## Build it from source
 
 ```sh

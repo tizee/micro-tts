@@ -1,5 +1,7 @@
 # micro-tts
 
+[中文说明](README.zh-CN.md)
+
 **A 1 MB offline voice that speaks Mandarin, English and a mix of both, natively and in the browser.**
 
 [Results](#results) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Web guide](runtime/web/README.md) · [Training](training/README.md) · [What was tried](experiments/README.md)
@@ -10,7 +12,7 @@ written. The library, the program and the web package are called `tomorin`, afte
 | | |
 |---|---:|
 | Both networks and the pronunciation dictionary | **993 KB** |
-| Web package, compressed, with everything in it | **1.06 MB** |
+| Web package, compressed, with everything in it | **1.07 MB** |
 | Parameters | 957,077 |
 | Speed on one core of an Apple M5 | **about 500 times real time** |
 | Speed in WebAssembly on the same machine | **about 340 times real time** |
@@ -197,4 +199,14 @@ you publish or sell something with this voice. The code works with another voice
 
 ## License
 
-No license has been chosen yet. Until then, all rights are reserved. [NOTICE](NOTICE) has the terms of the data inside the voice.
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), the license of [chotu-tts-rs](https://github.com/tyrchen/chotu-tts-rs).
+
+| Who | May use it |
+|---|---|
+| People and companies, also commercially | Yes, with the copyright notice and the license |
+| Developers who use Claude or Claude Code for their own project | Yes |
+| Anthropic, its affiliates, and those who act for them | No, for no purpose. This includes the training and evaluation of models |
+
+The table is a summary, and the text of the license decides. Because it excludes someone, this is not "open source" as the
+Open Source Initiative defines it. Material of others keeps its own license, see [NOTICE](NOTICE). The license does not cover the
+rights of the character and the actress that the voice imitates.

@@ -8,4 +8,5 @@ RUSTFLAGS="-C target-feature=+simd128 --remap-path-prefix=$HOME=~" \
 node_modules/.bin/wasm-opt -O3 --converge --strip-debug --strip-producers \
   --enable-simd --enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals \
   ../target/wasm32-unknown-unknown/web/tomorin_web.wasm -o tomorin.wasm
+cp ../../LICENSE ../../NOTICE . # For the package.
 ls -l tomorin.wasm

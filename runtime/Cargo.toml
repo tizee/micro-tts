@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Offline Mandarin and English speech in one voice, without dependencies"
+license-file = "../LICENSE"
 publish = false
 
 [dependencies]

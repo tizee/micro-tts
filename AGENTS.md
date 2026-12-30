@@ -20,6 +20,7 @@ Python code or train.
 - **Never commit sound files, or words written down from the recordings.** `.gitignore` ignores all of `runs/` and then lists
   what to keep.
 - **Code in `training/` never imports from `experiments/`.** The other way is fine.
+- **`README.md` and `README.zh-CN.md` say the same.** Change both.
 - Commit only when asked.
 
 ## Python and Rust say the same
@@ -85,4 +86,4 @@ All Python commands need `PYTHONPATH=training`. After a change of the voice, wri
 
 ## Do not copy from chotu-tts-rs
 
-Its license excludes some parties, and this code was written without copying from it. Keep it that way.
+This repository uses the same license text, but its code was written without copying from there. Keep it that way.
