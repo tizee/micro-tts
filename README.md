@@ -11,7 +11,7 @@ written. The library, the program and the web package are called `tomorin`, afte
 
 | | |
 |---|---:|
-| Both networks and the pronunciation dictionary | **993 KB** |
+| Both networks and the pronunciation dictionary | **995 KB** |
 | Web package, compressed, with everything in it | **1.07 MB** |
 | Parameters | 957,077 |
 | Speed on one core of an Apple M5 | **about 500 times real time** |
@@ -20,7 +20,8 @@ written. The library, the program and the web package are called `tomorin`, afte
 | Dependencies of the runtime | **0** |
 
 - **It streams.** Give it text in pieces of any size, such as the tokens of a language model.
-- **It reads everyday text.** Dates, times, money, units, phone numbers, train numbers, links and Markdown become words.
+- **It reads everyday text.** Dates, times, scores, money, some 70 units, sums, phone and train numbers, links and Markdown
+  become words.
 - **It stays on the device.** There is no server and no download besides the package.
 - **It is safe Rust.** `runtime` and `runtime/engine` forbid `unsafe` code.
 
@@ -35,11 +36,12 @@ pinyin without tones, so homophones count as right. The mistakes of Whisper coun
 
 | Test | Sentences | Errors | Without any error |
 |---|---:|---:|---:|
-| Mandarin, from Seed-TTS-eval | 399 | **2.2%** (187 of 8,362 syllables) | 280 (70%) |
-| English, from Seed-TTS-eval | 200 | **2.9%** (61 of 2,134 words) | 163 (82%) |
-| Stuttering and tongue twisters, Seed-TTS-eval hard cases ¹ | 99 | 29.9% (1,565 of 5,239) | 38 (38%) |
-| English words inside Mandarin ¹ | 20 | 7.0% (14 of 199) | 12 (60%) |
-| Single short phrases ¹ | 48 | 1.3% (3 of 232) | 45 (94%) |
+| Mandarin, from Seed-TTS-eval | 399 | **1.5%** (122 of 8,362 syllables) | 304 (76%) |
+| English, from Seed-TTS-eval | 200 | **2.1%** (44 of 2,134 words) | 167 (84%) |
+| Stuttering and tongue twisters, Seed-TTS-eval hard cases ¹ | 99 | 20.0% (1,048 of 5,239) | 46 (46%) |
+| English words inside Mandarin, sentences of our own ¹ | 300 | 7.2% (160 of 2,223) | 214 (71%) |
+| Single short phrases ¹ | 48 | 0.4% (1 of 232) | 47 (98%) |
+| Short sentences of 3 to 6 characters, from Tatoeba ¹ | 500 | 4.2% (107 of 2,553) | 424 (85%) |
 
 ¹ Measured with the Python code, which has the same weights. Many errors in the hard cases are Whisper repeating itself.
 The first two tests are random parts of Seed-TTS-eval, so do not compare them with published results for the whole set.
@@ -51,8 +53,8 @@ The first two tests are random parts of Seed-TTS-eval, so do not compare them wi
 | Characters with several readings, CPP test set, 10,254 sentences | **96.94%** |
 | The same with only the most common reading | 79.83% |
 | The same with pypinyin | 88.12% |
-| Words of a daily assistant, a list of our own ² | 417 of 417 |
-| Tones clearly wrong, measured on the pitch of 8,404 syllables | 1.5% |
+| Words of a daily assistant, a list of our own ² | 436 of 436 |
+| Tones clearly wrong, measured on the pitch of 8,444 syllables | 1.3% |
 
 ² The rules were written with this list, so it guards against steps back. It does not measure unknown text.
 
@@ -78,13 +80,13 @@ WebAssembly is measured in streaming mode. It speaks piece by piece and adds pau
 
 | Part | Bytes |
 |---|---:|
-| `voice/text.bin`: text to spectrum, 439,891 parameters | 414,244 |
-| `voice/vocoder.bin`: spectrum to sound, 517,186 parameters | 481,201 |
-| `voice/lexicon.bin`: 7,957 characters, rules for readings, English spelling | 98,002 |
-| **The voice** | **993,447** |
-| `tomorin.wasm`: the voice and all code | 1,155,696 |
-| `tomorin.wasm`, gzip | 1,061,434 |
-| Native program with the voice in it | 1,542,256 |
+| `voice/text.bin`: text to spectrum, 439,891 parameters | 414,677 |
+| `voice/vocoder.bin`: spectrum to sound, 517,186 parameters | 481,063 |
+| `voice/lexicon.bin`: 7,957 characters, rules for readings, English spelling | 98,803 |
+| **The voice** | **994,543** |
+| `tomorin.wasm`: the voice and all code | 1,181,168 |
+| `tomorin.wasm`, gzip | 1,072,549 |
+| Native program with the voice in it | 1,575,424 |
 
 ## Quick start
 
@@ -154,8 +156,9 @@ flowchart LR
 4. **Spectrum to sound.** A second network draws a complex spectrum for every 10 ms, and a Fourier transform makes the
    samples.
 
-The networks learned from 167 minutes of speech by a large teacher, [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), that
-imitates a short recording. Whisper read every clip back, and clips with an error were dropped. Only the small networks
+The networks learned from 291 minutes of speech by a large teacher, [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), that
+imitates a short recording. They were first trained one by one, and then together, so that the error of the finished sound also
+teaches the text network. Whisper read every clip back, and clips with an error were dropped. Only the small networks
 ship, as 8-bit weights.
 
 ## Repository

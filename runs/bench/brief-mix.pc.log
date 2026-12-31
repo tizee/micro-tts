@@ -1,0 +1,9 @@
+  m0376 1/10 Browser 出错了，需要重新处理。 -> Brother出错了,需要重新处理。
+  m0394 1/5 你会用 Chrome 吗？ -> 你會用空嗎?
+  m0404 2/11 今天的 cache 比昨天多了两个。 -> 今天的开始比昨天多了两个
+  m0433 1/5 你会用 Slack 吗？ -> 你會用slag嗎?
+  m0547 1/12 我已经把 prompt 保存在桌面上了。 -> 我已经把Prump保存在桌面上了
+  m0556 1/11 用 Java 打开这个 cache 就可以了。 -> 让Java打开这个cache就可以了
+  m0557 2/9 Apple 里面的 issue 找不到了。 -> Apple里面的也许找不到了
+  m0575 2/10 Email 太慢了，我们换一个吧。 -> 音量太慢了,我们换一个吧。
+runs/bench/brief-mix: error 5.5% (11/199), perfect sentences 12/20

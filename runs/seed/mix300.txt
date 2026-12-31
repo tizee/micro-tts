@@ -1,0 +1,300 @@
+没有 feature 就没法 optimize。
+我第一次用 Melbourne。
+手动 upload 更安全。
+他的回答不太 elegant。
+最后再 check 一遍。
+IPhone 把 avatar 弄丢了。
+没有权限，build 不了。
+听起来挺 OK 的。
+到底要不要 merge？
+连 Slack 都不会，怎么办？
+除了 Claude，还有别的选择吗？
+自动 disable 已经关闭。
+谁能解释一下这个 issue？
+现在不能 compile。
+Push 花了半个小时。
+Bookmark 的颜色太深了。
+旧的 firewall 可以扔了。
+从今天起，我们改用 Nvidia。
+我不喜欢这种 USB。
+打电话给 Django。
+检查 commit 花的时间比 deploy 还长。
+临时加一个 workflow，来得及吗？
+Lego 昨晚崩溃了两次。
+房间很 ready。
+今晚十点统一 replace。
+Link 已经寄出去了。
+Chrome 建议先 rename 旧数据。
+Oliver 官网上写得很清楚。
+MacBook 下周去北京出差。
+把 roadmap 发到 Figma 的群里。
+这个设计非常 outdated。
+他忘记 publish 就下班了。
+买 scooter 花了多少钱？
+Souvenir 放哪儿了？
+帮我找一下 token。
+屏幕显示 OK，是什么意思？
+这份 dashboard 需要你签字。
+谢谢 Flutter 送的 app。
+第一个 notebook 有错，第二个没有。
+Elegant 的东西我不买。
+Sync 出现了未知错误。
+您的 passport 审核通过了。
+手动 debug 更安全。
+没有权限，validate 不了。
+今晚十点统一 unlock。
+没有 sticker 就没法 review。
+连 Garmin 都不会，怎么办？
+谁能解释一下这个 session？
+我不喜欢这种 template。
+买 terminal 花了多少钱？
+谢谢 Windows 送的 password。
+打电话给 Linux。
+把 clipboard 发到 Python 的群里。
+他忘记 migrate 就下班了。
+现在不能 merge。
+Outdated 的东西我不买。
+这个设计非常 ready。
+Bug 放哪儿了？
+他的回答不太 outdated。
+最后再 compile 一遍。
+第一个 muffin 有错，第二个没有。
+这份 plugin 需要你签字。
+GitHub 官网上写得很清楚。
+检查 headset 花的时间比 sync 还长。
+听起来挺 ready 的。
+旧的 email 可以扔了。
+您的 payload 审核通过了。
+到底要不要 publish？
+Uber 昨晚崩溃了两次。
+房间很 OK。
+Replace 出现了未知错误。
+Model 已经寄出去了。
+屏幕显示 elegant，是什么意思？
+临时加一个 widget，来得及吗？
+从今天起，我们改用 Canon。
+Airbnb 下周去北京出差。
+Scheduler 的颜色太深了。
+帮我找一下 projector。
+Spotify 建议先 debug 旧数据。
+自动 optimize 已经关闭。
+Docker 把 podcast 弄丢了。
+除了 Notion，还有别的选择吗？
+我第一次用 Pixar。
+今晚十点统一 check。
+Telegram 下周去北京出差。
+谢谢 Boston 送的 browser。
+我第一次用 Airbnb。
+检查 snapshot 花的时间比 disable 还长。
+Cocktail 放哪儿了？
+屏幕显示 ready，是什么意思？
+现在不能 validate。
+谁能解释一下这个 backpack？
+Proposal 的颜色太深了。
+Build 花了半个小时。
+自动 migrate 已经关闭。
+他的回答不太 OK。
+买 server 花了多少钱？
+房间很 outdated。
+把 demo 发到 Chrome 的群里。
+Melbourne 把 receipt 弄丢了。
+临时加一个 tutorial，来得及吗？
+旧的 API 可以扔了。
+Pixar 建议先 unlock 旧数据。
+Oliver 昨晚崩溃了两次。
+到底要不要 review？
+没有 agent 就没法 deploy。
+听起来挺 elegant 的。
+打电话给 Python。
+Windows 官网上写得很清楚。
+OK 的东西我不买。
+连 Uber 都不会，怎么办？
+我不喜欢这种 report。
+从今天起，我们改用 Linux。
+没有权限，rename 不了。
+他忘记 validate 就下班了。
+帮我找一下 GPU。
+这份 milestone 需要你签字。
+您的 gateway 审核通过了。
+最后再 unlock 一遍。
+第一个 warranty 有错，第二个没有。
+Prompt 已经寄出去了。
+这份 playlist 需要你签字。
+Debug 出现了未知错误。
+GitHub 把 milestone 弄丢了。
+这个设计非常 elegant。
+把 commit 发到 Spotify 的群里。
+Garmin 下周去北京出差。
+Telegram 官网上写得很清楚。
+Boston 建议先 publish 旧数据。
+屏幕显示 outdated，是什么意思？
+今晚十点统一 rename。
+除了 Nvidia，还有别的选择吗？
+现在不能 push。
+打电话给 Flutter。
+他的回答不太 ready。
+您的 bookmark 审核通过了。
+买 dashboard 花了多少钱？
+Docker 昨晚崩溃了两次。
+检查 firewall 花的时间比 migrate 还长。
+我第一次用 Django。
+Widget 已经寄出去了。
+Upload 花了半个小时。
+临时加一个 plugin，来得及吗？
+旧的 token 可以扔了。
+Avatar 的颜色太深了。
+房间很 elegant。
+帮我找一下 session。
+谢谢 Figma 送的 warranty。
+从今天起，我们改用 Claude。
+到底要不要 deploy？
+连 Canon 都不会，怎么办？
+他忘记 disable 就下班了。
+谁能解释一下这个 password？
+我不喜欢这种 payload。
+没有 link 就没法 merge。
+手动 replace 更安全。
+最后再 review 一遍。
+自动 check 已经关闭。
+GPU 放哪儿了？
+第一个 proposal 有错，第二个没有。
+打电话给 MacBook。
+谁能解释一下这个 playlist？
+把 email 发到 Lego 的群里。
+Slack 昨晚崩溃了两次。
+这份 terminal 需要你签字。
+检查 notebook 花的时间比 compile 还长。
+Backpack 的颜色太深了。
+没有权限，optimize 不了。
+Demo 放哪儿了？
+谢谢 iPhone 送的 scheduler。
+他忘记 unlock 就下班了。
+今晚十点统一 migrate。
+您的 tutorial 审核通过了。
+连 Linux 都不会，怎么办？
+帮我找一下 template。
+现在不能 debug。
+Report 已经寄出去了。
+Slack 建议先 replace 旧数据。
+Build 出现了未知错误。
+自动 publish 已经关闭。
+Windows 把 headset 弄丢了。
+买 receipt 花了多少钱？
+我不喜欢这种 roadmap。
+临时加一个 app，来得及吗？
+手动 validate 更安全。
+最后再 push 一遍。
+我第一次用 Canon。
+Oliver 下周去北京出差。
+旧的 podcast 可以扔了。
+Sync 花了半个小时。
+Python 官网上写得很清楚。
+没有 model 就没法 upload。
+第一个 server 有错，第二个没有。
+从今天起，我们改用 Chrome。
+现在不能 check。
+第一个 prompt 有错，第二个没有。
+API 放哪儿了？
+谢谢 GitHub 送的 snapshot。
+Compile 花了半个小时。
+谁能解释一下这个 muffin？
+今晚十点统一 disable。
+Nvidia 官网上写得很清楚。
+除了 Lego，还有别的选择吗？
+打电话给 Melbourne。
+没有 gateway 就没法 optimize。
+旧的 souvenir 可以扔了。
+您的 cocktail 审核通过了。
+这份 clipboard 需要你签字。
+从今天起，我们改用 Pixar。
+帮我找一下 workflow。
+到底要不要 rename？
+Deploy 出现了未知错误。
+我不喜欢这种 passport。
+检查 scooter 花的时间比 push 还长。
+Issue 的颜色太深了。
+自动 merge 已经关闭。
+他忘记 optimize 就下班了。
+Notion 把 USB 弄丢了。
+手动 build 更安全。
+临时加一个 feature，来得及吗？
+Flutter 昨晚崩溃了两次。
+买 browser 花了多少钱？
+Ready 的东西我不买。
+Sticker 已经寄出去了。
+把 agent 发到 iPhone 的群里。
+Boston 建议先 validate 旧数据。
+我第一次用 Spotify。
+连 Airbnb 都不会，怎么办？
+没有权限，replace 不了。
+没有权限，upload 不了。
+这份 projector 需要你签字。
+谁能解释一下这个 bug？
+Garmin 建议先 debug 旧数据。
+今晚十点统一 sync。
+Scooter 的颜色太深了。
+买 report 花了多少钱？
+把 session 发到 Django 的群里。
+检查 terminal 花的时间比 unlock 还长。
+Docker 把 token 弄丢了。
+除了 Figma，还有别的选择吗？
+Claude 下周去北京出差。
+旧的 USB 可以扔了。
+我不喜欢这种 sticker。
+帮我找一下 model。
+最后再 deploy 一遍。
+Review 出现了未知错误。
+从今天起，我们改用 Telegram。
+连 Nvidia 都不会，怎么办？
+没有 agent 就没法 migrate。
+临时加一个 API，来得及吗？
+第一个 template 有错，第二个没有。
+我第一次用 Docker。
+Link 放哪儿了？
+Payload 已经寄出去了。
+手动 disable 更安全。
+您的 dashboard 审核通过了。
+谢谢 Notion 送的 projector。
+Plugin 已经寄出去了。
+听起来挺 outdated 的。
+您的 app 审核通过了。
+临时加一个 demo，来得及吗？
+今晚十点统一 compile。
+谢谢 MacBook 送的 firewall。
+从今天起，我们改用 Oliver。
+打电话给 Windows。
+到底要不要 push？
+Slack 把 clipboard 弄丢了。
+把 passport 发到 Lego 的群里。
+IPhone 下周去北京出差。
+Widget 的颜色太深了。
+我不喜欢这种 scheduler。
+除了 Spotify，还有别的选择吗？
+Garmin 官网上写得很清楚。
+没有 bookmark 就没法 merge。
+GitHub 建议先 optimize 旧数据。
+谁能解释一下这个 cocktail？
+旧的 tutorial 可以扔了。
+买 bug 花了多少钱？
+最后再 replace 一遍。
+自动 upload 已经关闭。
+Migrate 花了半个小时。
+Linux 昨晚崩溃了两次。
+我第一次用 Boston。
+没有权限，review 不了。
+帮我找一下 commit。
+这份 souvenir 需要你签字。
+第一个 workflow 有错，第二个没有。
+Email 放哪儿了？
+检查 notebook 花的时间比 debug 还长。
+现在不能 unlock。
+除了 Uber，还有别的选择吗？
+到底要不要 build？
+Django 下周去北京出差。
+帮我找一下 muffin。
+他忘记 rename 就下班了。
+Check 花了半个小时。
+我第一次用 Flutter。
+您的 roadmap 审核通过了。
+临时加一个 password，来得及吗？
+手动 deploy 更安全。

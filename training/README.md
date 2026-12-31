@@ -56,9 +56,10 @@ Set `HF_HOME=$PWD/.cache/hf HF_HUB_OFFLINE=1 TORCH_HOME=$PWD/.cache/torch` when 
 
 | The voice in use | |
 |---|---:|
-| Clips of the teacher | 3,344, or 167 minutes |
+| Clips of the teacher | 5,503, or 291 minutes |
 | Text network | 200,278 steps in 100 minutes |
 | Vocoder | 108,069 steps in 2 hours, from an earlier version |
+| Both together | 29,594 steps in 60 minutes with `runs/bench/run/joint.py`, then 29,745 more with the clips of `hard.sh`, see `hard_train.sh`, and 28,982 more with those of `brief.sh` |
 
 ## Lessons
 

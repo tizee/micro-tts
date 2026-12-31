@@ -1,0 +1,111 @@
+  001 5/6 我第一次用 Melbourne。 -> What do you say on Melbourne?
+  006 2/7 没有权限，build 不了。 -> 没有前线,bill不了
+  009 1/8 连 Slack 都不会，怎么办？ -> 連slag都不會 怎麼辦
+  010 1/10 除了 Claude，还有别的选择吗？ -> 除了Cloud,还有别的选择吗?
+  011 2/7 自动 disable 已经关闭。 -> 自动的sable已经关闭
+  014 2/7 Push 花了半个小时。 -> 脱时花了半个小时
+  019 1/5 打电话给 Django。 -> 打電話給Yango
+  022 2/8 Lego 昨晚崩溃了两次。 -> 赖狗昨晚崩溃了两次
+  024 1/7 今晚十点统一 replace。 -> 今晚时间同意replace
+  026 3/8 Chrome 建议先 rename 旧数据。 -> 空间一线于您就数据
+  030 2/7 这个设计非常 outdated。 -> 这个世界非常outdated
+  032 2/7 买 scooter 花了多少钱？ -> My schooler花了多少钱
+  037 3/6 谢谢 Flutter 送的 app。 -> 谢谢 flutter's on the app
+  038 2/11 第一个 notebook 有错，第二个没有。 -> 第一个nope口错,第二个没有
+  040 1/8 Sync 出现了未知错误。 -> Sink出现了未知错误
+  042 2/6 手动 debug 更安全。 -> 手动笛巴更安全
+  043 1/7 没有权限，validate 不了。 -> 没有前线,validate不了
+  044 2/7 今晚十点统一 unlock。 -> 今晚是電筒inlock
+  046 2/8 连 Garmin 都不会，怎么办？ -> 連哥們都不會怎麼辦
+  048 1/7 我不喜欢这种 template。 -> 或不喜欢这种template
+  055 1/7 Outdated 的东西我不买。 -> Outdate的东西我不买
+  057 1/5 Bug 放哪儿了？ -> Bug放哪了
+  058 2/7 他的回答不太 outdated。 -> 他的回答不太outdid it
+  059 4/6 最后再 compile 一遍。 -> 稍後再看拍了一遍
+  060 2/11 第一个 muffin 有错，第二个没有。 -> 第一个麻烦有错,第二个没有。
+  062 2/9 GitHub 官网上写得很清楚。 -> D-type官网上写得很清楚
+  063 4/11 检查 headset 花的时间比 sync 还长。 -> 检查Headside花的时间比SIM开展
+  065 3/7 旧的 email 可以扔了。 -> 旧的印没有可以扔了
+  071 2/7 Model 已经寄出去了。 -> 魔朵已经寄出去了
+  074 1/9 从今天起，我们改用 Canon。 -> 從今天起,我們該用Pannon
+  075 1/8 Airbnb 下周去北京出差。 -> Aerby下周去北京出差
+  082 5/6 我第一次用 Pixar。 -> What do you see on Pixar?
+  083 1/7 今晚十点统一 check。 -> 今晚时间统一check
+  086 6/6 我第一次用 Airbnb。 -> What is your hairpin?
+  088 4/5 Cocktail 放哪儿了？ -> 卡丁花纳了
+  093 1/7 Build 花了半个小时。 -> Below花了半个小时
+  096 1/7 买 server 花了多少钱？ -> My server花了多少钱
+  099 4/6 Melbourne 把 receipt 弄丢了。 -> Melbourne by receipt non teola
+  102 2/8 Pixar 建议先 unlock 旧数据。 -> Pix 捡一些 unlock 就数据
+  113 1/7 没有权限，rename 不了。 -> 没有前线, rename 不了
+  116 1/8 这份 milestone 需要你签字。 -> 這幅Milestone需要你簽字
+  120 1/7 Prompt 已经寄出去了。 -> Trump已經寄出去了
+  123 4/6 GitHub 把 milestone 弄丢了。 -> Github a milestone non teola
+  125 2/8 把 commit 发到 Spotify 的群里。 -> 把可没发到Spotify的群里
+  126 2/8 Garmin 下周去北京出差。 -> 哥们下周去北京出差
+  130 1/7 今晚十点统一 rename。 -> 今晚时间同意rename
+  137 2/8 Docker 昨晚崩溃了两次。 -> 大概昨晚崩溃了两次
+  139 2/6 我第一次用 Django。 -> 我第一次用淹口
+  140 3/7 Widget 已经寄出去了。 -> 微知底经济出去了
+  142 1/10 临时加一个 plugin，来得及吗？ -> 延時加一個plugin,來得及嗎?
+  147 1/6 谢谢 Figma 送的 warranty。 -> 謝謝Figman送的Warranty
+  148 1/9 从今天起，我们改用 Claude。 -> 從今天起,我們該用Cloud
+  149 1/6 到底要不要 deploy？ -> 到地上部要Deploy
+  151 2/8 他忘记 disable 就下班了。 -> 她忘记的Zabel就下班了
+  154 3/7 没有 link 就没法 merge。 -> 没有 link to mefa merge
+  158 1/5 GPU 放哪儿了？ -> GPU放哪儿啊?
+  165 1/11 检查 notebook 花的时间比 compile 还长。 -> 检查Nobuq化的时间比Compile还涨
+  167 1/7 没有权限，optimize 不了。 -> 没有前线,optimize不了
+  168 2/5 Demo 放哪儿了？ -> でも放哪了
+  171 1/7 今晚十点统一 migrate。 -> 今晚时间统一migrate
+  176 1/7 Report 已经寄出去了。 -> Ripord已经寄出去了。
+  177 1/8 Slack 建议先 replace 旧数据。 -> slack 建议先replace your数据
+  181 2/7 买 receipt 花了多少钱？ -> Mairacy花了多少钱
+  186 1/6 我第一次用 Canon。 -> 我第一次用Pannon
+  189 2/7 Sync 花了半个小时。 -> 心夸了半个小时
+  190 2/9 Python 官网上写得很清楚。 -> 拍动官网上写得很清楚
+  191 1/7 没有 model 就没法 upload。 -> 没有 modo就没发upload
+  192 1/11 第一个 server 有错，第二个没有。 -> 第一個Sever有錯,第二個沒有
+  195 1/11 第一个 prompt 有错，第二个没有。 -> 第一个promp有错,第二个没有
+  196 4/5 API 放哪儿了？ -> API for 0
+  197 5/6 谢谢 GitHub 送的 snapshot。 -> 谢谢给他送了 买了
+  198 3/7 Compile 花了半个小时。 -> 看怕也花了半个小时
+  200 1/7 今晚十点统一 disable。 -> 今晚时间同意disable
+  201 2/9 Nvidia 官网上写得很清楚。 -> NV列官网上写得很清楚
+  204 5/7 没有 gateway 就没法 optimize。 -> Mail Gateway 2MFA Optimize
+  207 2/8 这份 clipboard 需要你签字。 -> 这封Clipboard只要你签字
+  208 1/9 从今天起，我们改用 Pixar。 -> 從今天起,我們該用Pixer
+  213 1/11 检查 scooter 花的时间比 push 还长。 -> 检查Schooler花的时间比Push还长
+  214 2/7 Issue 的颜色太深了。 -> 也许的颜色太深了
+  215 2/7 自动 merge 已经关闭。 -> 自动门只已经关闭
+  216 2/8 他忘记 optimize 就下班了。 -> 他忘记Optimized下班了
+  218 1/6 手动 build 更安全。 -> 手动描更安全
+  221 2/7 买 browser 花了多少钱？ -> My brother花了多少钱
+  227 3/8 连 Airbnb 都不会，怎么办？ -> 連黑耳鳴都不會怎麼辦
+  228 1/7 没有权限，replace 不了。 -> 没有前线,replace不了
+  229 1/7 没有权限，upload 不了。 -> 沒有前線,upload不了
+  230 1/8 这份 projector 需要你签字。 -> 這封projector需要你簽字
+  232 3/8 Garmin 建议先 debug 旧数据。 -> 可爱们建议先debug旧数据
+  233 1/7 今晚十点统一 sync。 -> 今晚時間同一 sync
+  235 2/7 买 report 花了多少钱？ -> Mary Paul花了多少钱
+  236 1/8 把 session 发到 Django 的群里。 -> 把Session發到Yango的群裡
+  237 2/11 检查 terminal 花的时间比 unlock 还长。 -> 检查Terminal花的时间比Nlock开掌
+  248 3/7 没有 agent 就没法 migrate。 -> Mail agents就没法migrate
+  252 4/5 Link 放哪儿了？ -> Link for now
+  254 2/6 手动 disable 更安全。 -> 手动的Zable更安全
+  257 1/7 Plugin 已经寄出去了。 -> Pluggy已经寄出去了
+  258 3/6 听起来挺 outdated 的。 -> 听起来听阿尔的了
+  259 1/8 您的 app 审核通过了。 -> 您的UP审核通过了
+  261 1/7 今晚十点统一 compile。 -> 今晚时间同一compile
+  266 3/6 Slack 把 clipboard 弄丢了。 -> slag吧 clipboard 能丢掉了
+  268 1/8 IPhone 下周去北京出差。 -> 凤夏州去北京出差
+  269 2/7 Widget 的颜色太深了。 -> 微却的颜色太深了
+  272 1/9 Garmin 官网上写得很清楚。 -> Garman官网上写得很清楚
+  274 1/8 GitHub 建议先 optimize 旧数据。 -> Dithub建议先optimize就数据
+  282 5/6 我第一次用 Boston。 -> What do you see on Boston?
+  283 1/7 没有权限，review 不了。 -> 没有前线,review不了
+  287 4/5 Email 放哪儿了？ -> 今晚了
+  288 5/11 检查 notebook 花的时间比 debug 还长。 -> 检查Nobuqua的时间比地霸开张
+  292 2/8 Django 下周去北京出差。 -> 研究下周去北京出差
+  295 2/7 Check 花了半个小时。 -> 拆夸了半个小时
+runs/seed/same-mix300: error 9.9% (221/2223), perfect sentences 190/300

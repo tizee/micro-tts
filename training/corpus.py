@@ -3,6 +3,7 @@
 .venv/bin/python training/corpus.py select --count 1500                      sentences from Tatoeba (CC BY 2.0 FR)
 CORPUS_ROOT=runs/corpus4 .venv/bin/python training/corpus.py clean           source/ to target/
 CORPUS_ROOT=runs/corpus4 .cache/mlx/bin/python training/corpus.py verify     list the clips to keep in kept.txt
+CORPUS_ROOT=runs/corpus4 .venv/bin/python training/corpus.py verify --heard  the same from target/heard.tsv, which runs/bench/run/hear.sh makes on a PC
 
 The teacher, VoxCPM2, reads texts.tsv with vox_speak.py, and its files go to source/.
 """
@@ -99,17 +100,18 @@ def buzzes(name, limit=0.4):
         if np.sqrt(np.mean(audio[i:i + 1440]**2)) > floor)
 
 
-def verify():
+def verify(from_file=False):
     # Conversion can blur consonants, so read the final audio back as well.
     kept = []
     texts = dict(rows())
     paths = sorted((ROOT / 'target').glob('*.wav'))
+    said = dict(line.split('\t') for line in (ROOT / 'target/heard.tsv').read_text(encoding='utf8').splitlines()) if from_file else None
     for path in paths:
         if buzzes(path.stem):
             print(f'{path.stem} rejected for buzz')
             continue
         text = texts[path.stem]
-        heard = transcribe(path, 'zh' if re.search(r'[\u4e00-\u9fff]', text) else 'en')
+        heard = said[path.stem] if from_file else transcribe(path, 'zh' if re.search(r'[\u4e00-\u9fff]', text) else 'en')
         try:
             same = sounds(heard) == sounds(text)
         except ValueError:  # Whisper wrote something that is not a word.
@@ -160,14 +162,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='mode', required=True)
     sub.add_parser('select').add_argument('--count', type=int, required=True)
-    sub.add_parser('verify')
+    sub.add_parser('verify').add_argument('--heard', action='store_true')
     sub.add_parser('clean').add_argument('--pitch', type=float, nargs=2, default=MEDIAN_F0, metavar=('LOW', 'HIGH'),
                                          help='Drop clips whose median pitch in Hz is outside')
     args = parser.parse_args()
     if args.mode == 'select':
         select(args.count)
     elif args.mode == 'verify':
-        verify()
+        verify(args.heard)
     else:
         clean_all(args.pitch)
 

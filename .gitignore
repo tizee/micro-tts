@@ -27,6 +27,7 @@
 !/runs/lora/meta.json
 !/runs/corpus/checked.jsonl
 !/runs/seed/*.txt
+!/runs/seed/minimal.tsv
 # Written down from recordings of others: lines of an anime and song texts. Never publish them.
 /runs/lora/data.json
 /runs/speak/ja.json

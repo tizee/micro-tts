@@ -27,3 +27,45 @@ rust runtime (round3 weights),200 en public,61/2134,163/200,,Python 52 and 166; 
 dictionary,CPP test 10254 sentences,,,,96.94% right; most common reading 79.83%; pypinyin 88.12%
 dictionary,417 assistant words,,,,417 right
 ours round3,8404 syllables of zh399,,,,tones 70.7% recognised 1.5% wrong; checker fitted on the new teacher
+ours match (vocoder tuned alone),399 zh public,188/8362,,,not adopted: Whisper tie with round3 (p=0.39); blind answer always the second voice
+ours match (vocoder tuned alone),200 en public,61/2134,,,not adopted
+ours joint,399 zh public,157/8362,279/399,,replaced by hard; both networks trained as one from round3 (201 and 279); 52 better 35 worse p=0.086
+ours joint,200 en public,56/2134,163/200,,round3 52 and 166; difference within noise
+ours joint,99 hard public,1255/5239,40/99,,round3 1565 and 38; 32 better 16 worse p=0.029; tie in 12 blind pairs
+ours joint,20 mixed held-out,5/199,15/20,,round3 14 and 12
+ours joint,48 short sentences,1/232,47/48,,round3 3 and 45
+ours context,399 zh public,151/8362,291/399,,rejected: same as joint (p=0.48) but needs a change of the runtime
+ours context,200 en public,60/2134,168/200,,rejected
+ours context,99 hard public,1298/5239,38/99,,rejected
+rust runtime (joint weights),399 zh public,161/8362,281/399,,round3 weights 187 and 280
+rust runtime (joint weights),200 en public,52/2134,166/200,,round3 weights 61 and 163
+ours joint,8409 syllables of zh399,,,,tones 71.2% recognised 1.4% wrong
+ours hard,399 zh public,124/8362,307/399,,joint trained 60 minutes more with 1144 clips of confusable sounds; Whisper on the PC (hear.sh) from here on; joint 157 and 281; 50 better 22 worse p=0.001
+ours hard,200 en public,55/2134,164/200,,joint 55 and 163
+ours hard,99 hard public,1202/5239,45/99,,joint 1286 and 39; within noise; 12 blind pairs: 4 for hard 2 for joint 6 no difference
+ours hard,500 short Tatoeba,105/2553,430/500,,joint 116 and 423; within noise
+ours hard,20 mixed held-out,8/199,15/20,,joint 5 and 15
+ours hard,48 short sentences,4/232,45/48,,joint 1 and 47
+ours longer,399 zh public,154/8362,292/399,,control: joint trained 60 minutes more without new clips
+ours longer,200 en public,51/2134,167/200,,control
+ours longer,99 hard public,1218/5239,42/99,,control
+ours longer,500 short Tatoeba,107/2553,428/500,,control
+rust runtime (hard weights),399 zh public,123/8362,308/399,,joint weights 158 and 283
+rust runtime (hard weights),200 en public,53/2134,165/200,,joint weights 52 and 166
+ours hard,8444 syllables of zh399,,,,tones 71.9% recognised 1.4% wrong
+ours brief,399 zh public,129/8362,301/399,,current default; hard trained 60 minutes more with 1015 clips of short and mixed sentences; same (control) 122 and 306; FireRedASR2: brief 30 same 27 hard 35
+ours brief,200 en public,44/2134,167/200,,hard 55 and 164; same 45 and 169
+ours brief,99 hard public,1048/5239,46/99,,hard 1202 and 45; same 1162 and 45; within noise
+ours brief,500 short Tatoeba,107/2553,424/500,,hard 105 and 430; same 107 and 426; FireRedASR2: brief 16 same 18 hard 21
+ours brief,300 mixed,169/2223,209/300,,old dictionary; hard 234 and 190 p=0.009; same 221 and 190 p=0.007; FireRedASR2: brief 129 same 152 hard 152 p=0.08
+ours brief,300 mixed,160/2223,214/300,,new dictionary; hard 214 and 197 p=0.028; FireRedASR2: brief 124 and 225
+ours brief,20 mixed held-out,11/199,12/20,,hard 8 and 15; too few sentences to tell
+ours brief,48 short sentences,1/232,47/48,,hard 4 and 45
+teacher VoxCPM2,300 mixed,191/2223,207/300,,no clip was filtered; FireRedASR2 211 and 194
+teacher VoxCPM2,500 short Tatoeba,230/2553,368/500,,no clip was filtered; FireRedASR2 86 and 446
+rust runtime (brief weights),399 zh public,122/8362,304/399,,hard weights 123 and 308
+rust runtime (brief weights),200 en public,44/2134,167/200,,hard weights 53 and 165
+ours brief,8444 syllables of zh399,,,,tones 72.6% recognised 1.3% wrong
+ours brief,970 word pairs with one different sound,,,,runs/bench/run/minimal.py: 95% told apart (hard 94%); chance is 50%
+ours brief,76 word pairs with a different English ending,,,,52 told apart; hard 61; teacher 66; worst are s/z 12 of 20 and n/ng 6 of 10 and t/d 15 of 24
+teacher VoxCPM2,260 word pairs of the 15 weakest contrasts of brief,,,,214 told apart or 82%; ours brief 213
