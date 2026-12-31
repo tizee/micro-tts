@@ -13,6 +13,7 @@
 你 9:30 有个会，10 点半要取快递，取件码是 482913。
 昨天你走了 8,532 步，睡了 7.5h，还不错哦~
 Your flight MU5101 leaves at 7:00 PM. 需要我提前叫车吗？</textarea>
+<p id="examples" role="group" aria-label="例子"></p>
 <p>
   <button id="live">像回复一样边写边读</button>
   <button id="whole">整段读</button>
@@ -21,7 +22,20 @@ Your flight MU5101 leaves at 7:00 PM. 需要我提前叫车吗？</textarea>
 <p id="state" role="status">正在加载声音</p>
 <script type="module">
   import { Voice } from './tomorin.js'
+  const EXAMPLES = {
+    日常: document.getElementById('text').value,
+    单位: '客厅 25 m²，水箱 3 m³，电池 5000mAh，用电 3.5 kWh。\n主频 3.2GHz，宽带 1000Mbps，时速 120km/h，油耗 6.5L/100km。\n药量 5 mg/kg，血糖 5.6 mmol/L，苹果 12元/kg，误差 ±0.5 mm。',
+    数字: '比分 3:2，9:30 开会，屏幕 16:9。\n气温 -5~-3℃，涨了 3-5%，月薪 15k，粉丝 50w。\n报警拨打 110，手机 138 0013 8000，2026.12.31 截止。\n8/2=4，10 - 3 = 7，3² 是 9，π≈3.14。',
+    多音字: '银行行长说，我还是会还给他。\n校长长高了，头发很长。\n他种了三种花，空调调好了，重新称一下重量。\n曾先生曾经背着背包，背不动了。',
+    绕口令: '四是四，十是十，十四是十四，四十是四十。\n红凤凰，粉凤凰，红粉凤凰，花凤凰。\n吃葡萄不吐葡萄皮，不吃葡萄倒吐葡萄皮。\n八百标兵奔北坡，炮兵并排北边跑。'
+  }
   const [text, live, whole, stop, state] = ['text', 'live', 'whole', 'stop', 'state'].map((id) => document.getElementById(id))
+  for (const [name, example] of Object.entries(EXAMPLES)) {
+    const button = document.createElement('button')
+    button.textContent = name
+    button.onclick = () => (text.value = example)
+    document.getElementById('examples').append(button, ' ')
+  }
   const show = (promise) => promise.then(() => (state.textContent = '读完了'), (error) => (state.textContent = String(error)))
   const voice = await Voice.load()
   state.textContent = '可以开始'

@@ -33,7 +33,7 @@ fn pieces_keep_every_phone() -> Result<(), Box<dyn Error>> {
 #[test]
 fn strange_text_never_stops_the_reading() -> Result<(), Box<dyn Error>> {
     let voice = voice()?;
-    let reading = voice.read("好的😀，25:70 岤", 1.0)?;
+    let reading = voice.read("好的😀，25:70:10 岤", 1.0)?;
     assert!(!reading.sound.is_empty());
     assert_eq!(reading.skipped, ":😀岤");
     assert!(voice.read("！\n", 1.0)?.sound.is_empty());

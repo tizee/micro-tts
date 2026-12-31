@@ -3,20 +3,54 @@
 use crate::{Error, hanzi, lexicon::Lexicon};
 use tomorin_engine::{Phone, SYMBOLS};
 
+static DECIMALS: [char; 10] = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 static DIGITS: [char; 10] = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
-const MEASURES: &str = "个句条次份封位名项件种台天年周秒分小点倍行页张段处轮步块篇章家只本辆千万亿元美欧英片杯瓶盒袋碗颗粒顿双把米斤公度口人";
-/// Longer units first.
+const MEASURES: &str = "个句条次份封位名项件种台天年周秒分小点倍行页张段处轮步块篇章家只本辆千万亿元美欧英片杯瓶盒袋碗颗粒顿双把米斤公度口人岁支根场首朵棵套盘座间道串笔箱包桶罐节趟遍枚滴吨升克";
+/// Longer units first. Two of them with a slash are read as 每, so only odd pairs stand here.
 #[rustfmt::skip]
-static UNITS: [(&str, &str); 21] = [
-    ("km/h", "公里每小时"), ("m/s", "米每秒"), ("kcal", "大卡"), ("°C", "摄氏度"), ("°F", "华氏度"), ("min", "分钟"), ("ms", "毫秒"),
-    ("kg", "公斤"), ("mg", "毫克"), ("km", "公里"), ("cm", "厘米"), ("mm", "毫米"), ("ml", "毫升"), ("mL", "毫升"), ("℃", "摄氏度"),
-    ("°", "度"), ("s", "秒"), ("h", "小时"), ("m", "米"), ("g", "克"), ("L", "升"),
+static UNITS: [(&str, &str); 84] = [
+    ("L/100km", "升每百公里"), ("mmHg", "毫米汞柱"), ("Mbps", "兆比特每秒"), ("Gbps", "吉比特每秒"), ("kbps", "千比特每秒"), ("mmol", "毫摩尔"),
+    ("kcal", "大卡"), ("inch", "英寸"), ("MB/s", " MB 每秒"), ("GB/s", " GB 每秒"), ("KB/s", " KB 每秒"), ("mAh", "毫安时"), ("kWh", "千瓦时"),
+    ("GHz", "吉赫"), ("MHz", "兆赫"), ("kHz", "千赫"), ("kPa", "千帕"), ("hPa", "百帕"), ("MPa", "兆帕"), ("fps", "帧每秒"), ("rpm", "转每分钟"),
+    ("mph", "英里每小时"), ("mol", "摩尔"), ("km²", "平方公里"), ("cm²", "平方厘米"), ("mm²", "平方毫米"), ("cm³", "立方厘米"), ("km2", "平方公里"),
+    ("cm2", "平方厘米"), ("mm2", "平方毫米"), ("cm3", "立方厘米"), ("min", "分钟"), ("cal", "卡"), ("°C", "摄氏度"), ("°F", "华氏度"), ("ms", "毫秒"),
+    ("μs", "微秒"), ("ns", "纳秒"), ("kg", "公斤"), ("mg", "毫克"), ("μg", "微克"), ("km", "公里"), ("dm", "分米"), ("cm", "厘米"),
+    ("mm", "毫米"), ("μm", "微米"), ("nm", "纳米"), ("ml", "毫升"), ("mL", "毫升"), ("dL", "分升"), ("m²", "平方米"), ("m³", "立方米"),
+    ("m2", "平方米"), ("m3", "立方米"), ("s²", "平方秒"), ("Hz", "赫兹"), ("dB", "分贝"), ("Pa", "帕"), ("Wh", "瓦时"), ("kW", "千瓦"),
+    ("MW", "兆瓦"), ("mW", "毫瓦"), ("kV", "千伏"), ("mV", "毫伏"), ("mA", "毫安"), ("kJ", "千焦"), ("kΩ", "千欧"), ("lb", "磅"), ("oz", "盎司"),
+    ("ft", "英尺"), ("ha", "公顷"), ("px", "像素"), ("℃", "摄氏度"), ("℉", "华氏度"), ("°", "度"), ("s", "秒"), ("h", "小时"), ("m", "米"),
+    ("g", "克"), ("t", "吨"), ("L", "升"), ("W", "瓦"), ("V", "伏"), ("Ω", "欧姆"),
 ];
 #[rustfmt::skip]
-static ENGLISH_UNITS: [(&str, &str); 9] = [
-    ("km/h", "kilometers per hour"), ("°C", "degrees Celsius"), ("°F", "degrees Fahrenheit"), ("km", "kilometers"),
-    ("kg", "kilograms"), ("ml", "milliliters"), ("mL", "milliliters"), ("℃", "degrees Celsius"), ("°", "degrees"),
+static ENGLISH_UNITS: [(&str, &str); 37] = [
+    ("km/h", "kilometers per hour"), ("m/s", "meters per second"), ("mAh", "milliamp hours"), ("kWh", "kilowatt hours"),
+    ("GHz", "gigahertz"), ("MHz", "megahertz"), ("kHz", "kilohertz"), ("fps", "frames per second"), ("mph", "miles per hour"),
+    ("km²", "square kilometers"), ("°C", "degrees Celsius"), ("°F", "degrees Fahrenheit"), ("m²", "square meters"),
+    ("m³", "cubic meters"), ("km", "kilometers"), ("cm", "centimeters"), ("mm", "millimeters"), ("kg", "kilograms"),
+    ("mg", "milligrams"), ("ml", "milliliters"), ("mL", "milliliters"), ("ms", "milliseconds"), ("Hz", "hertz"),
+    ("dB", "decibels"), ("kW", "kilowatts"), ("lb", "pounds"), ("oz", "ounces"), ("ft", "feet"), ("℃", "degrees Celsius"),
+    ("℉", "degrees Fahrenheit"), ("°", "degrees"), ("m", "meters"), ("g", "grams"), ("h", "hours"), ("L", "liters"),
+    ("W", "watts"), ("V", "volts"),
 ];
+#[rustfmt::skip]
+static SIGNS: [(char, &str, &str); 11] = [
+    ('±', "正负", " plus or minus "),
+    ('≈', "约等于", " is about "),
+    ('≠', "不等于", " is not equal to "),
+    ('≥', "大于等于", " greater than or equal to "),
+    ('≤', "小于等于", " less than or equal to "),
+    ('>', "大于", " greater than "),
+    ('<', "小于", " less than "),
+    ('÷', "除以", " divided by "),
+    ('√', "根号", " the square root of "),
+    ('∞', "无穷大", " infinity "),
+    ('π', "派", " pi "),
+];
+const POWERS: &str = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+static CALLS: [&str; 8] = ["拨打", "致电", "呼叫", "热线", "客服", "电话", "打", "拨"];
+static RESULTS: [&str; 11] = ["获胜", "战胜", "击败", "取胜", "险胜", "大胜", "完胜", "领先", "落后", "战平", "逆转"];
+/// 4k before these is not 4000.
+static SCREENS: [&str; 8] = ["视频", "画质", "屏", "显示", "分辨", "电视", "高清", "超清"];
 static MONTHS: [&str; 12] = [
     "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
 ];
@@ -298,11 +332,139 @@ fn listed<'a, T: Copy>(t: &[char], i: usize, words: impl IntoIterator<Item = (&'
     words.into_iter().map(|(word, v)| (word, v, i + word.chars().count())).find(|(word, _, end)| starts(t, i, word) && !at(t, *end, letter)).map(|(_, v, end)| (v, end))
 }
 
+/// A unit, which no letter follows. A number may, as in 8h30min, but 1V1 is a duel.
+fn unit(t: &[char], i: usize, units: &'static [(&str, &str)]) -> Option<(&'static str, usize)> {
+    units.iter().map(|(word, name)| (word, name, i + word.chars().count())).find_map(|(word, name, end)| {
+        (starts(t, i, word) && !at(t, end, letter) && !(word.ends_with('V') && at(t, end, digit))).then_some((*name, end))
+    })
+}
+
+fn starts_any(t: &[char], i: usize, words: &[&str]) -> bool {
+    words.iter().any(|w| starts(t, i, w))
+}
+
+/// Whether one of the words ends right before `i`.
+fn ends_any(t: &[char], i: usize, words: &[&str]) -> bool {
+    words.iter().any(|w| i.checked_sub(w.chars().count()).is_some_and(|start| starts(t, start, w)))
+}
+
+/// Back over spaces.
+fn back(t: &[char], i: usize) -> usize {
+    i - t[..i].iter().rev().take_while(|c| c.is_whitespace()).count()
+}
+
+/// 3:2 is a score or a ratio. 9:30 is a time, unless the words around it say otherwise. 2-1 needs such words.
+fn score(t: &[char], i: usize, english: bool) -> Option<(usize, String)> {
+    let first = i + count(t, i, digit);
+    let colon = at(t, first, |c| c == ':');
+    let end = first + 1 + count(t, first + 1, digit);
+    let short = |n| (1..=3).contains(&n);
+    let edge = |c: char| digit(c) || c == ':' || c == '-';
+    if !(colon || at(t, first, |c| c == '-')) || !short(first - i) || !short(end - first - 1) || before(t, i, |c| edge(c) || c == '.') || at(t, end, edge) || decimals_follow(t, end, ".") {
+        return None;
+    }
+    let (a, b) = (&t[i..first], &t[first + 1..end]);
+    let sign = back(t, i);
+    let name = if before(t, sign, |c| "是为:：".contains(c)) { back(t, sign - 1) } else { sign };
+    let named = ends_any(t, name, &["比分", "比例", "比率"]) || starts_any(t, spaces(t, end), &RESULTS);
+    let time = a.len() < 3 && b.len() == 2 && read(a) <= 24 && read(b) <= 59;
+    let ratio = colon && !time;
+    let word = if english { ratio.then_some(" to ") } else { (named || ratio).then_some("比") }?;
+    Some((end - i, a.iter().collect::<String>() + word + &b.iter().collect::<String>()))
+}
+
+/// Raised digits or ^10 behind a character of one kind.
+fn powers(t: &Text, base: fn(char) -> bool, english: bool) -> Text {
+    replace(t, |t, i| {
+        let raised = count(t, i, |c| POWERS.contains(c));
+        let (size, value): (usize, String) = if raised > 0 {
+            (raised, t[i..i + raised].iter().filter_map(|c| POWERS.chars().position(|p| p == *c)).map(|n| DECIMALS[n]).collect())
+        } else {
+            let n = count(t, i + 1, digit);
+            (n + 1, (t[i] == '^' && n > 0).then(|| t[i + 1..=i + n].iter().collect())?)
+        };
+        before(t, i, base).then(|| {
+            let words = match (plain(&value), english) {
+                ("2", true) => " squared".to_owned(),
+                ("3", true) => " cubed".to_owned(),
+                (n, true) => format!(" to the power of {n}"),
+                ("2", false) => "的平方".to_owned(),
+                ("3", false) => "的立方".to_owned(),
+                (n, false) => format!("的{n}次方"),
+            };
+            (size, words)
+        })
+    })
+}
+
+/// Digits without zeros in front.
+fn plain(digits: &str) -> &str {
+    match digits.trim_start_matches('0') {
+        "" => "0",
+        rest => rest,
+    }
+}
+
+/// 15k and 1.5k as plain numbers, also 15到20k.
+fn thousands(t: &[char], i: usize) -> Option<(usize, String)> {
+    let value = |i: usize| {
+        let whole = i + count(t, i, digit);
+        let part = if at(t, whole, |c| c == '.') { count(t, whole + 1, digit) } else { 0 };
+        let end = if (1..=3).contains(&part) { whole + 1 + part } else { whole };
+        let mut digits: String = t[i..end].iter().filter(|c| **c != '.').collect();
+        digits.extend(std::iter::repeat_n('0', 3 - (end - whole).saturating_sub(1)));
+        (whole > i).then(|| (plain(&digits).to_owned(), end))
+    };
+    let ends = |end: usize| t.get(end) == Some(&'k') && !at(t, end + 1, |c| c.is_ascii_alphanumeric()) && !starts_any(t, spaces(t, end + 1), &SCREENS);
+    if before(t, i, |c| c.is_ascii_alphanumeric() || c == '.' || c == ',') {
+        return None;
+    }
+    let (first, end) = value(i)?;
+    if at(t, end, |c| c == '到')
+        && let Some((last, end)) = value(end + 1)
+        && ends(end)
+    {
+        return Some((end + 1 - i, format!("{first}到{last}")));
+    }
+    ends(end).then(|| (end + 1 - i, first))
+}
+
+/// 138 0013 8000 and 400 820 8820, or with other marks, from `i` to the returned position.
+fn grouped(t: &[char], i: usize) -> Option<(Vec<&[char]>, usize)> {
+    let (mut runs, _) = joined(t, i, " ");
+    runs.truncate(3);
+    let sizes: Vec<usize> = runs.iter().map(|r| r.len()).collect();
+    let fits = match sizes[..] {
+        [3, 4, 4] => t[i] == '1',
+        [3, 3, 4] => starts(t, i, "400") || starts(t, i, "800"),
+        _ => false,
+    };
+    fits.then(|| (runs, i + sizes.iter().sum::<usize>() + 2))
+}
+
+/// The number behind +86, whose groups may be apart.
+fn mobile(t: &[char], i: usize) -> bool {
+    let mut end = i;
+    for size in [3, 4, 4] {
+        end += usize::from(end > i && at(t, end, |c| c == '-' || c.is_whitespace()));
+        if count(&t[..t.len().min(end + size)], end, digit) < size {
+            return false;
+        }
+        end += size;
+    }
+    t[i] == '1' && !at(t, end, digit)
+}
+
 /// 2026-12-30 or 2026/12/30, from `i` to the returned position.
 fn date(t: &[char], i: usize) -> Option<([usize; 3], usize)> {
     let (runs, _) = joined(t, i, "-/");
     let fits = runs.len() > 2 && runs[0].len() == 4 && runs[1].len() <= 2 && runs[2].len() <= 2 && !before(t, i, digit);
     fits.then(|| ([read(runs[0]), read(runs[1]), read(runs[2])], i + 6 + runs[1].len() + runs[2].len()))
+}
+
+/// The year of a date with only two parts, or with dots.
+fn century(t: &[char], i: usize) -> bool {
+    starts(t, i, "19") || starts(t, i, "20")
 }
 
 fn joint(words: impl Iterator<Item = String>, mark: &str) -> String {
@@ -349,6 +511,10 @@ fn normalize(text: &str) -> Result<Text, Error> {
         '！' | '（' | '）' | '，' | '：' | '；' | '？' => c,
         '！'..='｝' => char::from((c as u32 - 0xFEE0) as u8),
         '−' | '–' => '-',
+        'µ' => 'μ',
+        '\u{2126}' => 'Ω',
+        '′' => '\'',
+        '″' => '"',
         _ => c,
     };
     let chars: Vec<char> = text.chars().map(narrow).collect();
@@ -359,6 +525,33 @@ fn normalize(text: &str) -> Result<Text, Error> {
     let pick = |english_word: &str, word: &str| if english { english_word.to_owned() } else { word.to_owned() };
     let say = |t: &[char]| if english { english_digits(t) } else { digits(t) };
     let t = replace(&t, |t, i| link(t, i).map(|end| (end - i, pick(" link ", "链接"))));
+    let t = replace(&t, |t, i| match t[i] {
+        c @ ('Ⅰ'..='Ⅻ' | 'ⅰ'..='ⅻ') => Some((1, (c as u32 % 16 + 1).to_string())),
+        c @ '①'..='⑳' => Some((1, format!("{}，", c as u32 - 0x245F))),
+        _ => None,
+    });
+    // 9：30 with a wide colon.
+    let t = replace(&t, |t, i| {
+        let hour = count(t, i, digit);
+        let end = i + hour + 1;
+        let fits = (1..=2).contains(&hour) && !before(t, i, digit) && read(&t[i..i + hour]) <= 24 && at(t, i + hour, |c| c == '：');
+        (fits && count(t, end, digit) == 2 && t[end] <= '5').then(|| (hour + 1, t[i..i + hour].iter().collect::<String>() + ":"))
+    });
+    // 1'30"
+    let t = replace(&t, |t, i| {
+        let first = i + count(t, i, digit);
+        let end = first + 1 + count(t, first + 1, digit);
+        let fits = (1..=3).contains(&(first - i)) && (2..=3).contains(&(end - first)) && !before(t, i, digit) && t.get(first) == Some(&'\'') && t.get(end) == Some(&'"');
+        let part = |t: &[char]| t.iter().collect::<String>();
+        fits.then(|| (end + 1 - i, format!("{}{}{}{}", part(&t[i..first]), pick(" minutes ", "分"), part(&t[first + 1..end]), pick(" seconds", "秒"))))
+    });
+    let t = replace(&t, |t, i| (matches!(t[i], 'C' | 'F') && at(t, i + 1, |c| c == '#') && !before(t, i, letter)).then(|| (2, format!("{} sharp ", t[i]))));
+    let t = replace(&t, |t, i| {
+        let next = spaces(t, i + 3);
+        let named = (starts(t, i, "No.") || starts(t, i, "NO.")) && !before(t, i, letter) && at(t, next, digit);
+        named.then(|| (next - i, pick("number ", "第")))
+    });
+    let t = powers(&t, digit, english);
     let t = replace(&t, |t, i| {
         let sign = spaces(t, i);
         let next = spaces(t, sign + 1);
@@ -368,12 +561,42 @@ fn normalize(text: &str) -> Result<Text, Error> {
     // Keep apostrophes, drop quotes.
     let t = replace(&t, |t, i| match t[i] {
         '\u{2019}' | '\'' if before(t, i, letter) && at(t, i + 1, letter) => Some((1, "'".to_owned())),
-        '“' | '”' | '‘' | '’' | '"' | '\'' | '`' | '*' | '「' | '」' | '『' | '』' => Some((1, String::new())),
+        '“' | '”' | '‘' | '’' | '"' | '\'' | '`' | '*' | '「' | '」' | '『' | '』' | '·' => Some((1, String::new())),
         _ => None,
     });
     let t = replace(&t, |t, i| {
         let sign = spaces(t, i);
-        (t.get(sign) == Some(&'→')).then(|| (spaces(t, sign + 1) - i, pick(" to ", "到")))
+        let size = if t.get(sign) == Some(&'→') { 1 } else { 2 };
+        (size == 1 || starts(t, sign, "->") || starts(t, sign, "=>")).then(|| (spaces(t, sign + size) - i, pick(" to ", "到")))
+    });
+    let t = replace(&t, |t, i| {
+        let sign = if starts(t, i, "<=") { "≤" } else { "≥" };
+        (sign == "≤" || starts(t, i, ">=")).then(|| (2, sign.to_owned()))
+    });
+    let named = |sign: char| SIGNS.iter().find(|(c, ..)| *c == sign).map(|(_, word, other)| pick(other, word));
+    // Not the mark of a quotation.
+    let t = replace(&t, |t, i| {
+        let blank = |i| i + count(t, i, |c| c == ' ');
+        let sign = blank(i);
+        let next = blank(sign + 1);
+        let next = next + usize::from(at(t, next, |c| c == '-'));
+        let fits = before(t, i, |c| !c.is_whitespace()) && at(t, sign, |c| c == '<' || c == '>') && at(t, next, digit);
+        Some((sign + 1 - i, named(*t.get(sign)?).filter(|_| fits)?))
+    });
+    let t = replace(&t, |t, i| Some((1, named(t[i]).filter(|_| !matches!(t[i], '<' | '>'))?)));
+    // 8/2=4
+    let t = replace(&t, |t, i| {
+        let sign = spaces(t, i);
+        let next = spaces(t, sign + 1);
+        let end = next + count(t, next, digit);
+        let end = if decimals_follow(t, end, ".") { end + 1 + count(t, end + 1, digit) } else { end };
+        let fits = before(t, i, digit) && at(t, next, digit) && at(t, spaces(t, end), |c| c == '=');
+        let word = match t.get(sign)? {
+            '-' => pick(" minus ", "减"),
+            '/' => pick(" divided by ", "除以"),
+            _ => return None,
+        };
+        fits.then_some((next - i, word))
     });
     let t = replace(&t, |t, i| {
         let start = spaces(t, i);
@@ -405,7 +628,35 @@ fn normalize(text: &str) -> Result<Text, Error> {
         let inside = t[i] == '.' && before(t, i, |c| c.is_ascii_alphanumeric()) && at(t, i + 1, |c| c.is_ascii_lowercase());
         inside.then(|| (1, pick(" dot ", "点")))
     });
+    let t = replace(&t, |t, i| score(t, i, english));
+    // 2026.12.31
+    let t = replace(&t, |t, i| {
+        let (runs, end) = joined(t, i, ".");
+        let sizes: Vec<usize> = runs.iter().map(|r| r.len()).collect();
+        let fits = matches!(sizes[..], [4, 1..=2, 1..=2]) && century(t, i) && !before(t, i, |c| digit(c) || c == '.') && !at(t, end, |c| c == '.');
+        let valid = fits && (1..=12).contains(&read(runs[1])) && (1..=31).contains(&read(runs[2]));
+        valid.then(|| (end - i, t[i..end].iter().map(|c| if *c == '.' { '-' } else { *c }).collect()))
+    });
+    // 192.168.1.1
+    let t = replace(&t, |t, i| {
+        let (runs, end) = joined(t, i, ".");
+        let fits = runs.len() == 4 && runs.iter().all(|r| r.len() <= 3) && !before(t, i, |c| digit(c) || c == '.') && !at(t, end, |c| c == '.');
+        fits.then(|| (end - i, joint(runs.into_iter().map(say), &pick(" dot ", "点"))))
+    });
     // Phone numbers, before a hyphen can mean "to".
+    let t = replace(&t, |t, i| {
+        let next = i + 3 + count(t, i + 3, |c| c == '-' || c.is_whitespace());
+        (starts(t, i, "+86") && next < t.len() && mobile(t, next)).then(|| (next - i, pick("plus eight six, ", "加八六，")))
+    });
+    let t = replace(&t, |t, i| {
+        let (runs, end) = grouped(t, i)?;
+        let alone = !before(t, i, |c| digit(c) || c == '-');
+        alone.then(|| (end - i, joint(runs.into_iter().map(say), "，")))
+    });
+    let t = replace(&t, |t, i| {
+        let service = (starts(t, i, "400") || starts(t, i, "800")) && count(t, i, digit) == 10 && !before(t, i, |c| digit(c) || c == '.' || c == ',');
+        service.then(|| (10, say(&t[i..i + 10])))
+    });
     let t = replace(&t, |t, i| {
         let (runs, end) = joined(t, i, "-");
         let sizes: Vec<usize> = runs.iter().map(|r| r.len()).collect();
@@ -434,17 +685,63 @@ fn normalize(text: &str) -> Result<Text, Error> {
         let code = named && end >= start + 3 && !decimals_follow(t, end, ".,");
         code.then(|| (end - i, t[i..start].iter().collect::<String>() + &digits(&t[start..end])))
     });
+    // 拨打 110 或 120
+    let t = replace(&t, |t, i| {
+        let word = |w: &&str| Some(spaces(t, i + w.chars().count())).filter(|start| starts(t, i, w) && count(t, *start, digit) > 2);
+        let start = CALLS.iter().find_map(word)?;
+        let end = start + count(t, start, digit);
+        let free = |end: usize| !decimals_follow(t, end, ".,") && !at(t, spaces(t, end), |c| MEASURES.contains(c) || "多余几毫".contains(c));
+        let sign = spaces(t, end);
+        let next = spaces(t, sign + 1);
+        let last = next + count(t, next, digit);
+        let head = || t[i..start].iter().collect::<String>() + &digits(&t[start..end]);
+        if at(t, sign, |c| "或和、".contains(c)) && last > next + 2 && free(last) {
+            return Some((last - i, head() + &t[end..next].iter().collect::<String>() + &digits(&t[next..last])));
+        }
+        free(end).then(|| (end - i, head()))
+    });
     let t = if english { normalize_english(&t)? } else { t };
     let t = replace(&t, |t, i| {
         let ([_, month, day], end) = date(t, i)?;
         Some((end - i, format!("{}年{}月{}日", digits(&t[i..i + 4]), amount(month), amount(day))))
     });
-    let t = ranges(&t, "到");
+    // 2026/12, but not the season 2003/04.
+    let t = replace(&t, |t, i| {
+        let (runs, end) = joined(t, i, "/");
+        let sizes: Vec<usize> = runs.iter().map(|r| r.len()).collect();
+        let fits = matches!(sizes[..], [4, 1..=2]) && century(t, i) && !before(t, i, |c| digit(c) || c == '/') && !at(t, end, |c| c == '/') && !at(t, spaces(t, end), |c| "年赛学财".contains(c));
+        (fits && (1..=12).contains(&read(runs[1]))).then(|| (end - i, format!("{}年{}月", digits(runs[0]), amount(read(runs[1])))))
+    });
+    // 3kg~5kg, 5元-10元
+    let t = replace(&t, |t, i| {
+        let end = if at(t, i, |c| "万亿元岁号日月年点".contains(c)) { i + 1 } else { unit(t, i, &UNITS)?.1 };
+        let next = end + 1 + usize::from(at(t, end + 1, |c| "¥￥$€£-".contains(c)));
+        let range = before(t, i, digit) && at(t, end, |c| "-~～".contains(c)) && at(t, next, digit);
+        range.then(|| (end + 1 - i, t[i..end].iter().collect::<String>() + "到"))
+    });
+    let t = ranges(&t, "到", true);
+    // 1990s, and 2023到2026年
+    let t = replace(&t, |t, i| {
+        let year = count(t, i, digit) == 4 && !before(t, i, digit);
+        let decade = year && (century(t, i) || t[i] == '1' && t[i + 1] >= '5') && t[i + 3] == '0' && at(t, i + 4, |c| c == 's') && !at(t, i + 5, letter);
+        let span = year && at(t, i + 4, |c| c == '到') && count(t, i + 5, digit) == 4 && at(t, spaces(t, i + 9), |c| c == '年');
+        match (decade, span) {
+            (true, _) => Some((5, digits(&t[i..i + 4]) + "年代")),
+            (_, true) => Some((4, digits(&t[i..i + 4]))),
+            _ => None,
+        }
+    });
+    let t = replace(&t, thousands);
+    let t = replace(&t, |t, i| {
+        let many = t[i] == 'w' && !at(t, i + 1, |c| c.is_ascii_alphanumeric()) || t[i] == 'W' && at(t, i + 1, |c| c == '+');
+        (many && before(t, i, digit)).then(|| (1, "万".to_owned()))
+    });
     let t = replace(&t, |t, i| about(t, i).map(|size| (size, "约".to_owned())));
     // 98年 and 26年3月 are years, 10年 is how long.
     let t = replace(&t, |t, i| {
         let n = count(t, i, digit);
-        if n != 2 && n != 4 || before(t, i, digit) || t.get(i + n) != Some(&'年') {
+        let year = if n == 4 { spaces(t, i + n) } else { i + n };
+        if n != 2 && n != 4 || before(t, i, digit) || t.get(year) != Some(&'年') {
             return None;
         }
         let next = spaces(t, i + 3);
@@ -486,30 +783,78 @@ fn normalize(text: &str) -> Result<Text, Error> {
     });
     let t = replace(&t, |t, i| {
         let sign = ["元", "元", "美元", "欧元", "英镑"][position(t[i])?];
-        let start = spaces(t, i + 1);
-        let end = values(t, start).into_iter().flatten().next()?;
-        let more = spaces(t, end);
-        let more = if at(t, more, |c| "万亿千百".contains(c)) { more + count(t, more, |c| "万亿千百".contains(c)) } else { end };
-        let mut value = &t[start..end];
-        if value.contains(&'.') {
-            let size = value.iter().rposition(|c| *c != '0').map_or(0, |last| last + 1);
-            value = &value[..size - usize::from(value[size - 1] == '.')];
+        let value = |start: usize| {
+            let end = values(t, start).into_iter().flatten().next()?;
+            let more = spaces(t, end);
+            let more = if at(t, more, |c| "万亿千百".contains(c)) { more + count(t, more, |c| "万亿千百".contains(c)) } else { end };
+            let mut value = &t[start..end];
+            if value.contains(&'.') {
+                let size = value.iter().rposition(|c| *c != '0').map_or(0, |last| last + 1);
+                value = &value[..size - usize::from(value[size - 1] == '.')];
+            }
+            let value = if value == ['2'] { "两".to_owned() } else { number(value) };
+            Some((value + &t[end..more].iter().collect::<String>(), more))
+        };
+        let (mut words, mut end) = value(spaces(t, i + 1))?;
+        let next = end + 1 + usize::from(t.get(end + 1).is_some_and(|c| position(*c).is_some()));
+        if let Some((last, last_end)) = value(next).filter(|_| t.get(end) == Some(&'到')) {
+            words = words + "到" + &last;
+            end = last_end;
         }
-        let value = if value == ['2'] { "两".to_owned() } else { number(value) };
-        Some((more - i, value + &t[end..more].iter().collect::<String>() + sign))
+        // The unit may be written twice: ¥100元.
+        let again = spaces(t, end);
+        if let Some(name) = ["元", "美元", "欧元", "英镑"].into_iter().find(|name| starts(t, again, name)) {
+            end = again + name.chars().count();
+        }
+        Some((end - i, words + sign))
     });
+    // 10万+
+    let t = replace(&t, |t, i| (t[i] == '+' && before(t, i, |c| c == '万' || c == '亿') && !at(t, spaces(t, i + 1), digit)).then(|| (1, "加".to_owned())));
     // 1000+
     let t = replace(&t, |t, i| (t[i] == '+' && before(t, i, |c| c == '0') && !at(t, spaces(t, i + 1), digit)).then(|| (1, "多".to_owned())));
     let t = replace(&t, |t, i| {
         let next = spaces(t, i + 1);
         (t[i] == '+' && at(t, next, digit)).then(|| (next - i, "加".to_owned()))
     });
+    // A+, C++
+    let t = replace(&t, |t, i| {
+        let n = count(t, i, |c| c == '+');
+        (n > 0 && before(t, i, letter) && !at(t, i + n, |c| c.is_ascii_alphanumeric())).then(|| (n, "加".repeat(n)))
+    });
     let t = equals(&t, "等于");
     let t = replace(&t, |t, i| minus(t, i).then(|| (1, "负".to_owned())));
-    let t = measured(&t, |value, t, i| (t.get(i) == Some(&'%')).then(|| (i + 1, format!("百分之{}", number(value)))));
+    // 3到5%
+    let t = replace(&t, |t, i| {
+        values(t, i).into_iter().flatten().filter(|end| t.get(*end) == Some(&'到')).find_map(|end| {
+            let last = values(t, end + 1).into_iter().flatten().find(|last| t.get(spaces(t, *last)) == Some(&'%'))?;
+            Some((spaces(t, last) + 1 - i, format!("百分之{}到{}", number(&t[i..end]), number(&t[end + 1..last]))))
+        })
+    });
     let t = measured(&t, |value, t, i| {
-        let (name, end) = listed(t, i, UNITS.iter().copied())?;
-        Some((end, if value == ['2'] { format!("两{name}") } else { number(value) + name }))
+        let whole = match t.get(i)? {
+            '%' => "百",
+            '‰' => "千",
+            _ => return None,
+        };
+        Some((i + 1, format!("{whole}分之{}", number(value))))
+    });
+    let t = measured(&t, |value, t, i| {
+        let more = i + count(t, i, |c| "万亿千百".contains(c));
+        let (name, mut end) = unit(t, if more > i { spaces(t, more) } else { i }, &UNITS)?;
+        // The spaces before 万 stay, as in the other rules.
+        let gap = if more > i { &t[back(t, i)..more] } else { &[] };
+        let mut words = if value == ['2'] { "两".to_owned() } else { number(value) } + &gap.iter().collect::<String>() + name;
+        if let Some((per, last)) = unit(t, end + 1, &UNITS).filter(|_| t.get(end) == Some(&'/')) {
+            words = words + "每" + per;
+            end = last;
+        }
+        Some((end, words))
+    });
+    // 元/kg
+    let t = replace(&t, |t, i| {
+        let sign = spaces(t, i);
+        let (name, end) = unit(t, spaces(t, sign + 1), &UNITS)?;
+        (t.get(sign) == Some(&'/') && before(t, i, |c| "次个元步杯块米里斤字卡件页篇条".contains(c))).then(|| (end - i, format!("每{name}")))
     });
     let t = replace(&t, |t, i| {
         let next = spaces(t, i + 1);
@@ -517,15 +862,16 @@ fn normalize(text: &str) -> Result<Text, Error> {
         let last = spaces(t, next + 1);
         let last = Some(last).filter(|last| t.get(next) == Some(&'到') && at(t, *last, digit)).map(|last| spaces(t, last + count(t, last, digit)));
         let two = t[i] == '2' && !before(t, i, |c| letter(c) || digit(c) || c == '.' || c == '第');
+        let ordinal = i > 1 && t[i - 1].is_whitespace() && t[i - 2] == '第' || starts(t, next, "年级");
         let measure = |i| at(t, i, |c| MEASURES.contains(c));
-        (two && (measure(next) || last.is_some_and(measure))).then(|| (1, "两".to_owned()))
+        (two && !ordinal && (measure(next) || last.is_some_and(measure))).then(|| (1, "两".to_owned()))
     });
     let t = replace(&t, |t, i| values(t, i).into_iter().flatten().next().map(|end| (end - i, number(&t[i..end]))));
     let t = replace(&t, |t, i| (t[i] == '㎡').then(|| (1, "平方米".to_owned())));
     let t = replace(&t, |t, i| {
         let sign = spaces(t, i);
         let next = spaces(t, sign + 1);
-        let rate = before(t, i, |c| "次个元步杯块米里斤字卡件页篇条".contains(c)) && t.get(sign) == Some(&'/') && at(t, next, |c| "秒分小天日周月年人次个公米斤平".contains(c));
+        let rate = before(t, i, |c| "次个元步杯块米里斤字卡件页篇条克升时".contains(c)) && t.get(sign) == Some(&'/') && at(t, next, |c| "秒分小天日周月年人次个公米斤平".contains(c));
         rate.then(|| (next - i, "每".to_owned()))
     });
     // A drawn-out end, or a dash that stands alone.
@@ -535,6 +881,14 @@ fn normalize(text: &str) -> Result<Text, Error> {
         let alone = dashes > 0 && (i == 0 || before(t, i, char::is_whitespace)) && at(t, i + dashes, char::is_whitespace);
         (waves > 0 || alone).then(|| (waves + dashes, "，".to_owned()))
     });
+    // 北京-上海
+    let t = replace(&t, |t, i| {
+        let start = spaces(t, i);
+        let dashes = count(t, start, |c| c == '-');
+        let next = spaces(t, start + dashes);
+        (dashes > 0 && before(t, i, hanzi) && at(t, next, hanzi)).then(|| (next - i, "，".to_owned()))
+    });
+    let t = powers(&t, letter, english);
     // The word a, not the letter.
     let t = replace(&t, |t, i| {
         let word = t[i] == 'A' && !before(t, i, |c| hanzi(c) || c.is_ascii_alphanumeric() || c == '_');
@@ -551,7 +905,7 @@ fn normalize(text: &str) -> Result<Text, Error> {
         _ => None,
     });
     Ok(replace(&t, |t, i| {
-        let joint = matches!(t[i], '-' | '_' | '/') && before(t, i, letter) && at(t, i + 1, letter);
+        let joint = matches!(t[i], '-' | '_' | '/') && before(t, i, letter) && at(t, i + 1, |c| letter(c) || t[i] == '-' && hanzi(c));
         if joint || t[i] == '#' { Some((1, " ".to_owned())) } else { (t[i] == '/').then(|| (1, "，".to_owned())) }
     }))
 }
@@ -561,12 +915,14 @@ fn position(sign: char) -> Option<usize> {
     "¥￥$€£".chars().position(|c| c == sign)
 }
 
-/// 3-5, 10% ~ 20%
-fn ranges(t: &Text, word: &str) -> Text {
+/// 3-5, 10% ~ 20%, and -5~-3 if the second number may be `negative`
+fn ranges(t: &Text, word: &str, negative: bool) -> Text {
     replace(t, |t, i| {
         let sign = spaces(t, i);
         let next = spaces(t, sign + 1);
-        let range = before(t, i, |c| digit(c) || c == '%') && at(t, sign, |c| "-~～".contains(c)) && at(t, next, digit);
+        let range = before(t, i, |c| digit(c) || c == '%') && at(t, sign, |c| "-~～".contains(c));
+        let below = negative && at(t, sign, |c| c != '-') && at(t, next, |c| c == '-') && at(t, next + 1, digit);
+        let range = range && (at(t, next, digit) || below);
         range.then(|| (next - i, word.to_owned()))
     })
 }
@@ -581,7 +937,8 @@ fn equals(t: &Text, word: &str) -> Text {
     replace(t, |t, i| {
         let sign = spaces(t, i);
         let next = spaces(t, sign + 1);
-        (before(t, i, digit) && t.get(sign) == Some(&'=') && at(t, next, digit)).then(|| (next - i, word.to_owned()))
+        let value = next + usize::from(at(t, next, |c| c == '-'));
+        (before(t, i, |c| c.is_ascii_alphanumeric() || hanzi(c)) && t.get(sign) == Some(&'=') && at(t, value, digit)).then(|| (next - i, word.to_owned()))
     })
 }
 
@@ -718,7 +1075,7 @@ fn normalize_english(t: &Text) -> Result<Text, Error> {
         let name = MONTHS.get(month.checked_sub(1)?)?;
         Some((end - i, format!(" {name} {}, {} ", english_number(day), english_number(year))))
     });
-    let t = ranges(&t, " to ");
+    let t = ranges(&t, " to ", false);
     let t = replace(&t, |t, i| about(t, i).map(|size| (size, "about ".to_owned())));
     let t = clocks(&t, false, &|[hour, minute, _], half| {
         let words = match minute {
@@ -739,10 +1096,11 @@ fn normalize_english(t: &Text) -> Result<Text, Error> {
         let next = spaces(t, i);
         (before(t, i, digit) && t.get(next) == Some(&'%')).then(|| (next + 1 - i, " percent".to_owned()))
     });
-    let t = measured(&t, |value, t, i| listed(t, i, ENGLISH_UNITS.iter().copied()).map(|(name, end)| (end, format!("{} {name}", value.iter().collect::<String>()))));
+    let t = measured(&t, |value, t, i| unit(t, i, &ENGLISH_UNITS).map(|(name, end)| (end, format!("{} {name}", value.iter().collect::<String>()))));
     let t = replace(&t, |t, i| (t[i] == '+').then(|| (1, " plus ".to_owned())));
     let t = equals(&t, " equals ");
     let t = replace(&t, |t, i| minus(t, i).then(|| (1, "minus ".to_owned())));
+    let t = replace(&t, |t, i| (t[i] == '-' && before(t, i, letter) && at(t, i + 1, digit)).then(|| (1, " ".to_owned())));
     Ok(replace(&t, |t, i| values(t, i).into_iter().flatten().next().map(|end| (end - i, format!(" {} ", english_value(&t[i..end]))))))
 }
 

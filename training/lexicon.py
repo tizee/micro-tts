@@ -33,7 +33,30 @@ WORDS = {  # Missing from CMUdict.
     'numpy': 'N AH1 M P AY2', 'cuda': 'K UW1 D AH0', 'nvidia': 'EH0 N V IH1 D IY0 AH0', 'wechat': 'W IY1 CH AE2 T',
     'qwen': 'K W EH1 N', 'npm': 'EH1 N P IY1 EH1 M', 'async': 'EY1 S IH2 NG K', 'webhook': 'W EH1 B HH UH2 K',
     'frontend': 'F R AH1 N T EH2 N D', 'backend': 'B AE1 K EH2 N D', 'login': 'L AO1 G IH2 N', 'plugin': 'P L AH1 G IH2 N',
-    'timeout': 'T AY1 M AW2 T', 'repo': 'R IY1 P OW0', 'sudo': 'S UW1 D UW0', 'tomorin': 'T OW0 M OW0 R IY1 N'}
+    'timeout': 'T AY1 M AW2 T', 'repo': 'R IY1 P OW0', 'sudo': 'S UW1 D UW0', 'tomorin': 'T OW0 M OW0 R IY1 N',
+    'django': 'JH AE1 NG G OW0', 'airbnb': 'EH1 R B IY2 EH2 N B IY1', 'uber': 'UW1 B ER0', 'gitlab': 'G IH1 T L AE2 B',
+    'mysql': 'M AY1 EH2 S K Y UW2 EH1 L', 'postgres': 'P OW1 S T G R EH2 S',
+    'postgresql': 'P OW1 S T G R EH2 S K Y UW2 EH1 L', 'sqlite': 'S IY1 K W AH0 L AY2 T', 'redis': 'R EH1 D IH0 S',
+    'mongodb': 'M AA1 NG G OW0 D IY2 B IY1', 'nginx': 'EH1 N JH IH0 N EH2 K S', 'terraform': 'T EH1 R AH0 F AO2 R M',
+    'vercel': 'V ER0 S EH1 L', 'heroku': 'HH ER0 OW1 K UW0', 'firebase': 'F AY1 ER0 B EY2 S', 'huawei': 'HH W AA1 W EY2',
+    'xiaomi': 'SH AW1 M IY2', 'alibaba': 'AE2 L IY0 B AA1 B AH0', 'baidu': 'B AY1 D UW2', 'bytedance': 'B AY1 T D AE2 N S',
+    'lenovo': 'L AH0 N OW1 V OW0', 'macos': 'M AE1 K OW2 EH1 S', 'ios': 'AY1 OW2 EH1 S', 'ubuntu': 'UW0 B UH1 N T UW0',
+    'vscode': 'V IY1 EH1 S K OW2 D', 'jetbrains': 'JH EH1 T B R EY2 N Z', 'pycharm': 'P AY1 CH AA2 R M',
+    'intellij': 'IH2 N T EH1 L IH0 JH EY2', 'xcode': 'EH1 K S K OW2 D', 'laravel': 'L EH1 R AH0 V EH2 L',
+    'scipy': 'S AY1 P AY2', 'vite': 'V IY1 T', 'eslint': 'IY1 EH1 S L IH2 N T', 'js': 'JH EY1 EH1 S',
+    'jquery': 'JH EY1 K W IH2 R IY0', 'graphql': 'G R AE1 F K Y UW2 EH1 L', 'grpc': 'JH IY1 AA1 R P IY2 S IY1',
+    'oauth': 'OW1 AO2 TH', 'ollama': 'OW0 L AA1 M AH0', 'tokenizer': 'T OW1 K AH0 N AY2 Z ER0',
+    'metadata': 'M EH2 T AH0 D EY1 T AH0', 'changelog': 'CH EY1 N JH L AO2 G', 'dockerfile': 'D AA1 K ER0 F AY2 L',
+    'makefile': 'M EY1 K F AY2 L', 'enum': 'IY1 N AH0 M', 'semaphore': 'S EH1 M AH0 F AO2 R',
+    'coroutine': 'K OW1 R UW0 T IY2 N', 'goroutine': 'G OW1 R UW0 T IY2 N', 'navbar': 'N AE1 V B AA2 R',
+    'configs': 'K AH0 N F IH1 G Z', 'logins': 'L AO1 G IH2 N Z', 'reinstall': 'R IY2 IH0 N S T AO1 L',
+    'kubectl': 'K Y UW1 B K AH0 N T R OW2 L', 'chmod': 'CH AH0 M AA1 D', 'wget': 'D AH1 B AH0 L Y UW0 G EH2 T',
+    'tmux': 'T IY1 M AH2 K S', 'zsh': 'Z IY1 SH EH1 L', 'finetune': 'F AY1 N T UW2 N', 'relu': 'R EY1 L UW2',
+    'ssh': 'EH1 S EH1 S EY1 CH', 'css': 'S IY1 EH1 S EH1 S', 'https': 'EY1 CH T IY1 T IY1 P IY1 EH1 S',
+    'gpt': 'JH IY1 P IY1 T IY1'}
+CHECKED = '''pixar pinterest adobe apache kafka hadoop prometheus azure intel amd costco nike chanel honda hyundai debian haskell php lua vue deno
+xml csv dns gemma mistral copilot disable disables compile filename schema query popup followup gmail daemon ascii gigabyte terabyte kilobyte
+latency throughput'''.split()  # In CMUdict, but rare in the sentences that we count, so the spelling network was never checked.
 FIRST, LAST = 0x4E00, 0x9FFF
 LETTERS = "abcdefghijklmnopqrstuvwxyz'"
 HANZI = [bytes([a, b]).decode('gb2312') for a in range(0xB0, 0xF8) for b in range(0xA1, 0xFF) if a != 0xD7 or b < 0xFA]
@@ -44,7 +67,13 @@ HAND = {
     '长': [('a', '太很不更最么多点间过超挺够漫好时全延特擅', 'chang2'), ('b', '期短度时文篇按途久远', 'chang2'),
           ('b', '大高得出成满', 'zhang3'), ('a', '成增生', 'zhang3')],
     '行': [('a', '一二三四五六七八九十几每两百千第空多逐换', 'hang2'), ('b', '动为程走驶政事', 'xing2'), ('c', ['一人'], 'xing2'), ('b', '首尾号距业', 'hang2'), ('d', ['命令'], 'hang2')],
-    '调': [('b', '低高大小整参节解', 'tiao2'), ('a', '微空协', 'tiao2'), ('b', '用度取出查研动', 'diao4')]}
+    '调': [('b', '低高大小整参节解', 'tiao2'), ('a', '微空协', 'tiao2'), ('b', '用度取出查研动', 'diao4')],
+    '种': [('b', '了地菜花草树植', 'zhong4'), ('a', '一二三四五六七八九十两几这那各每多某哪此', 'zhong3')],
+    '曾': [('a', '姓', 'zeng1'), ('e', ['先生', '女士', '老师', '小姐'], 'zeng1')],
+    '单': [('a', '姓', 'shan4'), ('e', ['先生', '女士', '老师', '小姐'], 'shan4'), ('a', '名订菜清账表简', 'dan1')],
+    '任': [('a', '姓', 'ren2'), ('e', ['先生', '女士', '小姐'], 'ren2'), ('a', '担主责信委', 'ren4')],
+    '得': [('c', [x + '去' for x in '^我你您他她它们就也还都又天'], 'dei3')], '还': [('c', ['钱了', '书了'], 'huan2')], '数': [('e', ['星星'], 'shu3'), ('a', '无', 'shu4')],
+    '削': [('b', '苹皮铅水果', 'xiao1')], '石': [('a', '十百千', 'dan4'), ('c', ['一米'], 'dan4'), ('b', '头块子', 'shi2')]}
 # Most common in running text. The words that differ, such as 获得 and 首都, are stored one by one.
 # CPP is written text and would teach the wrong habit here.
 USUAL = {'得': 'de5', '子': 'zi5', '都': 'dou1', '了': 'le5'}
@@ -58,8 +87,10 @@ FIXES = {  # pypinyin reads these wrong. Whole words win over the rules.
     '弹出': 'tan2 chu1', '弹窗': 'tan2 chuang1', '时差': 'shi2 cha1', '咽下': 'yan4 xia4', '丢三': 'diu1 san1', '落四': 'la4 si4',
     '传参': 'chuan2 can1', '调参': 'tiao2 can1', '用处': 'yong4 chu4', '错处': 'cuo4 chu4', '选中': 'xuan3 zhong4', '尽量': 'jin3 liang4',
     '倒序': 'dao4 xu4', '扎实': 'zha1 shi5', '塞进去': 'sai1 jin4 qu4', '关系': 'guan1 xi5', '五载': 'wu3 zai3', '空行': 'kong4 hang2',
-    '明了': 'ming2 le5', '为了解': 'wei4 le5 jie3', '觉得': 'jue2 de5', '记得': 'ji4 de5',
+    '校长长': 'xiao4 zhang3 zhang3', '量一量': 'liang2 yi1 liang2', '调好': 'tiao2 hao3', '情调好': 'qing2 diao4 hao3', '格调好': 'ge2 diao4 hao3', '背不动': 'bei1 bu4 dong4', '塞车': 'sai1 che1',
+    '洪洞': 'hong2 tong2', '冲着': 'chong4 zhe5', '明了': 'ming2 le5', '为了解': 'wei4 le5 jie3', '觉得': 'jue2 de5', '记得': 'ji4 de5',
     '上了当': 'shang4 le5 dang4', '得到': 'de2 dao4', '得出': 'de2 chu1', '得奖': 'de2 jiang3', '得分': 'de2 fen1',
+    **{x + '种花': f'{p} zhong3 hua1' for x, p in zip('一两三几这那各每', 'yi1 liang3 san1 ji3 zhe4 na4 ge4 mei3'.split())},
     **{v + '得到': f'{p} de5 dao4' for v, p in zip('看听找想做办吃见', 'kan4 ting1 zhao3 xiang3 zuo4 ban4 chi1 jian4'.split())}}
 
 
@@ -312,7 +343,7 @@ def build():
         for line in f:
             frequency.update(re.findall(r"[a-z']+", line.split('\t')[2].lower()))
     technical = re.findall('[a-z]+', ' '.join((corpus_en.THINGS, corpus_en.PRODUCTS, corpus_en.ACTIONS)).lower())
-    common = list(dict.fromkeys(w for w in [*WORDS, *technical, *(w for w, _ in frequency.most_common())] if w in known))[:COMMON]
+    common = list(dict.fromkeys(w for w in [*WORDS, *CHECKED, *technical, *(w for w, _ in frequency.most_common())] if w in known))[:COMMON]
 
     def save(wrong):
         names = sorted({p for w in wrong for p in known[w][0].split()})
