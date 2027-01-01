@@ -23,6 +23,23 @@ The presets share one model. Neither renderer needs runtime dependencies.
 
 Raw data: [results.csv](runs/bench/results.csv). [AGENTS.md](AGENTS.md#measure-again) lists the commands.
 
+### Web 0.5.1 · Bilingual timing
+
+DDSP now enables `smoothSwitch` by default. For the previous timing, use `voice.speak('请用 Slack 打开文件。', { smoothSwitch: false })`. At normal speed, it extends
+Mandarin tones 2–5 directly before English by 10 ms and final English stops P/T/K/B/D/G directly before Mandarin
+by 30 ms. It adds no pause. In Rust, `voice.set_smooth_switch(false)` disables it. Compare both settings in the demo;
+recognition scores alone cannot measure naturalness.
+
+FireRedASR2-AED on 300 mixed sentences: **123 / 2,223 (5.5%)**, 224 perfect. With the option off: 137 / 2,223,
+216 perfect. The paired difference was inconclusive (16 better, 7 worse, two-sided sign test p = 0.093).
+
+### Web 0.4.1 · DDSP
+
+The engine inserts pauses only between audible pieces. At default speed, all 1,498 `natural` outputs matched 0.4.0
+sample for sample except for the removed 550 ms of trailing zeros. Mixed speech scored **6.2%** with FireRedASR2-AED
+(137 / 2,223; 216 / 300 perfect), down from 7.2%. Silence affected recognition, not pronunciation. The table below
+is the **0.4.0 baseline**, not a new Whisper measurement.
+
 ### Web 0.4.0 · DDSP
 
 Measured with `tomorin.wasm` from the npm package and the `natural` preset, one input per sentence, including the
@@ -75,16 +92,16 @@ The first two tests are random parts of Seed-TTS-eval, so do not compare them wi
 
 ### Speed
 
-On one Apple M5 core, classic native synthesis ran at about 500× real time. Web 0.4.0 took 21.6 ms to load from local bytes
+On one Apple M5 core, classic native synthesis ran at about 500× real time. Web 0.4.1 took 21.9 ms to load from local bytes
 in Node 26. Medians of 40 runs after loading, `natural` preset. Audio includes pauses. First piece means samples ready,
 not network or playback latency.
 
 | Text | Audio (s) | First piece (ms) | Total (ms) |
 |---|---:|---:|---:|
-| 好的。 | 1.14 | 2.0 | 2.0 |
-| 早上好，今天天气真不错。 | 3.17 | 8.2 | 8.2 |
-| Docker 又起不来了，看看 log 吧。 | 3.25 | 4.6 | 7.9 |
-| Good morning, did you sleep well? | 2.78 | 2.9 | 6.7 |
+| 好的。 | 0.59 | 2.0 | 2.0 |
+| 早上好，今天天气真不错。 | 2.62 | 9.0 | 9.0 |
+| Docker 又起不来了，看看 log 吧。 | 2.70 | 5.1 | 8.7 |
+| Good morning, did you sleep well? | 2.23 | 3.6 | 13.1 |
 
 ### Size
 
@@ -96,8 +113,8 @@ not network or playback latency.
 | **Classic voice** | **994,543** |
 | `runs/vocoder/ddsp/filter.bin` instead of `vocoder.bin` (web) | 62,034 |
 | **DDSP voice** | **575,514** |
-| `tomorin.wasm`: the voice and all code | 793,434 |
-| `tomorin.wasm`, gzip | 662,411 |
+| `tomorin.wasm`: the voice and all code | 794,154 |
+| `tomorin.wasm`, gzip | 662,858 |
 | Native program with the voice in it | 1,591,952 |
 
 ## Quick start
@@ -124,10 +141,10 @@ cd runtime/web
 npm ci && npm run build && npm test && npm pack
 ```
 
-Copy `tomorin-0.4.0.tgz` into the frontend project’s `vendor/` folder, then run:
+Copy `tomorin-0.5.1.tgz` into the frontend project’s `vendor/` folder, then run:
 
 ```sh
-npm install ./vendor/tomorin-0.4.0.tgz
+npm install ./vendor/tomorin-0.5.1.tgz
 ```
 
 Load once on the client. Connect a button such as `<button id="say">Play</button>`:

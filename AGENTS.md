@@ -2,7 +2,7 @@
 
 **Do you want to add the voice to another app?** Then you need none of the rules below, and no change in this repository:
 
-- Web page: follow [runtime/web/README.md](runtime/web/README.md). Install the local `tomorin-0.4.0.tgz`; the same guide ships in the package.
+- Web page: follow [runtime/web/README.md](runtime/web/README.md). Install the local `tomorin-0.5.1.tgz`; the same guide ships in the package.
   Load `Voice` once on the client. Start `voice.speak(text, { preset: 'calm' })` in a user gesture and handle `speech.done`.
   For streams, use `voice.speak(undefined, options)`, then `write()` and `end()`. Call `voice.close()` on teardown.
 - Any other program: run `tomorin read` and see [Command line](README.md#command-line). Write UTF-8 text to
@@ -64,7 +64,7 @@ rebuild them and the web package after a change to a model or to the dictionary.
 
 ## Web package
 
-- Web 0.4 embeds only `voice/{lexicon,text}.bin` and `runs/vocoder/ddsp/filter.bin` (575,514 bytes together).
+- Web 0.5 embeds only `voice/{lexicon,text}.bin` and `runs/vocoder/ddsp/filter.bin` (575,514 bytes together).
   Keep this approved pairing unless the listener approves a replacement. The CLI still uses `voice/vocoder.bin`.
 - From `runtime/web`: `npm ci && npm run build && npm test && npm pack`. Install the tarball in a separate app for browser tests.
   Keep package and lock versions, both root READMEs, package README, TypeScript declarations and demo in sync.
@@ -77,6 +77,10 @@ rebuild them and the web package after a change to a model or to the dictionary.
 - `engine.js` is the only file that knows the functions of `tomorin.wasm`. `worker.js` uses it, and so do apps with an own player. A change of
   what it returns needs a new version and a line in `engine.d.ts`.
 - The app Bao keeps copies of `tomorin.wasm` and `engine.js`. After a build, `just voice` in its repository takes them over.
+- `smoothSwitch` defaults to true for DDSP since 0.5.1. Classic timing is unchanged. Keep `training/acoustic.py:switch_frames` and `runtime/engine/src/acoustic.rs:run_with_switches`
+  equivalent. Check both enabled and disabled, including word marks and pauses. Do not infer naturalness from ASR alone.
+- Web pauses belong to the next audible piece, including its mark offsets. Do not delay the first piece to find the last.
+  Keep the CLI `Voice::read` contract separate. Report ASR scores with the exact package version: trailing silence changes scores.
 - `Voice.speak()` must work with text that arrives in pieces of any size. `runtime/src/stream.rs` has the rules for cuts.
 - Test in a real browser and with Vite, in development and after a build. Worker and `.wasm` paths break there first.
 

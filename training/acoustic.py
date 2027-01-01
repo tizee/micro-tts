@@ -363,12 +363,24 @@ def train(minutes, init, batch_size=16):
     print(f'{step} steps, {MODEL}: {MODEL.stat().st_size} bytes')
 
 
-def plan(phones, net, speed=1.0):
+def switch_frames(phones, frames, speed):
+    """Give the outgoing sound its missing time, not an extra pause. One frame is 10 ms."""
+    for i, ((symbol, tone, _), (_, following, _)) in enumerate(zip(phones, phones[1:])):
+        if 2 <= tone <= 5 and following >= 6:
+            frames[i] += round(1 / speed)
+        elif tone >= 6 and 1 <= following <= 5 and symbol in ('P', 'T', 'K', 'B', 'D', 'G'):
+            frames[i] += round(3 / speed)
+
+
+def plan(phones, net, speed=1.0, *, smooth_switch=False):
     """Encode the phones and choose how many frames each one lasts."""
     symbols = torch.tensor([[INDEX[p[0]] for p in phones]])
     x, length = net.encode(symbols, torch.tensor([[p[1] for p in phones]]))
     least = torch.tensor([0 if p[2] < 0 else 2 for p in phones])
-    return x, torch.maximum((torch.expm1(length[0]) / speed).round().long(), least)
+    frames = torch.maximum((torch.expm1(length[0]) / speed).round().long(), least)
+    if smooth_switch:
+        switch_frames(phones, frames, speed)
+    return x, frames
 
 
 @torch.inference_mode()

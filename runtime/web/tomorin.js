@@ -128,8 +128,12 @@ class Speech {
     source.buffer = buffer
     source.connect(this.#context.destination)
     const start = Math.max(this.#until, this.#context.currentTime + 0.02)
-    source.start(start)
-    this.#until = start + buffer.duration
+    // A late token may have already spent some or all of the inter-piece pause.
+    const elapsed = this.#until ? Math.floor((start - this.#until) * rate) : 0
+    let skip = 0
+    while (skip < elapsed && sound[skip] === 0) skip++
+    source.start(start, skip / rate)
+    this.#until = start + (sound.length - skip) / rate
     this.#playing.add(source)
     source.onended = () => {
       this.#playing.delete(source)

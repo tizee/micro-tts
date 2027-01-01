@@ -91,7 +91,24 @@ impl Acoustic {
     /// `speed` 1 is the natural pace.
     #[inline(never)]
     pub fn run(&self, phones: &[Phone], speed: f32) -> Frames {
-        let (codes, counts) = self.encode(phones, speed);
+        self.run_with_switches(phones, speed, false)
+    }
+
+    /// Optional bilingual timing, before frame expansion so pitch and marks follow the new lengths.
+    #[inline(never)]
+    pub fn run_with_switches(&self, phones: &[Phone], speed: f32, smooth: bool) -> Frames {
+        let (codes, mut counts) = self.encode(phones, speed);
+        if smooth {
+            // Median residuals in 10 ms frames from aligned mixed speech. Never cross a pause.
+            for (pair, frames) in phones.windows(2).zip(&mut counts) {
+                let extra = match (pair[0].tone, pair[1].tone) {
+                    (2..=5, 6..=8) => 1.,
+                    (6..=8, 1..=5) if matches!(SYMBOLS[pair[0].symbol], "P" | "T" | "K" | "B" | "D" | "G") => 3.,
+                    _ => continue,
+                };
+                *frames += (extra / speed).round_ties_even() as usize;
+            }
+        }
         let mut x = self.expand(&codes, &counts);
         let frames = x.len();
         self.melody.iter().for_each(|b| b.apply(&mut x));

@@ -107,6 +107,7 @@ pub struct Voice {
     lexicon: Lexicon,
     acoustic: Acoustic,
     vocoder: Renderer,
+    smooth_switch: bool,
 }
 
 impl Voice {
@@ -117,9 +118,16 @@ impl Voice {
 
     /// Load a text model and a DDSP `filter.bin` instead of the classic neural vocoder.
     pub fn ddsp(lexicon: &[u8], acoustic: &[u8], filter: &[u8]) -> Result<Self, Error> {
-        Self::load(lexicon, acoustic, filter, |small, exact| {
+        let mut voice = Self::load(lexicon, acoustic, filter, |small, exact| {
             Ok(Renderer::Ddsp(Box::new(SourceFilter::new(small, exact)?), Style::default()))
-        })
+        })?;
+        voice.set_smooth_switch(true);
+        Ok(voice)
+    }
+
+    /// Adjust timing at adjacent Mandarin/English phones. On for DDSP, off for classic by default.
+    pub fn set_smooth_switch(&mut self, enabled: bool) {
+        self.smooth_switch = enabled;
     }
 
     /// Set controls for subsequent DDSP readings. Invalid controls leave the previous style intact.
@@ -145,13 +153,13 @@ impl Voice {
         let vocoder = || weights(vocoder).and_then(|[small, exact]| decode(&small, &exact));
         let lexicon = || Lexicon::new(&read(lexicon)?);
         if cfg!(target_family = "wasm") {
-            return Ok(Self { lexicon: lexicon()?, acoustic: acoustic()?, vocoder: vocoder()? });
+            return Ok(Self { smooth_switch: false, lexicon: lexicon()?, acoustic: acoustic()?, vocoder: vocoder()? });
         }
         // Unpacking is most of the start time, and the files do not depend on each other.
         std::thread::scope(|s| {
             let (acoustic, vocoder) = (s.spawn(acoustic), s.spawn(vocoder));
             let failed = |_| Error::Corrupt("loader stopped");
-            Ok(Self { lexicon: lexicon()?, acoustic: acoustic.join().map_err(failed)??, vocoder: vocoder.join().map_err(failed)?? })
+            Ok(Self { smooth_switch: false, lexicon: lexicon()?, acoustic: acoustic.join().map_err(failed)??, vocoder: vocoder.join().map_err(failed)?? })
         })
     }
 
@@ -186,17 +194,20 @@ impl Voice {
     /// Like `speak`, for one piece of a longer text that nobody checked. Leaves out what cannot be said, and ends with
     /// the pause that belongs before the next piece.
     pub fn read(&self, text: &str, speed: f32) -> Result<Reading, Error> {
+        let (mut reading, pause) = self.read_piece(text, speed)?;
+        reading.sound.resize(reading.sound.len() + pause, 0.0);
+        Ok(reading)
+    }
+
+    /// Like `read`, but return the following pause in samples separately. A streaming player can
+    /// insert it only when another nonempty piece arrives, without delaying the first piece.
+    pub fn read_piece(&self, text: &str, speed: f32) -> Result<(Reading, usize), Error> {
         let pause = if text.trim_end().ends_with(['，', ',']) { AFTER_COMMA } else { AFTER_SENTENCE };
         let (mut text, mut skipped) = (text.to_owned(), String::new());
         loop {
             match self.speak_marked(&text, speed) {
-                Ok((mut sound, marks)) => {
-                    sound.resize(sound.len() + (pause / speed * RATE as f32) as usize, 0.0);
-                    return Ok(Reading { sound, skipped, marks });
-                }
-                Err(Error::Empty) => {
-                    return Ok(Reading { sound: Vec::new(), skipped, marks: Vec::new() });
-                }
+                Ok((sound, marks)) => return Ok((Reading { sound, skipped, marks }, (pause / speed * RATE as f32) as usize)),
+                Err(Error::Empty) => return Ok((Reading { sound: Vec::new(), skipped, marks: Vec::new() }, 0)),
                 Err(Error::Unreadable(bad)) => {
                     text = text.chars().map(|c| if bad.contains(c) { ' ' } else { c }).collect();
                     skipped += &bad;
@@ -221,7 +232,7 @@ impl Voice {
         if !(0.5..=2.0).contains(&speed) {
             return Err(Error::Speed);
         }
-        Ok(self.acoustic.run(phones, speed))
+        Ok(self.acoustic.run_with_switches(phones, speed, self.smooth_switch))
     }
 
     /// Third step: samples, not yet at an even loudness.

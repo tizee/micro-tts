@@ -21,6 +21,21 @@
 
 原始数据在 [results.csv](runs/bench/results.csv)。重测命令在 [AGENTS.md](AGENTS.md#measure-again)。
 
+### 网页版 0.5.1 · 中英衔接
+
+DDSP 默认开启中英衔接。用 `voice.speak('请用 Slack 打开文件。', { smoothSwitch: false })` 恢复原节奏。正常语速下，
+中文二声至轻声直接接英文时，前一个音延长 10 毫秒；英文词尾 P/T/K/B/D/G 直接接中文时延长 30 毫秒。
+不插入额外停顿。Rust 用 `voice.set_smooth_switch(false)` 关闭。试听自然度请在演示页切换“中英衔接”，不要只看识别率。
+
+FireRedASR2-AED 复核 300 句混读：开启时 **123 / 2,223（5.5%）**，224 句全对；关闭时 137 / 2,223，216 句全对。
+逐句比较有 16 句改善、7 句退步，差异尚不显著（双侧符号检验 p = 0.093）。
+
+### 网页版 0.4.1 · DDSP
+
+`natural` 预设只在两段有声内容之间插入停顿。默认语速下，1,498 句合成结果与 0.4.0 逐采样相同，
+仅去掉每句末尾额外的 550 毫秒静音。FireRedASR2-AED 混读错误率从 7.2% 降到 **6.2%**（137 / 2,223），
+全对 216 / 300 句。静音影响识别结果，这不代表发音变化。下表是 0.4.0 的历史测量，不是新版的 Whisper 成绩。
+
 ### 网页版 0.4.0 · DDSP
 
 使用 npm 包内的 `tomorin.wasm` 和 `natural` 预设。每句单独输入，保留引擎分段和停顿。
@@ -70,15 +85,15 @@ DDSP 的 Python 对照数据见[实验记录](runs/vocoder/ddsp/README.md)。
 
 ### 速度
 
-Apple M5 单核，经典版原生合成约为实时的 500 倍。Web 0.4.0 在 Node 26 中从本地字节加载用时 21.6 毫秒。
+Apple M5 单核，经典版原生合成约为实时的 500 倍。Web 0.4.1 在 Node 26 中从本地字节加载用时 21.9 毫秒。
 下表是 `natural` 预设加载后 40 次的中位数。音频时长含停顿，首段指第一段采样就绪，不含网络和播放延迟。
 
 | 文本 | 音频（秒） | 首段（毫秒） | 总计（毫秒） |
 |---|---:|---:|---:|
-| 好的。 | 1.14 | 2.0 | 2.0 |
-| 早上好，今天天气真不错。 | 3.17 | 8.2 | 8.2 |
-| Docker 又起不来了，看看 log 吧。 | 3.25 | 4.6 | 7.9 |
-| Good morning, did you sleep well? | 2.78 | 2.9 | 6.7 |
+| 好的。 | 0.59 | 2.0 | 2.0 |
+| 早上好，今天天气真不错。 | 2.62 | 9.0 | 9.0 |
+| Docker 又起不来了，看看 log 吧。 | 2.70 | 5.1 | 8.7 |
+| Good morning, did you sleep well? | 2.23 | 3.6 | 13.1 |
 
 ### 体积
 
@@ -90,8 +105,8 @@ Apple M5 单核，经典版原生合成约为实时的 500 倍。Web 0.4.0 在 N
 | **经典版声音合计** | **994,543** |
 | 网页版用 `runs/vocoder/ddsp/filter.bin` 替代 `vocoder.bin` | 62,034 |
 | **DDSP 声音合计** | **575,514** |
-| `tomorin.wasm`：声音和全部代码 | 793,434 |
-| `tomorin.wasm`，gzip 压缩后 | 662,411 |
+| `tomorin.wasm`：声音和全部代码 | 794,154 |
+| `tomorin.wasm`，gzip 压缩后 | 662,858 |
 | 本机程序，包含声音 | 1,591,952 |
 
 ## 快速开始
@@ -118,10 +133,10 @@ cd runtime/web
 npm ci && npm run build && npm test && npm pack
 ```
 
-把 `tomorin-0.4.0.tgz` 复制到前端项目的 `vendor/` 目录，在前端项目中执行：
+把 `tomorin-0.5.1.tgz` 复制到前端项目的 `vendor/` 目录，在前端项目中执行：
 
 ```sh
-npm install ./vendor/tomorin-0.4.0.tgz
+npm install ./vendor/tomorin-0.5.1.tgz
 ```
 
 在浏览器中只加载一次，绑定按钮，例如 `<button id="say">试听</button>`：

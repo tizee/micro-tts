@@ -75,3 +75,5 @@ web 0.4.0 DDSP natural,300 Mixed,181/2223,206/300,,Whisper large-v3-turbo PC; pa
 web 0.4.0 DDSP natural,500 Short Mandarin,110/2553,426/500,,Whisper large-v3-turbo PC; packed WASM with stream pauses; web_exam.mjs web04
 web 0.4.0 DDSP natural,99 Hard cases,1141/5239,44/99,,Whisper large-v3-turbo PC; packed WASM with stream pauses; web_exam.mjs web04
 web 0.4.0 DDSP natural,300 Mixed,160/2223,207/300,,FireRedASR2-AED int8 PC; same web04-mix300 audio
+web 0.4.1 DDSP natural,300 Mixed,137/2223,216/300,,FireRedASR2-AED int8 PC; web041-mix300; only the final 550 ms of zeros removed vs 0.4.0; 21 better 8 worse p=0.024
+web 0.5.1 DDSP natural,300 Mixed,123/2223,224/300,,FireRedASR2-AED int8 PC; default matches 0.5.0 smooth05-mix300 with smoothSwitch enabled; 16 better 7 worse vs 0.4.1 p=0.093

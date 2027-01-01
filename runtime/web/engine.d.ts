@@ -6,6 +6,8 @@ export type Preset = typeof presets[number]
 /** Explicit settings override the selected preset. */
 export interface SpeakOptions {
   preset?: Preset
+  /** Adjust timing at direct Mandarin/English transitions. Default: true. */
+  smoothSwitch?: boolean
   /** Speed multiplier, 0.5 to 2. */
   speed?: number
   /** Semitones, -8 to 8. */
@@ -38,6 +40,7 @@ export interface Engine {
 }
 
 export interface Piece {
+  /** Includes any preceding gap. No extra pause follows the last piece. */
   sound: Float32Array<ArrayBuffer>
   /** Characters left out. */
   skipped: string

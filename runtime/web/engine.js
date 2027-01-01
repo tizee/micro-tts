@@ -21,7 +21,8 @@ export const presets = Object.freeze(Object.keys(styles))
 
 function settings(options) {
   if (typeof options === 'number') options = { speed: options }
-  const { preset = 'natural' } = options
+  const { preset = 'natural', smoothSwitch = true } = options
+  if (typeof smoothSwitch !== 'boolean') throw new TypeError('smoothSwitch must be boolean')
   if (!presets.includes(preset)) throw new RangeError('Unknown tomorin preset')
   const { speed = 1, pitch = 0, range = 1, tract = 1, cord = 1, air = 1, shake = 0, voices = 1 } = { ...styles[preset], ...options }
   const style = [pitch, range, tract, cord, air, shake, voices]
@@ -29,14 +30,14 @@ function settings(options) {
   if (!style.every(Number.isFinite) || !Number.isInteger(voices) || voices < 1 || voices > 4) {
     throw new RangeError('Invalid tomorin controls')
   }
-  return { speed, style }
+  return { speed, style, smoothSwitch }
 }
 
 /** Unpack the voice from the bytes of tomorin.wasm. */
 export async function open(bytes) {
   const wasm = (await WebAssembly.instantiate(bytes)).instance.exports
   const note = () => new TextDecoder().decode(new Uint8Array(wasm.memory.buffer, wasm.note(), wasm.note_size()))
-  if (!wasm.style) throw new Error('Use the DDSP tomorin.wasm shipped with this engine')
+  if (!wasm.style || !wasm.smooth_switch) throw new Error('Use the DDSP tomorin.wasm shipped with this engine')
   if (!wasm.load()) throw new Error(note())
   return {
     /** Forget all text, for a new reading. */
@@ -52,7 +53,8 @@ export async function open(bytes) {
     end: () => wasm.end(),
     /** Say the next piece. Undefined when no piece is ready. */
     next(options = {}) {
-      const { speed, style } = settings(options)
+      const { speed, style, smoothSwitch } = settings(options)
+      wasm.smooth_switch(smoothSwitch)
       if (!wasm.style(...style)) throw new RangeError('Invalid tomorin controls or both sources muted')
       const size = wasm.next(speed)
       if (size < 0) throw new Error(note())

@@ -30,3 +30,17 @@ fn style_changes_sound_not_marks() -> Result<(), Error> {
     assert!(Voice::ddsp(DICT, TEXT, &FILTER[..100]).is_err());
     Ok(())
 }
+
+#[test]
+fn bilingual_timing_defaults_to_ddsp_only() -> Result<(), Error> {
+    let text = "请用 Slack 打开。";
+    let mut ddsp = Voice::ddsp(DICT, TEXT, FILTER)?;
+    let classic = Voice::new(DICT, TEXT, include_bytes!("../../voice/vocoder.bin"))?;
+    let phones = ddsp.phones(text)?;
+    let original = classic.frames(&phones, 1.)?.lengths;
+    let adjusted = ddsp.frames(&phones, 1.)?.lengths;
+    assert_eq!(adjusted.iter().sum::<usize>(), original.iter().sum::<usize>() + 4);
+    ddsp.set_smooth_switch(false);
+    assert_eq!(ddsp.frames(&phones, 1.)?.lengths, original);
+    Ok(())
+}

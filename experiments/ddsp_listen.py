@@ -56,7 +56,7 @@ def tuning(hz, voiced, settings):
 
 
 @torch.inference_mode()
-def speak(text, settings, net, synth):
+def speak(text, settings, net, synth, *, smooth_switch=True):
     if not isinstance(text, str) or not 1 <= len(text) <= 160:
         raise ValueError('请输入 1 至 160 个字符。')
     if not isinstance(settings, dict) or settings.keys() != CONTROLS.keys():
@@ -69,7 +69,7 @@ def speak(text, settings, net, synth):
     phones = acoustic.phonemes(text)
     if not any(tone for _, tone, _ in phones) or len(phones) > 400:
         raise ValueError('没有可读文字，或展开后过长。')
-    x, frames = acoustic.plan(phones, net, settings['speed'])
+    x, frames = acoustic.plan(phones, net, settings['speed'], smooth_switch=smooth_switch)
     if frames.sum() > 3000:
         raise ValueError('请把句子分成 30 秒以内的短句。')
     index, place = acoustic.expand(frames)
@@ -164,7 +164,7 @@ class Listen(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(n))
             if not isinstance(data, dict):
                 return self.send_error(400)
-            y = speak(data.get('text'), data.get('controls'), self.server.net, self.server.synth)
+            y = speak(data.get('text'), data.get('controls'), self.server.net, self.server.synth, smooth_switch=self.server.smooth_switch)
         except (ValueError, KeyError, IndexError, OverflowError) as exc:
             return self.send('text/plain; charset=utf-8', str(exc).encode(), 400)
         buf = io.BytesIO()
@@ -178,6 +178,8 @@ if __name__ == '__main__':
     parser.add_argument('--port', default=8138, type=int)
     parser.add_argument('--text-model', type=Path, default=acoustic.VOICE, help='acoustic weights for the listening page')
     parser.add_argument('--filter-model', type=Path, default=OUT / 'filter.bin', help='DDSP weights for the listening page')
+    parser.add_argument('--smooth-switch', action=argparse.BooleanOptionalAction, default=True,
+                        help='adjust bilingual timing in the listening page (default: on)')
     args = parser.parse_args()
     torch.set_num_threads(1)
     model = vocoder.load_int8(SourceFilter(), args.filter_model)
@@ -187,5 +189,6 @@ if __name__ == '__main__':
         with HTTPServer(('127.0.0.1', args.port), Listen) as server:
             server.net = vocoder.load_int8(acoustic.Acoustic(), args.text_model)
             server.synth = model
+            server.smooth_switch = args.smooth_switch
             print(f'http://127.0.0.1:{server.server_port}/', flush=True)
             server.serve_forever()

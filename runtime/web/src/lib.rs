@@ -14,6 +14,8 @@ struct State {
     marks: Vec<u32>,
     /// How much of the text lies before the next piece, counted in the same way.
     before: usize,
+    /// Gap owed only if another piece actually makes sound.
+    gap: usize,
     /// Characters left out, or what went wrong.
     note: String,
 }
@@ -72,6 +74,17 @@ pub extern "C" fn clear() {
         s.reader = Reader::new();
         s.pieces.clear();
         s.before = 0;
+        s.gap = 0;
+    });
+}
+
+/// Set timing adjustments at direct Mandarin/English boundaries.
+#[unsafe(no_mangle)]
+pub extern "C" fn smooth_switch(enabled: bool) {
+    with(|s| {
+        if let Some(voice) = &mut s.voice {
+            voice.set_smooth_switch(enabled);
+        }
     });
 }
 
@@ -104,14 +117,23 @@ impl State {
         let voice = self.voice.as_ref().ok_or(Error::Corrupt("not loaded"))?;
         while self.sound.is_empty() && !self.pieces.is_empty() {
             let piece = self.pieces.remove(0);
-            let reading = voice.read(&piece, speed)?;
-            self.sound = reading.sound;
+            let (reading, pause) = voice.read_piece(&piece, speed)?;
+            let gap = self.gap;
+            if !reading.sound.is_empty() {
+                self.gap = pause;
+                if gap == 0 {
+                    self.sound = reading.sound;
+                } else {
+                    self.sound.resize(gap, 0.0);
+                    self.sound.extend_from_slice(&reading.sound);
+                }
+            }
             let mut places = vec![self.before];
             places.extend(piece.chars().scan(self.before, |place, c| {
                 *place += c.len_utf16();
                 Some(*place)
             }));
-            self.marks = reading.marks.iter().flat_map(|m| [places[m.text] as u32, m.sample as u32]).collect();
+            self.marks = reading.marks.iter().flat_map(|m| [places[m.text] as u32, (gap + m.sample) as u32]).collect();
             self.before += piece.encode_utf16().count();
             self.note += &reading.skipped;
         }

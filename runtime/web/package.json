@@ -1,6 +1,6 @@
 {
   "name": "tomorin",
-  "version": "0.4.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Offline Mandarin and English speech in the browser, with 12 DDSP presets",
   "license": "SEE LICENSE IN LICENSE",

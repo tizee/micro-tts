@@ -1,14 +1,14 @@
 # tomorin for the web
 
-Mandarin and English speech in the browser, with one DDSP voice and 12 presets. No inference server or runtime dependencies. The WASM includes the weights (662,411 bytes gzipped).
+Mandarin and English speech in the browser, with one DDSP voice and 12 presets. No inference server or runtime dependencies. The WASM includes the weights (662,858 bytes gzipped).
 This file is all that a person or a coding agent needs to add the voice to an app.
 
 ## Install
 
-Copy `tomorin-0.4.0.tgz` into your project, so that the install also works on other machines:
+Copy `tomorin-0.5.1.tgz` into your project, so that the install also works on other machines:
 
 ```sh
-npm install ./vendor/tomorin-0.4.0.tgz
+npm install ./vendor/tomorin-0.5.1.tgz
 ```
 
 Do not link the source folder: the Vite development server refuses files outside the project (HTTP 403).
@@ -32,6 +32,19 @@ button.onclick = () => {
 }
 // On unmount, call voice.close(). Use presets to populate a selector.
 ```
+
+### Mandarin / English timing (0.5.1)
+
+```js
+const speech = voice.speak('请用 Slack 打开这个文件。') // smoothSwitch is on by default
+await speech.done
+```
+
+Use `{ smoothSwitch: false }` to restore 0.5.0 timing. The default adjusts the last phone before a direct language change, without inserting
+silence. At normal speed it adds 10 ms to outgoing Mandarin tones 2–5 and 30 ms to English stops P/T/K/B/D/G
+before Mandarin. The time adjustment scales with speed. Pauses and monolingual phrases are unaffected. Use the
+returned marks, not timings from another rendering. For `tomorin/engine`, pass the option to every `next()`.
+Upgrade `engine.js` and the WASM binary together. The 0.4.x measurements below predate this feature.
 
 ### Voice controls
 
@@ -133,6 +146,10 @@ for (let piece; (piece = voice.next({ preset: 'soft' })); ) samples.push(piece.s
 | `voice.next(options)` | Says the next piece: `{ sound, skipped, marks }`. Undefined when no piece is ready |
 | `voice.clear()` | Forgets all text, before a new reading |
 
+Since 0.4.1 a piece includes the previous boundary's pause at the start, not a pause at the end.
+`marks[].at` includes this gap. Concatenate pieces as-is. `clear()` drops any pending gap. The built-in player
+counts time already spent waiting for the next token toward this pause.
+
 What an app learned that plays the sound with an `<audio>` element:
 
 - **Make one WAV file of all pieces.** The player of the system then holds, goes back and changes the speed with the same pitch.
@@ -177,6 +194,18 @@ Send the words that a person should hear, in the order in which they are shown.
 - [ ] A failed or cancelled reply stops the speech and leaves no unhandled rejection.
 - [ ] The second reply does not fetch `tomorin.wasm` again.
 - [ ] It works in the production build, not only in development.
+
+## Web 0.5.1 · DDSP
+
+On 300 mixed sentences, FireRedASR2-AED scored 123 / 2,223 errors (5.5%, 224 perfect sentences) with the new default,
+versus 137 / 2,223 (216 perfect) with it off. The difference was not statistically significant (paired sign test p = 0.093).
+
+## Web 0.4.1 · DDSP
+
+The engine inserts pauses only between audible pieces. At default speed, all 1,498 `natural` outputs matched 0.4.0
+sample for sample except for the removed 550 ms of trailing zeros. Mixed speech scored **6.2%** with FireRedASR2-AED
+(137 / 2,223; 216 / 300 perfect), down from 7.2%. Silence affected recognition, not pronunciation. The table below
+is the **0.4.0 baseline**, not a new Whisper measurement.
 
 ## Web 0.4.0 · DDSP
 
