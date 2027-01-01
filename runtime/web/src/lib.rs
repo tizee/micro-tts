@@ -1,7 +1,7 @@
 //! What `worker.js` calls. Text goes in through `room`, samples come out through `sound`.
 
 use std::cell::RefCell;
-use tomorin::{Error, Reader, Voice};
+use tomorin::{Error, Reader, Style, Voice};
 
 #[derive(Default)]
 struct State {
@@ -29,10 +29,10 @@ fn with<T>(f: impl FnOnce(&mut State) -> T) -> T {
 /// Unpack the voice. False if that failed: see `note`.
 #[unsafe(no_mangle)]
 pub extern "C" fn load() -> bool {
-    let voice = Voice::new(
+    let voice = Voice::ddsp(
         include_bytes!("../../../voice/lexicon.bin"),
         include_bytes!("../../../voice/text.bin"),
-        include_bytes!("../../../voice/vocoder.bin"),
+        include_bytes!("../../../runs/vocoder/ddsp/filter.bin"),
     );
     with(|s| match voice {
         Ok(voice) => s.voice = Some(voice),
@@ -73,6 +73,13 @@ pub extern "C" fn clear() {
         s.pieces.clear();
         s.before = 0;
     });
+}
+
+/// Set the style before reading a piece. See `engine.js` for the public options.
+#[unsafe(no_mangle)]
+pub extern "C" fn style(pitch: f32, range: f32, tract: f32, cord: f32, air: f32, shake: f32, voices: u32) -> bool {
+    let style = Style { pitch, range, tract, cord, air, shake, voices };
+    with(|s| s.voice.as_mut().is_some_and(|voice| voice.set_style(style).is_ok()))
 }
 
 /// Say the next piece. Returns the number of samples, 0 if no piece is ready, -1 for an error: see `note`.

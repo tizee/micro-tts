@@ -2,10 +2,12 @@
 
 **Do you want to add the voice to another app?** Then you need none of the rules below, and no change in this repository:
 
-- Web page: follow [runtime/web/README.md](runtime/web/README.md). The same file is inside the installed package.
+- Web page: follow [runtime/web/README.md](runtime/web/README.md). Install the local `tomorin-0.4.0.tgz`; the same guide ships in the package.
+  Load `Voice` once on the client. Start `voice.speak(text, { preset: 'calm' })` in a user gesture and handle `speech.done`.
+  For streams, use `voice.speak(undefined, options)`, then `write()` and `end()`. Call `voice.close()` on teardown.
 - Any other program: run `tomorin read` and see [Command line](README.md#command-line). Write UTF-8 text to
   its input as it arrives, close the input at the end, and play what comes out. Kill the process to interrupt it.
-- Rust: use the crate in `runtime/`. The example is at the top of `runtime/src/lib.rs`.
+- Rust: use the crate in `runtime/`. Use `Voice::new` for classic or `Voice::ddsp` plus `Style` for the adjustable renderer.
 
 The rest of this file is for work on the voice itself. Read `README.md` first, and `training/README.md` before you change
 Python code or train.
@@ -17,7 +19,7 @@ Python code or train.
 - **Size limit**: the three files in `voice/` stay below 1,000,000 bytes together.
 - **Mandarin first.** A change for English must not make Mandarin worse.
 - **No dependencies in the runtime.** `binaryen` is only a build tool. `runtime` and `runtime/engine` forbid `unsafe`.
-- **Never commit sound files, training weights, or words written down from the recordings.** `.gitignore` ignores all of `runs/` and then lists
+- **Never commit sound files, training checkpoints, or words written down from the recordings.** Only curated INT8 inference snapshots belong in Git. `.gitignore` ignores all of `runs/` and then lists
   what to keep.
 - **Code in `training/` never imports from `experiments/`.** The other way is fine.
 - **`README.md` and `README.zh-CN.md` say the same.** Change both.
@@ -33,6 +35,7 @@ The Python code in `training/` is the reference. A change in one place needs the
 | `lexicon.py`: reading, rules, file layout | `runtime/src/lexicon.rs` |
 | `SYMBOLS` in `acoustic.py`, same order | `runtime/engine/src/phone.rs` |
 | networks in `acoustic.py`, `vocoder.py` | `runtime/engine/src/` |
+| `experiments/ddsp.py`, `experiments/ddsp_listen.py` | `runtime/engine/src/ddsp.rs`, presets in `runtime/web/engine.js` |
 | `pack.py` | `runtime/engine/src/{pack,lzma}.rs` |
 
 `m` and `n` stand twice in `SYMBOLS`. The model learned the later entry.
@@ -51,6 +54,7 @@ cd ..
 export PYTHONPATH=training NUMBA_CACHE_DIR=$PWD/.cache/numba
 .venv/bin/python runtime/compare.py text    # about a minute, must report 0 differences
 .venv/bin/python runtime/compare.py sound   # must report the same frame counts
+.venv/bin/python runtime/compare.py ddsp    # aligned input and noise, waveform SNR above 35 dB
 ```
 
 `text` needs data that is not in the repository: `runs/cpp`, `runs/en`. The voice is compiled into the programs, so
@@ -59,6 +63,12 @@ rebuild them and the web package after a change to a model or to the dictionary.
 `target/release/examples/speed 'text'` prints the time of every step.
 
 ## Web package
+
+- Web 0.4 embeds only `voice/{lexicon,text}.bin` and `runs/vocoder/ddsp/filter.bin` (575,514 bytes together).
+  Keep this approved pairing unless the listener approves a replacement. The CLI still uses `voice/vocoder.bin`.
+- From `runtime/web`: `npm ci && npm run build && npm test && npm pack`. Install the tarball in a separate app for browser tests.
+  Keep package and lock versions, both root READMEs, package README, TypeScript declarations and demo in sync.
+- For manual integrations, update `engine.js` and `tomorin.wasm` as a pair. Pass the same options to every `next()` of a stream.
 
 - `runtime/web/build.sh` is the only right way to build it. It turns SIMD on and removes the home folder from the file.
 - Loops over numbers belong in `runtime/engine`, which is built for speed. All other code is built for size.
@@ -71,6 +81,17 @@ rebuild them and the web package after a change to a model or to the dictionary.
 - Test in a real browser and with Vite, in development and after a build. Worker and `.wasm` paths break there first.
 
 ## Measure again
+
+For a web release, measure the **packed** engine with the `natural` preset. From the repository root, use a fresh tag
+and the directory containing the unpacked npm tarball's `engine.js` and `tomorin.wasm`. The ASR scripts require the
+configured PC. Run them serially. Store aggregate scores in `runs/bench/results.csv`, never audio or transcripts.
+
+```sh
+node runs/bench/run/web_exam.mjs TAG /path/to/node_modules/tomorin
+bash runs/bench/run/hear.sh runs/seed/TAG-{zh400,en200,mix300,short500,hard100}
+EARS=fire bash runs/bench/run/ears.sh runs/seed/TAG-mix300
+PYTHONPATH=training .venv/bin/python runs/bench/run/panel.py runs/seed/TAG-{zh400,en200,mix300,short500,hard100}
+```
 
 | Number | Command |
 |---|---|

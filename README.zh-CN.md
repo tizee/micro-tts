@@ -9,15 +9,8 @@
 `micro-tts` 是给个人助理用的小型语音合成器。助理的回复还在生成时，它就能开始朗读。库、命令行程序和网页包都叫
 `tomorin`，这是声音的名字。
 
-| | |
-|---|---:|
-| 两个模型加发音词典 | **995 KB** |
-| 网页包，压缩后，包含全部内容 | **1.07 MB** |
-| 参数量 | 957,077 |
-| 速度，Apple M5 单核 | **约为实时的 500 倍** |
-| 速度，同一台机器上的 WebAssembly | **约为实时的 340 倍** |
-| WebAssembly 收到文字后，算出第一段声音 | 不到 10 毫秒 |
-| 运行时依赖 | **0** |
+**选择合成方式。** 命令行沿用经典版（994,543 字节）。网页包使用 DDSP（含词典共 575,514 字节），
+提供 12 个预设和 8 项调节。Rust 两者都支持。所有预设共用一个声音，无需额外下载。两条路线都没有运行时依赖。
 
 - **支持流式。** 文字可以分成任意大小的片段传入，例如语言模型输出的 token。
 - **会读日常文本。** 日期、时间、比分、金额、约 70 种单位、算式、电话、车次、链接和 Markdown 都会转成口语。
@@ -28,7 +21,26 @@
 
 原始数据在 [results.csv](runs/bench/results.csv)。重测命令在 [AGENTS.md](AGENTS.md#measure-again)。
 
-### 发音清晰度
+### 网页版 0.4.0 · DDSP
+
+使用 npm 包内的 `tomorin.wasm` 和 `natural` 预设。每句单独输入，保留引擎分段和停顿。
+由 PC 上的 Whisper large-v3-turbo 听写，中文按无调拼音、英文按词计错。识别器自身的错误也算在内。
+
+| 测试 | 错误率 | 错误数 / 总数 | 全对句数 / 句数 |
+|---|---:|---:|---:|
+| 中文 | 1.7% | 142 / 8,362 | 292 / 399 |
+| 英文 | 2.2% | 46 / 2,134 | 170 / 200 |
+| 中英混读 | 8.1% | 181 / 2,223 | 206 / 300 |
+| 中文短句 | 4.3% | 110 / 2,553 | 426 / 500 |
+| 口吃与绕口令 | 21.8% | 1,141 / 5,239 | 44 / 99 |
+
+同一批混读音频用 FireRedASR2-AED 复核：**7.2%**（160 / 2,223），207 / 300 句全对。
+对照的 Python DDSP 原型混读错误率为 Whisper 7.0%、FireRed 5.8%。两者分段和噪声不同，不能只归因于声码器。
+沿用经典版的两处排除：中文第 354 号和难题第 081 号（编号从 0 开始）。这是清晰度测试，不是音色评分。
+
+DDSP 的 Python 对照数据见[实验记录](runs/vocoder/ddsp/README.md)。
+
+### 经典版发音清晰度
 
 让 Whisper large-v3-turbo 听写合成的语音，再和原文比较。中文比较不带声调的拼音，所以同音字算对。Whisper 自己听错的也算在错误里。
 
@@ -58,21 +70,15 @@
 
 ### 速度
 
-Apple M5，单核。本机取 50 次的中位数，WebAssembly 在 Node 26 里取 40 次的中位数。Node 和 Chrome 用同一个引擎。
+Apple M5 单核，经典版原生合成约为实时的 500 倍。Web 0.4.0 在 Node 26 中从本地字节加载用时 21.6 毫秒。
+下表是 `natural` 预设加载后 40 次的中位数。音频时长含停顿，首段指第一段采样就绪，不含网络和播放延迟。
 
-| 文本 | 声音长度，本机 | 用时，本机 | 用时，WebAssembly | 第一段声音，WebAssembly |
-|---|---:|---:|---:|---:|
-| 好的。 | 0.6 秒 | 1.2 毫秒 | 2.2 毫秒 | 2.2 毫秒 |
-| 一句中文，23 个字 | 4.7 秒 | 8.5 毫秒 | 15.1 毫秒 | 7.0 毫秒 |
-| 三句中文 | 12.0 秒 | 21.3 毫秒 | 37.5 毫秒 | 3.0 毫秒 |
-| 一句英文，12 个词 | 3.3 秒 | 6.3 毫秒 | 11.7 毫秒 | 5.5 毫秒 |
-
-| | 本机 | WebAssembly |
-|---|---:|---:|
-| 启动，只需一次 | 14 毫秒 | 35 毫秒 |
-| 内存 | 20 MB | 13 MB |
-
-WebAssembly 按流式方式测量。它逐段朗读并加入停顿，所以声音最多长 0.8 秒。
+| 文本 | 音频（秒） | 首段（毫秒） | 总计（毫秒） |
+|---|---:|---:|---:|
+| 好的。 | 1.14 | 2.0 | 2.0 |
+| 早上好，今天天气真不错。 | 3.17 | 8.2 | 8.2 |
+| Docker 又起不来了，看看 log 吧。 | 3.25 | 4.6 | 7.9 |
+| Good morning, did you sleep well? | 2.78 | 2.9 | 6.7 |
 
 ### 体积
 
@@ -81,14 +87,16 @@ WebAssembly 按流式方式测量。它逐段朗读并加入停顿，所以声�
 | `voice/text.bin`：文字到频谱，439,891 个参数 | 414,677 |
 | `voice/vocoder.bin`：频谱到声音，517,186 个参数 | 481,063 |
 | `voice/lexicon.bin`：7,957 个汉字、多音字规则、英文拼读 | 98,803 |
-| **声音合计** | **994,543** |
-| `tomorin.wasm`：声音和全部代码 | 1,181,168 |
-| `tomorin.wasm`，gzip 压缩后 | 1,072,549 |
-| 本机程序，包含声音 | 1,575,424 |
+| **经典版声音合计** | **994,543** |
+| 网页版用 `runs/vocoder/ddsp/filter.bin` 替代 `vocoder.bin` | 62,034 |
+| **DDSP 声音合计** | **575,514** |
+| `tomorin.wasm`：声音和全部代码 | 793,434 |
+| `tomorin.wasm`，gzip 压缩后 | 662,411 |
+| 本机程序，包含声音 | 1,591,952 |
 
 ## 快速开始
 
-需要 Rust 1.88 或更高版本。声音已经在仓库里，不用另外下载。
+构建本机程序需要 Rust 1.88 或更高版本。前端项目可以直接使用[网页包](#网页)。
 
 ### 命令行
 
@@ -103,24 +111,33 @@ echo '你 9:30 有个会。' | target/release/tomorin read > out.pcm
 
 ### 网页
 
-还需要 Node.js 和 Rust 目标 `wasm32-unknown-unknown`。
+直接使用本地安装包。只有自行构建时才需要 Node.js 和 Rust 的 `wasm32-unknown-unknown` 目标。
 
 ```sh
 cd runtime/web
-npm install && npm run build && npm pack
+npm ci && npm run build && npm test && npm pack
 ```
 
-在你的项目里安装生成的 `.tgz` 文件：
+把 `tomorin-0.4.0.tgz` 复制到前端项目的 `vendor/` 目录，在前端项目中执行：
+
+```sh
+npm install ./vendor/tomorin-0.4.0.tgz
+```
+
+在浏览器中只加载一次，绑定按钮，例如 `<button id="say">试听</button>`：
 
 ```js
 import { Voice } from 'tomorin'
 
-const voice = await Voice.load() // 每个页面一次。
-const speech = voice.speak() // 在点击或按键的处理函数里调用，否则浏览器可能静音。
-for await (const text of reply) speech.write(text)
-speech.end()
-await speech.done
+const voice = await Voice.load()
+document.querySelector('#say').onclick = () => {
+  const speech = voice.speak('早上好，今天 25℃。', { preset: 'bright', speed: 1.05 })
+  speech.done.catch(console.error)
+}
 ```
+
+流式播放时，在点击事件中调用 `voice.speak(undefined, { preset: 'calm' })`，用 `speech.write(token)` 追加内容，
+最后调用 `speech.end()` 并等待 `speech.done`。组件卸载时调用 `voice.close()`。Vite 自动处理 Worker 和 WASM。
 
 [网页接入指南](runtime/web/README.md)（英文）写了全部 API 和浏览器的坑。它还介绍了 `tomorin/engine`：不带播放器，直接返回采样。
 指南也在安装包里，所以可以让编程 agent 直接读 `node_modules/tomorin/README.md`。
@@ -130,7 +147,9 @@ await speech.done
 
 ```rust
 let read = |path| std::fs::read(path).unwrap();
-let voice = tomorin::Voice::new(&read("voice/lexicon.bin"), &read("voice/text.bin"), &read("voice/vocoder.bin"))?;
+let mut voice = tomorin::Voice::ddsp(&read("voice/lexicon.bin"), &read("voice/text.bin"),
+                                    &read("runs/vocoder/ddsp/filter.bin"))?;
+voice.set_style(tomorin::Style { pitch: -2.0, range: 0.85, ..Default::default() })?;
 let sound = voice.speak("你好。", 1.0)?; // 24 kHz，单声道，f32
 ```
 
@@ -143,28 +162,30 @@ flowchart LR
   A["文本<br/>你 9:30 有个会"] --> B["口语<br/>你九点半有个会"]
   B --> C["音素和声调<br/>98 KB 词典"]
   C --> D["时长、音高、频谱<br/>44 万参数"]
+  D --> F["DDSP · 24 kHz · 62,872"]
   D --> E["声音，24 kHz<br/>52 万参数"]
 ```
 
 1. **文本到口语。** 用规则把数字、单位和符号转成文字。`3/4` 一律读成分数。
 2. **口语到音素。** 词典里有多音字规则。词典外的英文词交给一个 3.3 万参数的拼读模型。
 3. **音素到频谱。** 模型先预测时长，再预测音高，最后*按这个音高*画频谱。最后这一步很关键：频谱不知道音高时，声音会发虚。
-4. **频谱到声音。** 第二个模型每 10 毫秒画一帧复数频谱，再用傅里叶变换得到采样。
+4. **频谱到声音。** 经典版 `Voice::new` 用神经声码器预测复数频谱。DDSP 分别预测周期声源和噪声的包络，
+   用最小相位滤波器处理两路声源，再重叠相加。
 
-两个模型向大模型 [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) 学习。它模仿一小段录音，读了 291 分钟的语料。两个模型先分开训练，再一起训练，这样最终声音的误差也会教文本模型。每条语料都由 Whisper
+经典版的两个模型向大模型 [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) 学习。它模仿一小段录音，读了 291 分钟的语料。两个模型先分开训练，再一起训练，这样最终声音的误差也会教文本模型。每条语料都由 Whisper
 听写检查，有错就丢掉。仓库只提供两个小模型，权重是 8 位整数。
 
 ## 项目结构
 
 | 路径 | 内容 |
 |---|---|
-| [`voice/`](voice) | 正在使用的声音：两个模型和词典。编译时会放进程序 |
+| [`voice/`](voice) | 经典版权重。浏览器共用其中的词典和文本模型 |
 | [`runtime/`](runtime) | Rust 库、命令行程序和测试 |
 | [`runtime/engine/`](runtime/engine) | 数值计算：解压和神经网络 |
 | [`runtime/web/`](runtime/web) | WebAssembly 包 |
 | [`training/`](training) | Python：文本规则、语料、训练、导出和测评 |
-| [`experiments/`](experiments) | 试过但放弃的路线 |
-| [`runs/`](runs) | 记录：分数、听感、日志、测试句和单次实验的脚本 |
+| [`experiments/`](experiments) | DDSP 参考实现和早期实验 |
+| [`runs/`](runs) | 选定的 INT8 推理权重、分数、测试句和训练脚本 |
 
 仓库只提供成品声音，不提供录音素材、老师模型读的音频和训练权重。训练可以从成品文件继续，也可以从零开始。
 
@@ -175,15 +196,23 @@ flowchart LR
 
 ## 已知限制
 
-- 只有一个声音，一种风格。
+- 只有一个说话人。DDSP 预设调整声学参数，不是真实情绪模型。`range` 过低会抹平普通话声调。
 - 英文有轻微口音。中文里夹的英文词最不清楚。
 - 国家标准字表以外的字没有读音，包括大多数繁体字。
-- 网页播放器没有在 Safari 本身和手机上测试过。不带播放器的引擎在 iPhone 上听过。
+- 网页播放器没有在 Safari 本身和手机上测试过。只有旧版经典引擎在 iPhone 上听过。
 
 ## 关于声音
 
 这个声音模仿一个动画角色，因此也模仿了她的声优。本项目是非官方项目，和两者都没有关系。不要用它冒充他人，并且要说明语音是合成的。
 发布或出售带有这个声音的内容之前，请先确认权利。代码也可以用来[制作自己的声音](training/new-voice.zh-CN.md)。
+
+## 技术灵感与致谢
+
+- [di404 的绿豆 TTS](https://github.com/di404/lvdou-tts) 启发了我们的 DDSP 实验：先验证录音重建，再做文本合成；分别学习谐波和噪声包络，并开放音高、共振峰和声源调节。
+- [rockyfellr 的 small-tts](https://github.com/rockyfellr/small-tts) 启发了 Phones 实验中的冻结音素分类器损失。分类器不随模型发布，Web 0.4 用的仍是经典版文本模型。
+- [nanguoyu 的 tinyTTS](https://github.com/nanguoyu/tinyTTS) 启发了最小对立词测试。我们把两个词放进相同句式，双向评分，减少识别器偏好常见词的影响。
+
+以上项目提供设计思路，安装包不含它们的实现或权重。我们的 Rust 渲染器使用标准的双实信号 FFT 方法合并两路声源，并用 SIMD 同时处理四帧。第三方材料见 [NOTICE](NOTICE)。
 
 ## 来源
 

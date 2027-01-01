@@ -14,8 +14,9 @@ voice/lexicon.bin, and so the programs and the .wasm file that contain it, hold 
 - CPP from g2pM (https://github.com/kakaobrain/g2pM), Apache License 2.0: rules for characters with several readings
 - mili-yomi-zh (https://github.com/kevinzhow/mili-tts), Apache License 2.0: labels for the same rules
 
-voice/text.bin and voice/vocoder.bin were trained on speech made with VoxCPM2 (https://github.com/OpenBMB/VoxCPM),
-Apache License 2.0, from sentences of Tatoeba (https://tatoeba.org), CC BY 2.0 FR.
+voice/text.bin, voice/vocoder.bin and runs/vocoder/ddsp/filter.bin were trained using speech made with
+VoxCPM2 (https://github.com/OpenBMB/VoxCPM), Apache License 2.0. Training texts include sentences of
+Tatoeba (https://tatoeba.org), CC BY 2.0 FR. The Web 0.4 package uses filter.bin instead of vocoder.bin.
 
 ------------------------------------------------------------------------------
 

@@ -6,6 +6,8 @@
 //   speech.end()
 //   await speech.done
 
+export { presets } from './engine.js'
+
 const AHEAD = 10 // Seconds of sound to keep ready.
 
 export class Voice {
@@ -31,13 +33,13 @@ export class Voice {
   }
 
   /** Start to speak, and stop what is still playing. Without `text`, use `write` and `end`. */
-  speak(text, { speed = 1 } = {}) {
+  speak(text, options = {}) {
     this.stop()
     this.#context ??= new AudioContext({ sampleRate: 24000 })
     this.#context.resume()
     const id = ++this.#count
     const post = (type, more) => this.#worker.postMessage({ type, id, ...more })
-    this.#speech = new Speech(id, this.#context, post, speed)
+    this.#speech = new Speech(id, this.#context, post, options)
     if (text !== undefined) {
       this.#speech.write(text)
       this.#speech.end()
@@ -76,13 +78,13 @@ class Speech {
   #over = false
   #settle
 
-  constructor(id, context, post, speed) {
+  constructor(id, context, post, options) {
     this.#id = id
     this.#context = context
     this.#post = post
     /** Settles when everything was heard, or after `stop`. */
     this.done = new Promise((resolve, reject) => (this.#settle = { resolve, reject }))
-    post('speak', { speed })
+    post('speak', { options })
     this.#ask()
   }
 

@@ -3,10 +3,40 @@
 
 export const RATE = 24000
 
+const styles = {
+  natural: {},
+  soft: { pitch: -1, speed: 0.91, cord: 0.42, air: 1.55, range: 0.85 },
+  bright: { pitch: 2, speed: 1.12, range: 1.25, tract: 1.04 },
+  calm: { pitch: -3, range: 0.8, speed: 0.94, tract: 0.93 },
+  sleepy: { pitch: -2, speed: 0.78, range: 0.65, air: 1.2 },
+  nervous: { pitch: 1.5, speed: 1.09, shake: 0.55, range: 1.2 },
+  child: { pitch: 4, tract: 1.16, speed: 1.1 },
+  deep: { pitch: -7, tract: 0.85, speed: 0.92 },
+  dramatic: { range: 1.6, pitch: 1, speed: 0.96 },
+  robot: { range: 0, air: 0.85 },
+  vibrato: { shake: 1, speed: 0.93 },
+  chorus: { voices: 3, range: 1.1 },
+}
+export const presets = Object.freeze(Object.keys(styles))
+
+function settings(options) {
+  if (typeof options === 'number') options = { speed: options }
+  const { preset = 'natural' } = options
+  if (!presets.includes(preset)) throw new RangeError('Unknown tomorin preset')
+  const { speed = 1, pitch = 0, range = 1, tract = 1, cord = 1, air = 1, shake = 0, voices = 1 } = { ...styles[preset], ...options }
+  const style = [pitch, range, tract, cord, air, shake, voices]
+  if (!Number.isFinite(speed) || speed < 0.5 || speed > 2) throw new RangeError('speed must be between 0.5 and 2')
+  if (!style.every(Number.isFinite) || !Number.isInteger(voices) || voices < 1 || voices > 4) {
+    throw new RangeError('Invalid tomorin controls')
+  }
+  return { speed, style }
+}
+
 /** Unpack the voice from the bytes of tomorin.wasm. */
 export async function open(bytes) {
   const wasm = (await WebAssembly.instantiate(bytes)).instance.exports
   const note = () => new TextDecoder().decode(new Uint8Array(wasm.memory.buffer, wasm.note(), wasm.note_size()))
+  if (!wasm.style) throw new Error('Use the DDSP tomorin.wasm shipped with this engine')
   if (!wasm.load()) throw new Error(note())
   return {
     /** Forget all text, for a new reading. */
@@ -21,7 +51,9 @@ export async function open(bytes) {
     /** The text is complete. */
     end: () => wasm.end(),
     /** Say the next piece. Undefined when no piece is ready. */
-    next(speed = 1) {
+    next(options = {}) {
+      const { speed, style } = settings(options)
+      if (!wasm.style(...style)) throw new RangeError('Invalid tomorin controls or both sources muted')
       const size = wasm.next(speed)
       if (size < 0) throw new Error(note())
       if (size === 0) return undefined

@@ -1,5 +1,27 @@
 /** Samples for each second. */
 export const RATE: 24000
+export const presets: readonly ['natural', 'soft', 'bright', 'calm', 'sleepy', 'nervous', 'child', 'deep', 'dramatic', 'robot', 'vibrato', 'chorus']
+export type Preset = typeof presets[number]
+
+/** Explicit settings override the selected preset. */
+export interface SpeakOptions {
+  preset?: Preset
+  /** Speed multiplier, 0.5 to 2. */
+  speed?: number
+  /** Semitones, -8 to 8. */
+  pitch?: number
+  /** Pitch excursion multiplier, 0 to 1.8. */
+  range?: number
+  /** Formant multiplier, 0.8 to 1.25. */
+  tract?: number
+  /** Periodic source gain, 0 to 1.5. */
+  cord?: number
+  /** Noise source gain, 0 to 2. */
+  air?: number
+  /** Vibrato depth in semitones, 0 to 1.5. */
+  shake?: number
+  voices?: 1 | 2 | 3 | 4
+}
 
 /** Unpack the voice from the bytes of tomorin.wasm. It blocks while it speaks, so use it in a worker. */
 export function open(bytes: BufferSource): Promise<Engine>
@@ -12,7 +34,7 @@ export interface Engine {
   /** The text is complete. */
   end(): void
   /** Say the next piece. Undefined when no piece is ready. `speed` is 0.5 to 2. */
-  next(speed?: number): Piece | undefined
+  next(options?: number | SpeakOptions): Piece | undefined
 }
 
 export interface Piece {

@@ -31,21 +31,24 @@ impl Frames {
     /// Add breath where there is no pitch. Predicted breath is too smooth: the vocoder would repeat it every frame and buzz at 100 Hz.
     #[inline(never)]
     pub fn breathe(&mut self) {
-        let mut state = 0_u64;
-        let mut uniform = || {
-            // SplitMix64. The same text always gives the same sound.
-            state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
-            let z = (state ^ state >> 30).wrapping_mul(0xBF58_476D_1CE4_E5B9);
-            let z = (z ^ z >> 27).wrapping_mul(0x94D0_49BB_1331_11EB);
-            ((z ^ z >> 31) >> 40) as f32 / (1_u32 << 24) as f32
-        };
+        let mut noise = gaussian(0);
         for (mel, _) in self.mel.iter_mut().zip(&self.hz).filter(|(_, hz)| **hz <= 0.0) {
             for v in mel {
-                let size = (-2.0 * ln(1.0 - uniform())).sqrt();
-                *v += 0.3 * size * sin_cos(TAU * uniform()).1;
+                *v += 0.3 * noise();
             }
         }
     }
+}
+
+pub(crate) fn gaussian(mut state: u64) -> impl FnMut() -> f32 {
+    let mut uniform = move || {
+        // SplitMix64. The same text always gives the same sound.
+        state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let z = (state ^ state >> 30).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        let z = (z ^ z >> 27).wrapping_mul(0x94D0_49BB_1331_11EB);
+        ((z ^ z >> 31) >> 40) as f32 / (1_u32 << 24) as f32
+    };
+    move || (-2.0 * ln(1.0 - uniform())).sqrt() * sin_cos(TAU * uniform()).1
 }
 
 /// The text model.

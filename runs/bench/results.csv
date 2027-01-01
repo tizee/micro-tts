@@ -69,3 +69,9 @@ ours brief,8444 syllables of zh399,,,,tones 72.6% recognised 1.3% wrong
 ours brief,970 word pairs with one different sound,,,,runs/bench/run/minimal.py: 95% told apart (hard 94%); chance is 50%
 ours brief,76 word pairs with a different English ending,,,,52 told apart; hard 61; teacher 66; worst are s/z 12 of 20 and n/ng 6 of 10 and t/d 15 of 24
 teacher VoxCPM2,260 word pairs of the 15 weakest contrasts of brief,,,,214 told apart or 82%; ours brief 213
+web 0.4.0 DDSP natural,399 Mandarin,142/8362,292/399,,Whisper large-v3-turbo PC; packed WASM with stream pauses; web_exam.mjs web04
+web 0.4.0 DDSP natural,200 English,46/2134,170/200,,Whisper large-v3-turbo PC; packed WASM with stream pauses; web_exam.mjs web04
+web 0.4.0 DDSP natural,300 Mixed,181/2223,206/300,,Whisper large-v3-turbo PC; packed WASM with stream pauses; web_exam.mjs web04
+web 0.4.0 DDSP natural,500 Short Mandarin,110/2553,426/500,,Whisper large-v3-turbo PC; packed WASM with stream pauses; web_exam.mjs web04
+web 0.4.0 DDSP natural,99 Hard cases,1141/5239,44/99,,Whisper large-v3-turbo PC; packed WASM with stream pauses; web_exam.mjs web04
+web 0.4.0 DDSP natural,300 Mixed,160/2223,207/300,,FireRedASR2-AED int8 PC; same web04-mix300 audio

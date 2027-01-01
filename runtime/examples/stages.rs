@@ -9,7 +9,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     let arguments: Vec<String> = env::args().skip(1).collect();
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../voice");
     let file = |name| fs::read(root.join(name));
-    let voice = Voice::new(&file("lexicon.bin")?, &file("text.bin")?, &file("vocoder.bin")?)?;
+    let voice = if arguments.get(2).is_some_and(|s| s == "ddsp") {
+        Voice::ddsp(&file("lexicon.bin")?, &file("text.bin")?, &file("../runs/vocoder/ddsp/filter.bin")?)?
+    } else {
+        Voice::new(&file("lexicon.bin")?, &file("text.bin")?, &file("vocoder.bin")?)?
+    };
     let mut out = std::io::BufWriter::new(std::io::stdout().lock());
     for (i, text) in fs::read_to_string(&arguments[0])?.split('\n').enumerate() {
         match voice.phones(text) {

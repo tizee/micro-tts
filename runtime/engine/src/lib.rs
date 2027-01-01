@@ -4,6 +4,7 @@
 #![forbid(unsafe_code)]
 
 mod acoustic;
+mod ddsp;
 mod fft;
 mod lzma;
 mod math;
@@ -14,6 +15,7 @@ mod speller;
 mod vocoder;
 
 pub use acoustic::{Acoustic, Frames};
+pub use ddsp::{SourceFilter, Style};
 pub use pack::read;
 pub use phone::{Phone, SYMBOLS};
 pub use speller::Speller;

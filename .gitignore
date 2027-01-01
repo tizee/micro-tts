@@ -11,6 +11,7 @@
 !/runs/**/
 !/runs/**/*.md
 !/runs/**/*.py
+!/runs/bench/run/*.mjs
 !/runs/**/*.sh
 !/runs/bench/results.csv
 !/runs/acoustic/scores.csv
@@ -30,6 +31,7 @@
 __pycache__/
 /runtime/target/
 /runtime/web/tomorin.wasm
+/runtime/web/tomorin-*.tgz
 /runtime/web/LICENSE
 /runtime/web/NOTICE
 /runtime/web/node_modules/

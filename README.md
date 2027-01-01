@@ -9,15 +9,9 @@
 `micro-tts` is a small speech synthesizer for a personal assistant. It reads a reply aloud while the reply is still being
 written. The library, the program and the web package are called `tomorin`, after the voice.
 
-| | |
-|---|---:|
-| Both networks and the pronunciation dictionary | **995 KB** |
-| Web package, compressed, with everything in it | **1.07 MB** |
-| Parameters | 957,077 |
-| Speed on one core of an Apple M5 | **about 500 times real time** |
-| Speed in WebAssembly on the same machine | **about 340 times real time** |
-| Time to the first sound in WebAssembly | under 10 ms after the text |
-| Dependencies of the runtime | **0** |
+**Choose a renderer.** The CLI keeps the classic voice (994,543 bytes). The browser package uses DDSP
+(575,514 bytes including the dictionary), with 12 presets and eight controls. Rust supports both.
+The presets share one model. Neither renderer needs runtime dependencies.
 
 - **It streams.** Give it text in pieces of any size, such as the tokens of a language model.
 - **It reads everyday text.** Dates, times, scores, money, some 70 units, sums, phone and train numbers, links and Markdown
@@ -29,7 +23,28 @@ written. The library, the program and the web package are called `tomorin`, afte
 
 Raw data: [results.csv](runs/bench/results.csv). [AGENTS.md](AGENTS.md#measure-again) lists the commands.
 
-### Clear speech
+### Web 0.4.0 · DDSP
+
+Measured with `tomorin.wasm` from the npm package and the `natural` preset, one input per sentence, including the
+engine's cuts and pauses. Whisper large-v3-turbo on the PC scored Mandarin by toneless pinyin and English by word.
+Recognition mistakes count too.
+
+| Test | Error rate | Errors / units | Perfect / sentences |
+|---|---:|---:|---:|
+| Mandarin | 1.7% | 142 / 8,362 | 292 / 399 |
+| English | 2.2% | 46 / 2,134 | 170 / 200 |
+| Mixed | 8.1% | 181 / 2,223 | 206 / 300 |
+| Short Mandarin | 4.3% | 110 / 2,553 | 426 / 500 |
+| Hard cases | 21.8% | 1,141 / 5,239 | 44 / 99 |
+
+FireRedASR2-AED on the same mixed audio: **7.2%** (160 / 2,223), 207 / 300 sentences perfect.
+The Python DDSP prototype scored 7.0% with Whisper and 5.8% with FireRed on mixed text. Segmentation and noise differ,
+so this comparison does not isolate the vocoder. As in the classic benchmark, Mandarin ID 354 and hard ID 081 are
+excluded (zero-based). These are intelligibility checks, not ratings of timbre.
+
+See [DDSP experiments](runs/vocoder/ddsp/README.md) for separate Python measurements.
+
+### Classic voice intelligibility
 
 Whisper large-v3-turbo listened to the voice, and its transcript was compared with the text. Mandarin is compared by
 pinyin without tones, so homophones count as right. The mistakes of Whisper count too.
@@ -60,21 +75,16 @@ The first two tests are random parts of Seed-TTS-eval, so do not compare them wi
 
 ### Speed
 
-Apple M5, one core. Median of 50 runs natively and of 40 runs in Node 26, which has the same engine as Chrome.
+On one Apple M5 core, classic native synthesis ran at about 500× real time. Web 0.4.0 took 21.6 ms to load from local bytes
+in Node 26. Medians of 40 runs after loading, `natural` preset. Audio includes pauses. First piece means samples ready,
+not network or playback latency.
 
-| Text | Sound, native | Time, native | Time, WebAssembly | First sound, WebAssembly |
-|---|---:|---:|---:|---:|
-| 好的。 | 0.6 s | 1.2 ms | 2.2 ms | 2.2 ms |
-| One Mandarin sentence, 23 characters | 4.7 s | 8.5 ms | 15.1 ms | 7.0 ms |
-| Three Mandarin sentences | 12.0 s | 21.3 ms | 37.5 ms | 3.0 ms |
-| One English sentence, 12 words | 3.3 s | 6.3 ms | 11.7 ms | 5.5 ms |
-
-| | Native | WebAssembly |
-|---|---:|---:|
-| Start, once | 14 ms | 35 ms |
-| Memory | 20 MB | 13 MB |
-
-WebAssembly is measured in streaming mode. It speaks piece by piece and adds pauses, so its sound is up to 0.8 s longer.
+| Text | Audio (s) | First piece (ms) | Total (ms) |
+|---|---:|---:|---:|
+| 好的。 | 1.14 | 2.0 | 2.0 |
+| 早上好，今天天气真不错。 | 3.17 | 8.2 | 8.2 |
+| Docker 又起不来了，看看 log 吧。 | 3.25 | 4.6 | 7.9 |
+| Good morning, did you sleep well? | 2.78 | 2.9 | 6.7 |
 
 ### Size
 
@@ -83,14 +93,16 @@ WebAssembly is measured in streaming mode. It speaks piece by piece and adds pau
 | `voice/text.bin`: text to spectrum, 439,891 parameters | 414,677 |
 | `voice/vocoder.bin`: spectrum to sound, 517,186 parameters | 481,063 |
 | `voice/lexicon.bin`: 7,957 characters, rules for readings, English spelling | 98,803 |
-| **The voice** | **994,543** |
-| `tomorin.wasm`: the voice and all code | 1,181,168 |
-| `tomorin.wasm`, gzip | 1,072,549 |
-| Native program with the voice in it | 1,575,424 |
+| **Classic voice** | **994,543** |
+| `runs/vocoder/ddsp/filter.bin` instead of `vocoder.bin` (web) | 62,034 |
+| **DDSP voice** | **575,514** |
+| `tomorin.wasm`: the voice and all code | 793,434 |
+| `tomorin.wasm`, gzip | 662,411 |
+| Native program with the voice in it | 1,591,952 |
 
 ## Quick start
 
-You need Rust 1.88 or later. The voice is in the repository, so there is nothing else to download.
+Building the native program requires Rust 1.88 or later. Frontend projects can use the [web package](#web) directly.
 
 ### Command line
 
@@ -105,24 +117,33 @@ echo '你 9:30 有个会。' | target/release/tomorin read > out.pcm
 
 ### Web
 
-You also need Node.js and the Rust target `wasm32-unknown-unknown`.
+Use the local tarball. Only building it requires Rust with `wasm32-unknown-unknown` and Node.js.
 
 ```sh
 cd runtime/web
-npm install && npm run build && npm pack
+npm ci && npm run build && npm test && npm pack
 ```
 
-Install the `.tgz` file in your project:
+Copy `tomorin-0.4.0.tgz` into the frontend project’s `vendor/` folder, then run:
+
+```sh
+npm install ./vendor/tomorin-0.4.0.tgz
+```
+
+Load once on the client. Connect a button such as `<button id="say">Play</button>`:
 
 ```js
 import { Voice } from 'tomorin'
 
-const voice = await Voice.load() // Once per page.
-const speech = voice.speak() // In a click or key handler, or the browser may mute it.
-for await (const text of reply) speech.write(text)
-speech.end()
-await speech.done
+const voice = await Voice.load()
+document.querySelector('#say').onclick = () => {
+  const speech = voice.speak('早上好，今天 25℃。', { preset: 'bright', speed: 1.05 })
+  speech.done.catch(console.error)
+}
 ```
+
+For streaming, call `voice.speak(undefined, { preset: 'calm' })` in a click handler, pass tokens to `speech.write(token)`,
+then call `speech.end()` and await `speech.done`. Call `voice.close()` on teardown. Vite handles the worker and WASM.
 
 The [web guide](runtime/web/README.md) has the whole API, the traps of browsers, and `tomorin/engine`, which gives samples
 without a player. The guide is also in the package, so a coding agent can follow `node_modules/tomorin/README.md`.
@@ -132,7 +153,9 @@ For a demo, run `python3 -m http.server` in `runtime/web` and open `/demo.html`.
 
 ```rust
 let read = |path| std::fs::read(path).unwrap();
-let voice = tomorin::Voice::new(&read("voice/lexicon.bin"), &read("voice/text.bin"), &read("voice/vocoder.bin"))?;
+let mut voice = tomorin::Voice::ddsp(&read("voice/lexicon.bin"), &read("voice/text.bin"),
+                                    &read("runs/vocoder/ddsp/filter.bin"))?;
+voice.set_style(tomorin::Style { pitch: -2.0, range: 0.85, ..Default::default() })?;
 let sound = voice.speak("你好。", 1.0)?; // 24 kHz, one channel, f32
 ```
 
@@ -145,6 +168,7 @@ flowchart LR
   A["Text<br/>你 9:30 有个会"] --> B["Words<br/>你九点半有个会"]
   B --> C["Phones and tones<br/>98 KB dictionary"]
   C --> D["Length, pitch, spectrum<br/>440,000 parameters"]
+  D --> F["DDSP · 24 kHz · 62,872"]
   D --> E["Sound, 24 kHz<br/>517,000 parameters"]
 ```
 
@@ -153,10 +177,10 @@ flowchart LR
    through a spelling network of 33,000 parameters.
 3. **Phones to a spectrum.** The network predicts lengths, then the pitch, then the spectrum *for that pitch*. The last
    step matters: with a spectrum that did not know its pitch, the voice sounded breathy.
-4. **Spectrum to sound.** A second network draws a complex spectrum for every 10 ms, and a Fourier transform makes the
-   samples.
+4. **Spectrum to sound.** Classic `Voice::new` uses a neural vocoder to draw a complex spectrum. DDSP predicts separate
+   envelopes for periodic excitation and noise. Minimum-phase filters shape both sources before overlap-add.
 
-The networks learned from 291 minutes of speech by a large teacher, [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), that
+The classic networks learned from 291 minutes of speech by a large teacher, [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), that
 imitates a short recording. They were first trained one by one, and then together, so that the error of the finished sound also
 teaches the text network. Whisper read every clip back, and clips with an error were dropped. Only the small networks
 ship, as 8-bit weights.
@@ -165,13 +189,13 @@ ship, as 8-bit weights.
 
 | Path | Content |
 |---|---|
-| [`voice/`](voice) | The voice in use: two networks and the dictionary. The runtime builds them in |
+| [`voice/`](voice) | Classic weights. The browser shares the dictionary and text network |
 | [`runtime/`](runtime) | Rust library, command line program and tests |
 | [`runtime/engine/`](runtime/engine) | The numeric half: unpacking and the networks |
 | [`runtime/web/`](runtime/web) | WebAssembly package |
 | [`training/`](training) | Python: text rules, corpus, training, export and measurements |
-| [`experiments/`](experiments) | Earlier ways that were tried and left |
-| [`runs/`](runs) | Records: scores, listening notes, logs, test sentences and scripts of single runs |
+| [`experiments/`](experiments) | DDSP reference and earlier experiments |
+| [`runs/`](runs) | Selected INT8 snapshots, scores, test sentences and training scripts |
 
 The repository holds the finished voice, but no recordings, no sound of the teacher and no training weights. Training starts
 from the finished files or from zero.
@@ -184,16 +208,28 @@ they are.
 
 ## Known limits
 
-- There is one voice and one style.
+- There is one speaker. DDSP presets change acoustics, not learned emotions. Low `range` can flatten Mandarin tones.
 - English has a slight accent, and English words inside Mandarin are the least clear part.
 - Characters outside the Chinese national standard table have no reading. This includes most traditional characters.
-- The web player was not tested in Safari itself or on phones. The engine without the player was heard on an iPhone.
+- The web player was not tested in Safari itself or on phones. Only the previous classic engine was heard on an iPhone.
 
 ## The voice
 
 The voice imitates a character from an anime, and so the actress behind her. This is an unofficial project without a
 connection to either. Do not use it to impersonate someone, and say that the speech is synthetic. Check the rights before
 you publish or sell something with this voice. The code also works with [your own voice](training/new-voice.md).
+
+## Technical credits
+
+- [di404 / 绿豆 TTS](https://github.com/di404/lvdou-tts) inspired our DDSP experiments: test voice reconstruction
+  before text synthesis, learn separate harmonic and noise envelopes, and expose pitch, formant and source controls.
+- [rockyfellr / small-tts](https://github.com/rockyfellr/small-tts) inspired the frozen phone classifier used as a
+  training loss in the Phones experiments. The classifier is not shipped, and the Web 0.4 voice uses the classic text model.
+- [nanguoyu / tinyTTS](https://github.com/nanguoyu/tinyTTS) inspired the minimal-pair tests. We score both words in the
+  same sentence frame to reduce the recognizer's preference for the more common word.
+
+These are design influences, not bundled implementations or weights. Our Rust renderer uses the standard two-real-signals
+FFT identity to process both sources together and batches four frames for SIMD. See `NOTICE` for third-party material.
 
 ## Sources
 

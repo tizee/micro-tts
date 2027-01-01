@@ -81,5 +81,40 @@ def compare_sound():
           f'Sound against difference: median {np.median(clean):.0f} dB, worst {clean.min():.0f} dB')
 
 
+def rust_noise(n):
+    """SplitMix64 and Box-Muller, so PyTorch and Rust get the same air source."""
+    z = np.arange(1, 2 * n + 1, dtype=np.uint64) * 0x9E3779B97F4A7C15 + 42
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EB
+    u, v = (((z ^ (z >> 31)) >> 40).astype('f') / 16777216.).reshape(-1, 2).T
+    return torch.from_numpy(np.sqrt(-2 * np.log(1 - u)) * np.cos(2 * np.pi * v))[None]
+
+
+@torch.inference_mode()
+def compare_ddsp():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'experiments'))
+    from ddsp import HOP, OUT, SourceFilter
+    from ddsp_listen import CONTROLS, tuning
+
+    torch.set_num_threads(1)
+    model = load_int8(SourceFilter(), OUT / 'filter.bin')
+    texts = ['早上好！', 'Good morning.', '请打开 Docker，然后检查 API。', '四是四，十是十。', '今天气温二十五度。']
+    ratios = []
+    with tempfile.TemporaryDirectory() as folder:
+        phones(texts, folder, 'ddsp')
+        for i, text in enumerate(texts):
+            mel, f0, got = [torch.from_numpy(np.fromfile(f'{folder}/{i}.{k}', 'f4')) for k in ('mel', 'hz', 'sound')]
+            hz, voiced = fill(f0)[None], (f0 > 0).float()[None]
+            pitch = tuning(hz, voiced, {k: bounds[2] for k, bounds in CONTROLS.items()})
+            noise = rust_noise((len(f0) - 1) * HOP)
+            y = model(mel.reshape(-1, 80).T[None], hz, voiced, pitch=pitch, noise=noise)[0]
+            y *= min(0.12 / y.square().mean().sqrt(), 0.95 / y.abs().max())
+            ratio = 20 * torch.log10(y.norm() / (y - got).norm())
+            if not ratio > 35:
+                raise ValueError(f'{text}: only {ratio:.1f} dB')
+            ratios.append(float(ratio))
+    print(f'{len(texts)} DDSP waveforms on identical frames and noise: worst {min(ratios):.1f} dB')
+
+
 if __name__ == '__main__':
-    {'text': compare_text, 'sound': compare_sound}[sys.argv[1]]()
+    {'text': compare_text, 'sound': compare_sound, 'ddsp': compare_ddsp}[sys.argv[1]]()

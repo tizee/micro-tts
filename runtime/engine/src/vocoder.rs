@@ -108,7 +108,7 @@ fn inputs(frames: &Frames) -> Vec<[f32; INPUTS]> {
 }
 
 /// Draw straight lines through the frames without pitch. 300 Hz means "no information" to the network.
-fn fill(hz: &[f32]) -> Vec<f32> {
+pub(crate) fn fill(hz: &[f32]) -> Vec<f32> {
     let voiced: Vec<usize> = (0..hz.len()).filter(|i| hz[*i] > 0.0).collect();
     let (Some(first), Some(last)) = (voiced.first(), voiced.last()) else {
         return vec![300.0; hz.len()];

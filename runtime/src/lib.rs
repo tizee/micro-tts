@@ -21,11 +21,11 @@ mod stream;
 mod text;
 
 pub use stream::Reader;
-pub use tomorin_engine::{Frames, Phone, RATE, SYMBOLS};
+pub use tomorin_engine::{Frames, Phone, RATE, SYMBOLS, Style};
 
 use lexicon::Lexicon;
 use std::fmt;
-use tomorin_engine::{Acoustic, Corrupt, HOP, Vocoder, read};
+use tomorin_engine::{Acoustic, Corrupt, HOP, SourceFilter, Vocoder, read};
 
 /// Why there is no sound.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -41,6 +41,8 @@ pub enum Error {
     Empty,
     /// The speed is not between 0.5 and 2.
     Speed,
+    /// Invalid DDSP controls, or an attempt to style a classic voice.
+    Style,
 }
 
 impl fmt::Display for Error {
@@ -50,6 +52,7 @@ impl fmt::Display for Error {
             Self::Unreadable(characters) => write!(f, "cannot read these characters: {characters}"),
             Self::Time(text) => write!(f, "not a time: {text}"),
             Self::Empty => write!(f, "nothing to say"),
+            Self::Style => write!(f, "invalid or unsupported DDSP style"),
             Self::Speed => write!(f, "speed must be between 0.5 and 2"),
         }
     }
@@ -94,19 +97,52 @@ pub struct Reading {
     pub marks: Vec<Mark>,
 }
 
+enum Renderer {
+    Classic(Box<Vocoder>),
+    Ddsp(Box<SourceFilter>, Style),
+}
+
 /// Dictionary and both networks, ready to speak.
 pub struct Voice {
     lexicon: Lexicon,
     acoustic: Acoustic,
-    vocoder: Vocoder,
+    vocoder: Renderer,
 }
 
 impl Voice {
     /// Load the three files: `lexicon.bin`, the text model and the vocoder.
     pub fn new(lexicon: &[u8], acoustic: &[u8], vocoder: &[u8]) -> Result<Self, Error> {
+        Self::load(lexicon, acoustic, vocoder, |small, exact| Ok(Renderer::Classic(Box::new(Vocoder::new(small, exact)?))))
+    }
+
+    /// Load a text model and a DDSP `filter.bin` instead of the classic neural vocoder.
+    pub fn ddsp(lexicon: &[u8], acoustic: &[u8], filter: &[u8]) -> Result<Self, Error> {
+        Self::load(lexicon, acoustic, filter, |small, exact| {
+            Ok(Renderer::Ddsp(Box::new(SourceFilter::new(small, exact)?), Style::default()))
+        })
+    }
+
+    /// Set controls for subsequent DDSP readings. Invalid controls leave the previous style intact.
+    pub fn set_style(&mut self, style: Style) -> Result<(), Error> {
+        let Renderer::Ddsp(_, current) = &mut self.vocoder else {
+            return Err(Error::Style);
+        };
+        if !style.valid() {
+            return Err(Error::Style);
+        }
+        *current = style;
+        Ok(())
+    }
+
+    fn load(
+        lexicon: &[u8],
+        acoustic: &[u8],
+        vocoder: &[u8],
+        decode: fn(&[u8], &[u8]) -> Result<Renderer, Corrupt>,
+    ) -> Result<Self, Error> {
         let weights = |file| <[_; 2]>::try_from(read(file)?).map_err(|_| Corrupt("number of blocks"));
         let acoustic = || weights(acoustic).and_then(|[small, exact]| Acoustic::new(&small, &exact));
-        let vocoder = || weights(vocoder).and_then(|[small, exact]| Vocoder::new(&small, &exact));
+        let vocoder = || weights(vocoder).and_then(|[small, exact]| decode(&small, &exact));
         let lexicon = || Lexicon::new(&read(lexicon)?);
         if cfg!(target_family = "wasm") {
             return Ok(Self { lexicon: lexicon()?, acoustic: acoustic()?, vocoder: vocoder()? });
@@ -127,7 +163,9 @@ impl Voice {
     fn speak_marked(&self, text: &str, speed: f32) -> Result<(Vec<f32>, Vec<Mark>), Error> {
         let (phones, from) = text::phones(text, &self.lexicon)?;
         let mut frames = self.frames(&phones, speed)?;
-        frames.breathe();
+        if matches!(self.vocoder, Renderer::Classic(_)) {
+            frames.breathe();
+        }
         // The sound begins in the middle of the first frame, so frame n is at sample n * HOP.
         let mut marks: Vec<Mark> = Vec::new();
         let mut frame = 0;
@@ -139,7 +177,9 @@ impl Voice {
         }
         let mut sound = self.sound(&frames);
         // The same gain for every text, so that the pieces of a stream fit together.
-        sound.iter_mut().for_each(|v| *v = (*v * GAIN).clamp(-1.0, 1.0));
+        if matches!(self.vocoder, Renderer::Classic(_)) {
+            sound.iter_mut().for_each(|v| *v = (*v * GAIN).clamp(-1.0, 1.0));
+        }
         Ok((sound, marks))
     }
 
@@ -154,7 +194,9 @@ impl Voice {
                     sound.resize(sound.len() + (pause / speed * RATE as f32) as usize, 0.0);
                     return Ok(Reading { sound, skipped, marks });
                 }
-                Err(Error::Empty) => return Ok(Reading { sound: Vec::new(), skipped, marks: Vec::new() }),
+                Err(Error::Empty) => {
+                    return Ok(Reading { sound: Vec::new(), skipped, marks: Vec::new() });
+                }
                 Err(Error::Unreadable(bad)) => {
                     text = text.chars().map(|c| if bad.contains(c) { ' ' } else { c }).collect();
                     skipped += &bad;
@@ -184,6 +226,9 @@ impl Voice {
 
     /// Third step: samples, not yet at an even loudness.
     pub fn sound(&self, frames: &Frames) -> Vec<f32> {
-        self.vocoder.run(frames)
+        match &self.vocoder {
+            Renderer::Classic(net) => net.run(frames),
+            Renderer::Ddsp(net, style) => net.run(frames, *style),
+        }
     }
 }

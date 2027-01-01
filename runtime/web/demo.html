@@ -11,6 +11,7 @@
 <p><label for="text">要读的文字</label></p>
 <textarea id="text" rows="7"></textarea>
 <p id="examples" role="group" aria-label="例子"></p>
+<p><label for="preset">音色与语气</label> <select id="preset"></select></p>
 <p>
   <button id="live">像回复一样边写边读</button>
   <button id="whole">整段读</button>
@@ -18,9 +19,12 @@
 </p>
 <p id="state" role="status">正在加载声音</p>
 <script type="module">
-  import { Voice } from './tomorin.js'
+  import { Voice, presets } from './tomorin.js'
   import { examples } from './examples.js'
   const [text, live, whole, stop, state] = ['text', 'live', 'whole', 'stop', 'state'].map((id) => document.getElementById(id))
+  const preset = document.getElementById('preset')
+  const labels = ['自然', '轻声', '明快', '沉稳', '困倦', '紧张', '童声', '低沉', '夸张', '机械', '颤音', '齐声']
+  presets.forEach((name, i) => preset.add(new Option(labels[i], name)))
   text.value = examples.日常.join('\n')
   for (const [name, lines] of Object.entries(examples)) {
     const button = document.createElement('button')
@@ -33,10 +37,10 @@
   const voice = await Voice.load()
   state.textContent = '可以开始'
   live.onclick = async () => {
-    const speech = voice.speak()
+    const speech = voice.speak(undefined, { preset: preset.value })
     state.textContent = '正在读'
     show(speech.done)
-    for (const token of text.value.match(/[^]{1,3}/g)) {
+    for (const token of text.value.match(/[^]{1,3}/g) ?? []) {
       speech.write(token)
       await new Promise((resolve) => setTimeout(resolve, 60))
     }
@@ -44,7 +48,7 @@
   }
   whole.onclick = () => {
     state.textContent = '正在读'
-    show(voice.speak(text.value).done)
+    show(voice.speak(text.value, { preset: preset.value }).done)
   }
   stop.onclick = () => voice.stop()
 </script>

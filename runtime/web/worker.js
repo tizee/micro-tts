@@ -4,7 +4,7 @@ import { open, RATE } from './engine.js'
 
 let voice
 let id // The current speech.
-let speed, ended, asked
+let options, ended, asked
 
 async function load() {
   const response = await fetch(new URL('./tomorin.wasm', import.meta.url))
@@ -15,7 +15,7 @@ async function load() {
 
 function answer() {
   if (!asked) return
-  const piece = voice.next(speed)
+  const piece = voice.next(options)
   if (!piece && !ended) return // More text will come.
   asked = false
   if (!piece) return postMessage({ id, finished: true })
@@ -25,7 +25,7 @@ function answer() {
 const actions = {
   speak(message) {
     voice.clear()
-    ;({ id, speed } = message)
+    ;({ id, options } = message)
     ended = asked = false
   },
   write({ text }) {
