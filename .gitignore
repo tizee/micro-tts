@@ -5,33 +5,27 @@
 /vox/
 /voxcpm2/
 
-# Experiments: 7 GB, mostly sound. Keep only the records and the scripts, no training weights.
-# The finished voice is in voice/, and training can start from it.
+# Keep experiment source, technical notes and curated benchmarks. Generated
+# logs, commands, transcripts, checkpoints and listening keys stay local.
 /runs/**
 !/runs/**/
-!/runs/**/*.csv
-!/runs/**/*.log
+!/runs/**/*.md
 !/runs/**/*.py
 !/runs/**/*.sh
-!/runs/**/*.cmd
-!/runs/**/key.json
-!/runs/**/key.txt
-!/runs/**/texts.tsv
-!/runs/**/texts.txt
-!/runs/**/kept.txt
-!/runs/**/held.txt
+!/runs/bench/results.csv
+!/runs/acoustic/scores.csv
 !/runs/bench/en.tsv
 !/runs/bench/run/polywords.txt
-!/runs/ref2/plain.tsv
-!/runs/lora/test.tsv
-!/runs/lora/meta.json
-!/runs/corpus/checked.jsonl
-!/runs/seed/*.txt
 !/runs/seed/minimal.tsv
-# Written down from recordings of others: lines of an anime and song texts. Never publish them.
-/runs/lora/data.json
-/runs/speak/ja.json
-/runs/gsv/dataset/tomorin.list
+
+# Reviewed INT8 inference exports only. Never allow arbitrary training dumps.
+!/runs/joint/phones/text.bin
+!/runs/joint/phones/vocoder.bin
+!/runs/vocoder/ddsp/filter.bin
+!/runs/vocoder/ddsp/control/text.bin
+!/runs/vocoder/ddsp/control/filter.bin
+!/runs/vocoder/ddsp/joint/text.bin
+!/runs/vocoder/ddsp/joint/filter.bin
 
 __pycache__/
 /runtime/target/
