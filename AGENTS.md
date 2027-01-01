@@ -77,7 +77,7 @@ rebuild them and the web package after a change to a model or to the dictionary.
 | Speed, native | `runtime/target/release/examples/speed 'text'` |
 | Speed, WebAssembly | `node runtime/web/speed.mjs 'text'` |
 | Errors, Seed-TTS-eval | `.venv/bin/python runs/bench/run/rust_exam.py TAG`, then `bash runs/bench/run/hear.sh runs/seed/TAG-zh400 runs/seed/TAG-en200`. Whisper runs on the PC. Without it: `.cache/mlx/bin/python training/bench.py read`, slow, and not to mix with numbers from the PC |
-| Single sounds, word pairs such as heart/hard | `minimal.py say NAME`, `minimal.sh NAME`, then `minimal.py report NAME...`, all in `runs/bench/run/`. The voice in use is called `now`. Never train on the words in `runs/seed/minimal.tsv` |
+| Single sounds, word pairs such as heart/hard | `minimal.py say NAME`, `minimal.sh runs/seed/NAME-minimal`, then `minimal.py report NAME...`, all in `runs/bench/run/`. The voice in use is called `now`. Never train on the words in `runs/seed/minimal.tsv` |
 | Readings, CPP | `.venv/bin/python runs/bench/run/poly.py` |
 | Readings, assistant words | `PYTHONPATH=training:runs/bench/run .venv/bin/python runs/bench/run/words.py` |
 | Tones | `.venv/bin/python training/tones.py speak voice/text.bin runs/seed/zh399.txt` |

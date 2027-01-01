@@ -30,6 +30,8 @@ print(f'{len(new)} new clips, {len(frames)} phones, zero {int((frames == 0).sum(
 assert (frames > 60).float().mean() < 0.002
 data = torch.load(OLD, weights_only=True)
 old, held = data['clips'], acoustic.HELD_OUT
+for c in new:
+    c['name'] = f"{S.name}/{c['name']}"  # Every corpus counts its texts from zero.
 assert not {c['name'] for c in old} & {c['name'] for c in new}
 data['clips'] = old[:-held] + new + old[-held:]
 torch.save(data, NEW)

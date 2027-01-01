@@ -1,0 +1,17 @@
+joint: 5443 training, 60 held out
+0 1.2s held-out copy=0.3280 predicted=0.7321 phones=0.4284
+0 waveform gradient into predicted mel: 0.003610
+400 waveform gradient into predicted mel: 0.001909
+1000 68.5s held-out copy=0.3259 predicted=0.7100 phones=0.3988
+2000 145.7s held-out copy=0.3296 predicted=0.7136 phones=0.3940
+3000 224.5s held-out copy=0.3303 predicted=0.7024 phones=0.3930
+4000 302.9s held-out copy=0.3307 predicted=0.7078 phones=0.3929
+5000 380.1s held-out copy=0.3303 predicted=0.7060 phones=0.3893
+6000 457.4s held-out copy=0.3308 predicted=0.7075 phones=0.3887
+7000 534.5s held-out copy=0.3314 predicted=0.7053 phones=0.3874
+8000 612.3s held-out copy=0.3311 predicted=0.7051 phones=0.3874
+9000 689.5s held-out copy=0.3307 predicted=0.7075 phones=0.3859
+10000 767.0s held-out copy=0.3302 predicted=0.7032 phones=0.3857
+11000 844.6s held-out copy=0.3307 predicted=0.7032 phones=0.3851
+11729 900.1s held-out copy=0.3305 predicted=0.7052 phones=0.3851
+joint complete: 11729 steps

@@ -1938,3 +1938,973 @@
 1937	en vowel UW/UH	start	pool/pull	1	pull	pool	pull 这个词很常见。	pool 这个词很常见。
 1938	en vowel UW/UH	middle	pool/pull	0	pool	pull	他刚才说 pool 的时候很小声。	他刚才说 pull 的时候很小声。
 1939	en vowel UW/UH	middle	pool/pull	1	pull	pool	他刚才说 pull 的时候很小声。	他刚才说 pool 的时候很小声。
+1940	zh tone 2/4	end	人和/任何	0	人和	任何	我听到的是人和。	我听到的是任何。
+1941	zh tone 2/4	end	人和/任何	1	任何	人和	我听到的是任何。	我听到的是人和。
+1942	zh tone 2/4	end	人为/认为	0	人为	认为	我听到的是人为。	我听到的是认为。
+1943	zh tone 2/4	end	人为/认为	1	认为	人为	我听到的是认为。	我听到的是人为。
+1944	zh tone 2/4	end	级数/技术	0	级数	技术	我听到的是级数。	我听到的是技术。
+1945	zh tone 2/4	end	级数/技术	1	技术	级数	我听到的是技术。	我听到的是级数。
+1946	zh tone 2/4	end	同时/同事	0	同时	同事	我听到的是同时。	我听到的是同事。
+1947	zh tone 2/4	end	同时/同事	1	同事	同时	我听到的是同事。	我听到的是同时。
+1948	zh tone 2/4	end	有时/有事	0	有时	有事	我听到的是有时。	我听到的是有事。
+1949	zh tone 2/4	end	有时/有事	1	有事	有时	我听到的是有事。	我听到的是有时。
+1950	zh tone 2/4	end	在读/再度	0	在读	再度	我听到的是在读。	我听到的是再度。
+1951	zh tone 2/4	end	在读/再度	1	再度	在读	我听到的是再度。	我听到的是在读。
+1952	zh tone 2/4	end	符合/复合	0	符合	复合	我听到的是符合。	我听到的是复合。
+1953	zh tone 2/4	end	符合/复合	1	复合	符合	我听到的是复合。	我听到的是符合。
+1954	zh tone 2/4	end	风俗/风速	0	风俗	风速	我听到的是风俗。	我听到的是风速。
+1955	zh tone 2/4	end	风俗/风速	1	风速	风俗	我听到的是风速。	我听到的是风俗。
+1956	zh tone 2/4	end	何时/何事	0	何时	何事	我听到的是何时。	我听到的是何事。
+1957	zh tone 2/4	end	何时/何事	1	何事	何时	我听到的是何事。	我听到的是何时。
+1958	zh tone 2/4	end	集结/季节	0	集结	季节	我听到的是集结。	我听到的是季节。
+1959	zh tone 2/4	end	集结/季节	1	季节	集结	我听到的是季节。	我听到的是集结。
+1960	zh tone 2/4	end	行事/姓氏	0	行事	姓氏	我听到的是行事。	我听到的是姓氏。
+1961	zh tone 2/4	end	行事/姓氏	1	姓氏	行事	我听到的是姓氏。	我听到的是行事。
+1962	zh tone 2/4	end	拾遗/食邑	0	拾遗	食邑	我听到的是拾遗。	我听到的是食邑。
+1963	zh tone 2/4	end	拾遗/食邑	1	食邑	拾遗	我听到的是食邑。	我听到的是拾遗。
+1964	zh tone 2/3	end	集合/几何	0	集合	几何	我听到的是集合。	我听到的是几何。
+1965	zh tone 2/3	end	集合/几何	1	几何	集合	我听到的是几何。	我听到的是集合。
+1966	zh tone 2/3	end	值得/只得	0	值得	只得	我听到的是值得。	我听到的是只得。
+1967	zh tone 2/3	end	值得/只得	1	只得	值得	我听到的是只得。	我听到的是值得。
+1968	zh tone 2/3	end	行时/行驶	0	行时	行驶	我听到的是行时。	我听到的是行驶。
+1969	zh tone 2/3	end	行时/行驶	1	行驶	行时	我听到的是行驶。	我听到的是行时。
+1970	zh tone 2/3	end	中常/中场	0	中常	中场	我听到的是中常。	我听到的是中场。
+1971	zh tone 2/3	end	中常/中场	1	中场	中常	我听到的是中场。	我听到的是中常。
+1972	zh tone 2/3	end	原地/远地	0	原地	远地	我听到的是原地。	我听到的是远地。
+1973	zh tone 2/3	end	原地/远地	1	远地	原地	我听到的是远地。	我听到的是原地。
+1974	zh tone 2/3	end	无数/武术	0	无数	武术	我听到的是无数。	我听到的是武术。
+1975	zh tone 2/3	end	无数/武术	1	武术	无数	我听到的是武术。	我听到的是无数。
+1976	zh tone 2/3	end	大学/大雪	0	大学	大雪	我听到的是大学。	我听到的是大雪。
+1977	zh tone 2/3	end	大学/大雪	1	大雪	大学	我听到的是大雪。	我听到的是大学。
+1978	zh tone 2/3	end	时节/使节	0	时节	使节	我听到的是时节。	我听到的是使节。
+1979	zh tone 2/3	end	时节/使节	1	使节	时节	我听到的是使节。	我听到的是时节。
+1980	zh tone 2/3	end	为生/尾声	0	为生	尾声	我听到的是为生。	我听到的是尾声。
+1981	zh tone 2/3	end	为生/尾声	1	尾声	为生	我听到的是尾声。	我听到的是为生。
+1982	zh tone 2/3	end	调节/调解	0	调节	调解	我听到的是调节。	我听到的是调解。
+1983	zh tone 2/3	end	调节/调解	1	调解	调节	我听到的是调解。	我听到的是调节。
+1984	zh tone 2/3	end	大局/大举	0	大局	大举	我听到的是大局。	我听到的是大举。
+1985	zh tone 2/3	end	大局/大举	1	大举	大局	我听到的是大举。	我听到的是大局。
+1986	zh tone 2/3	end	石油/实有	0	石油	实有	我听到的是石油。	我听到的是实有。
+1987	zh tone 2/3	end	石油/实有	1	实有	石油	我听到的是实有。	我听到的是石油。
+1988	zh tone 1/2	end	称为/成为	0	称为	成为	我听到的是称为。	我听到的是成为。
+1989	zh tone 1/2	end	称为/成为	1	成为	称为	我听到的是成为。	我听到的是称为。
+1990	zh tone 1/2	end	称作/乘坐	0	称作	乘坐	我听到的是称作。	我听到的是乘坐。
+1991	zh tone 1/2	end	称作/乘坐	1	乘坐	称作	我听到的是乘坐。	我听到的是称作。
+1992	zh tone 1/2	end	期间/其间	0	期间	其间	我听到的是期间。	我听到的是其间。
+1993	zh tone 1/2	end	期间/其间	1	其间	期间	我听到的是其间。	我听到的是期间。
+1994	zh tone 1/2	end	大兴/大型	0	大兴	大型	我听到的是大兴。	我听到的是大型。
+1995	zh tone 1/2	end	大兴/大型	1	大型	大兴	我听到的是大型。	我听到的是大兴。
+1996	zh tone 1/2	end	应得/赢得	0	应得	赢得	我听到的是应得。	我听到的是赢得。
+1997	zh tone 1/2	end	应得/赢得	1	赢得	应得	我听到的是赢得。	我听到的是应得。
+1998	zh tone 1/2	end	机会/集会	0	机会	集会	我听到的是机会。	我听到的是集会。
+1999	zh tone 1/2	end	机会/集会	1	集会	机会	我听到的是集会。	我听到的是机会。
+2000	zh tone 1/2	end	基地/极地	0	基地	极地	我听到的是基地。	我听到的是极地。
+2001	zh tone 1/2	end	基地/极地	1	极地	基地	我听到的是极地。	我听到的是基地。
+2002	zh tone 1/2	end	湿地/实地	0	湿地	实地	我听到的是湿地。	我听到的是实地。
+2003	zh tone 1/2	end	湿地/实地	1	实地	湿地	我听到的是实地。	我听到的是湿地。
+2004	zh tone 1/2	end	末期/万俟	0	末期	万俟	我听到的是末期。	我听到的是万俟。
+2005	zh tone 1/2	end	末期/万俟	1	万俟	末期	我听到的是万俟。	我听到的是末期。
+2006	zh tone 1/2	end	树枝/数值	0	树枝	数值	我听到的是树枝。	我听到的是数值。
+2007	zh tone 1/2	end	树枝/数值	1	数值	树枝	我听到的是数值。	我听到的是树枝。
+2008	zh tone 1/2	end	期中/其中	0	期中	其中	我听到的是期中。	我听到的是其中。
+2009	zh tone 1/2	end	期中/其中	1	其中	期中	我听到的是其中。	我听到的是期中。
+2010	zh tone 1/2	end	尸体/实体	0	尸体	实体	我听到的是尸体。	我听到的是实体。
+2011	zh tone 1/2	end	尸体/实体	1	实体	尸体	我听到的是实体。	我听到的是尸体。
+2012	zh first j/q	end	集中/其中	0	集中	其中	我听到的是集中。	我听到的是其中。
+2013	zh first j/q	end	集中/其中	1	其中	集中	我听到的是其中。	我听到的是集中。
+2014	zh first j/q	end	北极/北齐	0	北极	北齐	我听到的是北极。	我听到的是北齐。
+2015	zh first j/q	end	北极/北齐	1	北齐	北极	我听到的是北齐。	我听到的是北极。
+2016	zh first j/q	end	计划/气化	0	计划	气化	我听到的是计划。	我听到的是气化。
+2017	zh first j/q	end	计划/气化	1	气化	计划	我听到的是气化。	我听到的是计划。
+2018	zh first j/q	end	辑佚/奇异	0	辑佚	奇异	我听到的是辑佚。	我听到的是奇异。
+2019	zh first j/q	end	辑佚/奇异	1	奇异	辑佚	我听到的是奇异。	我听到的是辑佚。
+2020	zh first j/q	end	合金/和亲	0	合金	和亲	我听到的是合金。	我听到的是和亲。
+2021	zh first j/q	end	合金/和亲	1	和亲	合金	我听到的是和亲。	我听到的是合金。
+2022	zh first j/q	end	金属/亲属	0	金属	亲属	我听到的是金属。	我听到的是亲属。
+2023	zh first j/q	end	金属/亲属	1	亲属	金属	我听到的是亲属。	我听到的是金属。
+2024	zh first j/q	end	极其/齐齐	0	极其	齐齐	我听到的是极其。	我听到的是齐齐。
+2025	zh first j/q	end	极其/齐齐	1	齐齐	极其	我听到的是齐齐。	我听到的是极其。
+2026	zh first j/q	end	分居/分区	0	分居	分区	我听到的是分居。	我听到的是分区。
+2027	zh first j/q	end	分居/分区	1	分区	分居	我听到的是分区。	我听到的是分居。
+2028	zh first j/q	end	精度/轻度	0	精度	轻度	我听到的是精度。	我听到的是轻度。
+2029	zh first j/q	end	精度/轻度	1	轻度	精度	我听到的是轻度。	我听到的是精度。
+2030	zh first j/q	end	监督/迁都	0	监督	迁都	我听到的是监督。	我听到的是迁都。
+2031	zh first j/q	end	监督/迁都	1	迁都	监督	我听到的是迁都。	我听到的是监督。
+2032	zh first j/q	end	南极/南齐	0	南极	南齐	我听到的是南极。	我听到的是南齐。
+2033	zh first j/q	end	南极/南齐	1	南齐	南极	我听到的是南齐。	我听到的是南极。
+2034	zh first j/q	end	雨季/语气	0	雨季	语气	我听到的是雨季。	我听到的是语气。
+2035	zh first j/q	end	雨季/语气	1	语气	雨季	我听到的是语气。	我听到的是雨季。
+2036	zh tone 1/4	end	成都/程度	0	成都	程度	我听到的是成都。	我听到的是程度。
+2037	zh tone 1/4	end	成都/程度	1	程度	成都	我听到的是程度。	我听到的是成都。
+2038	zh tone 1/4	end	时期/石器	0	时期	石器	我听到的是时期。	我听到的是石器。
+2039	zh tone 1/4	end	时期/石器	1	石器	时期	我听到的是石器。	我听到的是时期。
+2040	zh tone 1/4	end	上书/上述	0	上书	上述	我听到的是上书。	我听到的是上述。
+2041	zh tone 1/4	end	上书/上述	1	上述	上书	我听到的是上述。	我听到的是上书。
+2042	zh tone 1/4	end	言中/严重	0	言中	严重	我听到的是言中。	我听到的是严重。
+2043	zh tone 1/4	end	言中/严重	1	严重	言中	我听到的是严重。	我听到的是言中。
+2044	zh tone 1/4	end	石灰/时会	0	石灰	时会	我听到的是石灰。	我听到的是时会。
+2045	zh tone 1/4	end	石灰/时会	1	时会	石灰	我听到的是时会。	我听到的是石灰。
+2046	zh tone 1/4	end	大师/大事	0	大师	大事	我听到的是大师。	我听到的是大事。
+2047	zh tone 1/4	end	大师/大事	1	大事	大师	我听到的是大事。	我听到的是大师。
+2048	zh tone 1/4	end	的士/地势	0	的士	地势	我听到的是的士。	我听到的是地势。
+2049	zh tone 1/4	end	的士/地势	1	地势	的士	我听到的是地势。	我听到的是的士。
+2050	zh tone 1/4	end	关中/观众	0	关中	观众	我听到的是关中。	我听到的是观众。
+2051	zh tone 1/4	end	关中/观众	1	观众	关中	我听到的是观众。	我听到的是关中。
+2052	zh tone 1/4	end	大衣/大意	0	大衣	大意	我听到的是大衣。	我听到的是大意。
+2053	zh tone 1/4	end	大衣/大意	1	大意	大衣	我听到的是大意。	我听到的是大衣。
+2054	zh tone 1/4	end	机化/计划	0	机化	计划	我听到的是机化。	我听到的是计划。
+2055	zh tone 1/4	end	机化/计划	1	计划	机化	我听到的是计划。	我听到的是机化。
+2056	zh tone 1/4	end	生地/圣地	0	生地	圣地	我听到的是生地。	我听到的是圣地。
+2057	zh tone 1/4	end	生地/圣地	1	圣地	生地	我听到的是圣地。	我听到的是生地。
+2058	zh tone 1/4	end	总工/总共	0	总工	总共	我听到的是总工。	我听到的是总共。
+2059	zh tone 1/4	end	总工/总共	1	总共	总工	我听到的是总共。	我听到的是总工。
+2060	zh first g/0	end	固体/物体	0	固体	物体	我听到的是固体。	我听到的是物体。
+2061	zh first g/0	end	固体/物体	1	物体	固体	我听到的是物体。	我听到的是固体。
+2062	zh first g/0	end	上古/上午	0	上古	上午	我听到的是上古。	我听到的是上午。
+2063	zh first g/0	end	上古/上午	1	上午	上古	我听到的是上午。	我听到的是上古。
+2064	zh first g/0	end	个性/恶性	0	个性	恶性	我听到的是个性。	我听到的是恶性。
+2065	zh first g/0	end	个性/恶性	1	恶性	个性	我听到的是恶性。	我听到的是个性。
+2066	zh first g/0	end	个人/恶人	0	个人	恶人	我听到的是个人。	我听到的是恶人。
+2067	zh first g/0	end	个人/恶人	1	恶人	个人	我听到的是恶人。	我听到的是个人。
+2068	zh final e/uo	end	折磨/琢磨	0	折磨	琢磨	我听到的是折磨。	我听到的是琢磨。
+2069	zh final e/uo	end	折磨/琢磨	1	琢磨	折磨	我听到的是琢磨。	我听到的是折磨。
+2070	zh final e/uo	end	个人/过人	0	个人	过人	我听到的是个人。	我听到的是过人。
+2071	zh final e/uo	end	个人/过人	1	过人	个人	我听到的是过人。	我听到的是个人。
+2072	zh final e/uo	end	个头/过头	0	个头	过头	我听到的是个头。	我听到的是过头。
+2073	zh final e/uo	end	个头/过头	1	过头	个头	我听到的是过头。	我听到的是个头。
+2074	zh final e/uo	end	乐业/落叶	0	乐业	落叶	我听到的是乐业。	我听到的是落叶。
+2075	zh final e/uo	end	乐业/落叶	1	落叶	乐业	我听到的是落叶。	我听到的是乐业。
+2076	zh final i/v	end	参议/参与	0	参议	参与	我听到的是参议。	我听到的是参与。
+2077	zh final i/v	end	参议/参与	1	参与	参议	我听到的是参与。	我听到的是参议。
+2078	zh final i/v	end	期间/区间	0	期间	区间	我听到的是期间。	我听到的是区间。
+2079	zh final i/v	end	期间/区间	1	区间	期间	我听到的是区间。	我听到的是期间。
+2080	zh final i/v	end	期限/曲线	0	期限	曲线	我听到的是期限。	我听到的是曲线。
+2081	zh final i/v	end	期限/曲线	1	曲线	期限	我听到的是曲线。	我听到的是期限。
+2082	zh final i/v	end	季风/飓风	0	季风	飓风	我听到的是季风。	我听到的是飓风。
+2083	zh final i/v	end	季风/飓风	1	飓风	季风	我听到的是飓风。	我听到的是季风。
+2084	zh final i/v	end	雨季/语句	0	雨季	语句	我听到的是雨季。	我听到的是语句。
+2085	zh final i/v	end	雨季/语句	1	语句	雨季	我听到的是语句。	我听到的是雨季。
+2086	zh final i/v	end	意识/玉石	0	意识	玉石	我听到的是意识。	我听到的是玉石。
+2087	zh final i/v	end	意识/玉石	1	玉石	意识	我听到的是玉石。	我听到的是意识。
+2088	zh final i/v	end	有气/有趣	0	有气	有趣	我听到的是有气。	我听到的是有趣。
+2089	zh final i/v	end	有气/有趣	1	有趣	有气	我听到的是有趣。	我听到的是有气。
+2090	zh final i/v	end	提起/提取	0	提起	提取	我听到的是提起。	我听到的是提取。
+2091	zh final i/v	end	提起/提取	1	提取	提起	我听到的是提取。	我听到的是提起。
+2092	zh final i/v	end	食邑/食欲	0	食邑	食欲	我听到的是食邑。	我听到的是食欲。
+2093	zh final i/v	end	食邑/食欲	1	食欲	食邑	我听到的是食欲。	我听到的是食邑。
+2094	zh final i/v	end	议会/与会	0	议会	与会	我听到的是议会。	我听到的是与会。
+2095	zh final i/v	end	议会/与会	1	与会	议会	我听到的是与会。	我听到的是议会。
+2096	zh final i/v	end	当即/当局	0	当即	当局	我听到的是当即。	我听到的是当局。
+2097	zh final i/v	end	当即/当局	1	当局	当即	我听到的是当局。	我听到的是当即。
+2098	zh final i/v	end	夹击/家居	0	夹击	家居	我听到的是夹击。	我听到的是家居。
+2099	zh final i/v	end	夹击/家居	1	家居	夹击	我听到的是家居。	我听到的是夹击。
+2100	zh final in/ing	end	尽头/镜头	0	尽头	镜头	我听到的是尽头。	我听到的是镜头。
+2101	zh final in/ing	end	尽头/镜头	1	镜头	尽头	我听到的是镜头。	我听到的是尽头。
+2102	zh final in/ing	end	金华/精华	0	金华	精华	我听到的是金华。	我听到的是精华。
+2103	zh final in/ing	end	金华/精华	1	精华	金华	我听到的是精华。	我听到的是金华。
+2104	zh final in/ing	end	加劲/家境	0	加劲	家境	我听到的是加劲。	我听到的是家境。
+2105	zh final in/ing	end	加劲/家境	1	家境	加劲	我听到的是家境。	我听到的是加劲。
+2106	zh final in/ing	end	进化/净化	0	进化	净化	我听到的是进化。	我听到的是净化。
+2107	zh final in/ing	end	进化/净化	1	净化	进化	我听到的是净化。	我听到的是进化。
+2108	zh final in/ing	end	民家/名家	0	民家	名家	我听到的是民家。	我听到的是名家。
+2109	zh final in/ing	end	民家/名家	1	名家	民家	我听到的是名家。	我听到的是民家。
+2110	zh final in/ing	end	行进/行径	0	行进	行径	我听到的是行进。	我听到的是行径。
+2111	zh final in/ing	end	行进/行径	1	行径	行进	我听到的是行径。	我听到的是行进。
+2112	zh final in/ing	end	成亲/澄清	0	成亲	澄清	我听到的是成亲。	我听到的是澄清。
+2113	zh final in/ing	end	成亲/澄清	1	澄清	成亲	我听到的是澄清。	我听到的是成亲。
+2114	zh final in/ing	end	竭尽/洁净	0	竭尽	洁净	我听到的是竭尽。	我听到的是洁净。
+2115	zh final in/ing	end	竭尽/洁净	1	洁净	竭尽	我听到的是洁净。	我听到的是竭尽。
+2116	zh final in/ing	end	囚禁/遒劲	0	囚禁	遒劲	我听到的是囚禁。	我听到的是遒劲。
+2117	zh final in/ing	end	囚禁/遒劲	1	遒劲	囚禁	我听到的是遒劲。	我听到的是囚禁。
+2118	zh tone 1/3	end	大师/大使	0	大师	大使	我听到的是大师。	我听到的是大使。
+2119	zh tone 1/3	end	大师/大使	1	大使	大师	我听到的是大使。	我听到的是大师。
+2120	zh tone 1/3	end	积分/几分	0	积分	几分	我听到的是积分。	我听到的是几分。
+2121	zh tone 1/3	end	积分/几分	1	几分	积分	我听到的是几分。	我听到的是积分。
+2122	zh tone 1/3	end	星期/兴起	0	星期	兴起	我听到的是星期。	我听到的是兴起。
+2123	zh tone 1/3	end	星期/兴起	1	兴起	星期	我听到的是兴起。	我听到的是星期。
+2124	zh tone 1/3	end	个中/各种	0	个中	各种	我听到的是个中。	我听到的是各种。
+2125	zh tone 1/3	end	个中/各种	1	各种	个中	我听到的是各种。	我听到的是个中。
+2126	zh tone 1/3	end	相应/响应	0	相应	响应	我听到的是相应。	我听到的是响应。
+2127	zh tone 1/3	end	相应/响应	1	响应	相应	我听到的是响应。	我听到的是相应。
+2128	zh tone 1/3	end	揭开/解开	0	揭开	解开	我听到的是揭开。	我听到的是解开。
+2129	zh tone 1/3	end	揭开/解开	1	解开	揭开	我听到的是解开。	我听到的是揭开。
+2130	zh tone 1/3	end	间接/见解	0	间接	见解	我听到的是间接。	我听到的是见解。
+2131	zh tone 1/3	end	间接/见解	1	见解	间接	我听到的是见解。	我听到的是间接。
+2132	zh tone 1/3	end	人中/人种	0	人中	人种	我听到的是人中。	我听到的是人种。
+2133	zh tone 1/3	end	人中/人种	1	人种	人中	我听到的是人种。	我听到的是人中。
+2134	zh tone 1/3	end	优待/有待	0	优待	有待	我听到的是优待。	我听到的是有待。
+2135	zh tone 1/3	end	优待/有待	1	有待	优待	我听到的是有待。	我听到的是优待。
+2136	zh tone 1/3	end	张大/长大	0	张大	长大	我听到的是张大。	我听到的是长大。
+2137	zh tone 1/3	end	张大/长大	1	长大	张大	我听到的是长大。	我听到的是张大。
+2138	zh tone 1/3	end	大发/大法	0	大发	大法	我听到的是大发。	我听到的是大法。
+2139	zh tone 1/3	end	大发/大法	1	大法	大发	我听到的是大法。	我听到的是大发。
+2140	zh tone 1/3	end	相间/想见	0	相间	想见	我听到的是相间。	我听到的是想见。
+2141	zh tone 1/3	end	相间/想见	1	想见	相间	我听到的是想见。	我听到的是相间。
+2142	zh tone 3/4	end	地理/地利	0	地理	地利	我听到的是地理。	我听到的是地利。
+2143	zh tone 3/4	end	地理/地利	1	地利	地理	我听到的是地利。	我听到的是地理。
+2144	zh tone 3/4	end	地址/地质	0	地址	地质	我听到的是地址。	我听到的是地质。
+2145	zh tone 3/4	end	地址/地质	1	地质	地址	我听到的是地质。	我听到的是地址。
+2146	zh tone 3/4	end	哪些/那些	0	哪些	那些	我听到的是哪些。	我听到的是那些。
+2147	zh tone 3/4	end	哪些/那些	1	那些	哪些	我听到的是那些。	我听到的是哪些。
+2148	zh tone 3/4	end	打败/大败	0	打败	大败	我听到的是打败。	我听到的是大败。
+2149	zh tone 3/4	end	打败/大败	1	大败	打败	我听到的是大败。	我听到的是打败。
+2150	zh tone 3/4	end	大使/大事	0	大使	大事	我听到的是大使。	我听到的是大事。
+2151	zh tone 3/4	end	大使/大事	1	大事	大使	我听到的是大事。	我听到的是大使。
+2152	zh tone 3/4	end	北部/背部	0	北部	背部	我听到的是北部。	我听到的是背部。
+2153	zh tone 3/4	end	北部/背部	1	背部	北部	我听到的是背部。	我听到的是北部。
+2154	zh tone 3/4	end	北面/背面	0	北面	背面	我听到的是北面。	我听到的是背面。
+2155	zh tone 3/4	end	北面/背面	1	背面	北面	我听到的是背面。	我听到的是北面。
+2156	zh tone 3/4	end	底下/地下	0	底下	地下	我听到的是底下。	我听到的是地下。
+2157	zh tone 3/4	end	底下/地下	1	地下	底下	我听到的是地下。	我听到的是底下。
+2158	zh tone 3/4	end	打算/大蒜	0	打算	大蒜	我听到的是打算。	我听到的是大蒜。
+2159	zh tone 3/4	end	打算/大蒜	1	大蒜	打算	我听到的是大蒜。	我听到的是打算。
+2160	zh tone 3/4	end	大理/大力	0	大理	大力	我听到的是大理。	我听到的是大力。
+2161	zh tone 3/4	end	大理/大力	1	大力	大理	我听到的是大力。	我听到的是大理。
+2162	zh tone 3/4	end	底层/地层	0	底层	地层	我听到的是底层。	我听到的是地层。
+2163	zh tone 3/4	end	底层/地层	1	地层	底层	我听到的是地层。	我听到的是底层。
+2164	zh tone 3/4	end	地委/地位	0	地委	地位	我听到的是地委。	我听到的是地位。
+2165	zh tone 3/4	end	地委/地位	1	地位	地委	我听到的是地位。	我听到的是地委。
+2166	zh final an/ai	end	打扮/打败	0	打扮	打败	我听到的是打扮。	我听到的是打败。
+2167	zh final an/ai	end	打扮/打败	1	打败	打扮	我听到的是打败。	我听到的是打扮。
+2168	zh final an/ai	end	大半/大败	0	大半	大败	我听到的是大半。	我听到的是大败。
+2169	zh final an/ai	end	大半/大败	1	大败	大半	我听到的是大败。	我听到的是大半。
+2170	zh final an/ai	end	弹头/带头	0	弹头	带头	我听到的是弹头。	我听到的是带头。
+2171	zh final an/ai	end	弹头/带头	1	带头	弹头	我听到的是带头。	我听到的是弹头。
+2172	zh final an/ai	end	判别/派别	0	判别	派别	我听到的是判别。	我听到的是派别。
+2173	zh final an/ai	end	判别/派别	1	派别	判别	我听到的是派别。	我听到的是判别。
+2174	zh final an/ai	end	干事/盖世	0	干事	盖世	我听到的是干事。	我听到的是盖世。
+2175	zh final an/ai	end	干事/盖世	1	盖世	干事	我听到的是盖世。	我听到的是干事。
+2176	zh final an/ai	end	刊发/开发	0	刊发	开发	我听到的是刊发。	我听到的是开发。
+2177	zh final an/ai	end	刊发/开发	1	开发	刊发	我听到的是开发。	我听到的是刊发。
+2178	zh final an/ai	end	乐坛/月台	0	乐坛	月台	我听到的是乐坛。	我听到的是月台。
+2179	zh final an/ai	end	乐坛/月台	1	月台	乐坛	我听到的是月台。	我听到的是乐坛。
+2180	zh final an/ai	end	结伴/结拜	0	结伴	结拜	我听到的是结伴。	我听到的是结拜。
+2181	zh final an/ai	end	结伴/结拜	1	结拜	结伴	我听到的是结拜。	我听到的是结伴。
+2182	zh final ian/iang	end	头衔/投降	0	头衔	投降	我听到的是头衔。	我听到的是投降。
+2183	zh final ian/iang	end	头衔/投降	1	投降	头衔	我听到的是投降。	我听到的是头衔。
+2184	zh final ian/iang	end	艰难/江南	0	艰难	江南	我听到的是艰难。	我听到的是江南。
+2185	zh final ian/iang	end	艰难/江南	1	江南	艰难	我听到的是江南。	我听到的是艰难。
+2186	zh final ian/iang	end	演化/氧化	0	演化	氧化	我听到的是演化。	我听到的是氧化。
+2187	zh final ian/iang	end	演化/氧化	1	氧化	演化	我听到的是氧化。	我听到的是演化。
+2188	zh final ian/iang	end	监禁/将近	0	监禁	将近	我听到的是监禁。	我听到的是将近。
+2189	zh final ian/iang	end	监禁/将近	1	将近	监禁	我听到的是将近。	我听到的是监禁。
+2190	zh final ian/iang	end	前行/强行	0	前行	强行	我听到的是前行。	我听到的是强行。
+2191	zh final ian/iang	end	前行/强行	1	强行	前行	我听到的是强行。	我听到的是前行。
+2192	zh final ian/iang	end	献上/向上	0	献上	向上	我听到的是献上。	我听到的是向上。
+2193	zh final ian/iang	end	献上/向上	1	向上	献上	我听到的是向上。	我听到的是献上。
+2194	zh final ian/iang	end	县尉/相位	0	县尉	相位	我听到的是县尉。	我听到的是相位。
+2195	zh final ian/iang	end	县尉/相位	1	相位	县尉	我听到的是相位。	我听到的是县尉。
+2196	zh final ian/iang	end	监狱/疆域	0	监狱	疆域	我听到的是监狱。	我听到的是疆域。
+2197	zh final ian/iang	end	监狱/疆域	1	疆域	监狱	我听到的是疆域。	我听到的是监狱。
+2198	zh final ian/iang	end	要钱/要强	0	要钱	要强	我听到的是要钱。	我听到的是要强。
+2199	zh final ian/iang	end	要钱/要强	1	要强	要钱	我听到的是要强。	我听到的是要钱。
+2200	zh final ian/iang	end	监督/江都	0	监督	江都	我听到的是监督。	我听到的是江都。
+2201	zh final ian/iang	end	监督/江都	1	江都	监督	我听到的是江都。	我听到的是监督。
+2202	zh final ian/iang	end	大连/大梁	0	大连	大梁	我听到的是大连。	我听到的是大梁。
+2203	zh final ian/iang	end	大连/大梁	1	大梁	大连	我听到的是大梁。	我听到的是大连。
+2204	zh final ian/iang	end	上限/上相	0	上限	上相	我听到的是上限。	我听到的是上相。
+2205	zh final ian/iang	end	上限/上相	1	上相	上限	我听到的是上相。	我听到的是上限。
+2206	zh first f/h	end	防空/航空	0	防空	航空	我听到的是防空。	我听到的是航空。
+2207	zh first f/h	end	防空/航空	1	航空	防空	我听到的是航空。	我听到的是防空。
+2208	zh first f/h	end	房间/行间	0	房间	行间	我听到的是房间。	我听到的是行间。
+2209	zh first f/h	end	房间/行间	1	行间	房间	我听到的是行间。	我听到的是房间。
+2210	zh first c/ch	end	从新/重新	0	从新	重新	我听到的是从新。	我听到的是重新。
+2211	zh first c/ch	end	从新/重新	1	重新	从新	我听到的是重新。	我听到的是从新。
+2212	zh first c/ch	end	上层/上乘	0	上层	上乘	我听到的是上层。	我听到的是上乘。
+2213	zh first c/ch	end	上层/上乘	1	上乘	上层	我听到的是上乘。	我听到的是上层。
+2214	zh first zh/ch	end	市长/市场	0	市长	市场	我听到的是市长。	我听到的是市场。
+2215	zh first zh/ch	end	市长/市场	1	市场	市长	我听到的是市场。	我听到的是市长。
+2216	zh first zh/ch	end	主角/处决	0	主角	处决	我听到的是主角。	我听到的是处决。
+2217	zh first zh/ch	end	主角/处决	1	处决	主角	我听到的是处决。	我听到的是主角。
+2218	zh first zh/ch	end	地主/地处	0	地主	地处	我听到的是地主。	我听到的是地处。
+2219	zh first zh/ch	end	地主/地处	1	地处	地主	我听到的是地处。	我听到的是地主。
+2220	zh first zh/ch	end	县长/现场	0	县长	现场	我听到的是县长。	我听到的是现场。
+2221	zh first zh/ch	end	县长/现场	1	现场	县长	我听到的是现场。	我听到的是县长。
+2222	zh first zh/ch	end	会长/会场	0	会长	会场	我听到的是会长。	我听到的是会场。
+2223	zh first zh/ch	end	会长/会场	1	会场	会长	我听到的是会场。	我听到的是会长。
+2224	zh first zh/ch	end	上涨/上场	0	上涨	上场	我听到的是上涨。	我听到的是上场。
+2225	zh first zh/ch	end	上涨/上场	1	上场	上涨	我听到的是上场。	我听到的是上涨。
+2226	zh first zh/ch	end	住处/处处	0	住处	处处	我听到的是住处。	我听到的是处处。
+2227	zh first zh/ch	end	住处/处处	1	处处	住处	我听到的是处处。	我听到的是住处。
+2228	zh first zh/ch	end	道长/道场	0	道长	道场	我听到的是道长。	我听到的是道场。
+2229	zh first zh/ch	end	道长/道场	1	道场	道长	我听到的是道场。	我听到的是道长。
+2230	zh first zh/ch	end	助长/处长	0	助长	处长	我听到的是助长。	我听到的是处长。
+2231	zh first zh/ch	end	助长/处长	1	处长	助长	我听到的是处长。	我听到的是助长。
+2232	zh first zh/ch	end	原著/原处	0	原著	原处	我听到的是原著。	我听到的是原处。
+2233	zh first zh/ch	end	原著/原处	1	原处	原著	我听到的是原处。	我听到的是原著。
+2234	zh first zh/ch	end	折中/折冲	0	折中	折冲	我听到的是折中。	我听到的是折冲。
+2235	zh first zh/ch	end	折中/折冲	1	折冲	折中	我听到的是折冲。	我听到的是折中。
+2236	zh first zh/ch	end	助力/畜力	0	助力	畜力	我听到的是助力。	我听到的是畜力。
+2237	zh first zh/ch	end	助力/畜力	1	畜力	助力	我听到的是畜力。	我听到的是助力。
+2238	zh first s/sh	end	丧生/上升	0	丧生	上升	我听到的是丧生。	我听到的是上升。
+2239	zh first s/sh	end	丧生/上升	1	上升	丧生	我听到的是上升。	我听到的是丧生。
+2240	zh first s/sh	end	上诉/上述	0	上诉	上述	我听到的是上诉。	我听到的是上述。
+2241	zh first s/sh	end	上诉/上述	1	上述	上诉	我听到的是上述。	我听到的是上诉。
+2242	zh first s/sh	end	撒拉/沙拉	0	撒拉	沙拉	我听到的是撒拉。	我听到的是沙拉。
+2243	zh first s/sh	end	撒拉/沙拉	1	沙拉	撒拉	我听到的是沙拉。	我听到的是撒拉。
+2244	zh first s/sh	end	色相/摄像	0	色相	摄像	我听到的是色相。	我听到的是摄像。
+2245	zh first s/sh	end	色相/摄像	1	摄像	色相	我听到的是摄像。	我听到的是色相。
+2246	zh first z/zh	end	综合/中和	0	综合	中和	我听到的是综合。	我听到的是中和。
+2247	zh first z/zh	end	综合/中和	1	中和	综合	我听到的是中和。	我听到的是综合。
+2248	zh first z/zh	end	正宗/正中	0	正宗	正中	我听到的是正宗。	我听到的是正中。
+2249	zh first z/zh	end	正宗/正中	1	正中	正宗	我听到的是正中。	我听到的是正宗。
+2250	zh first z/zh	end	参赞/参战	0	参赞	参战	我听到的是参赞。	我听到的是参战。
+2251	zh first z/zh	end	参赞/参战	1	参战	参赞	我听到的是参战。	我听到的是参赞。
+2252	zh first z/zh	end	祖上/主上	0	祖上	主上	我听到的是祖上。	我听到的是主上。
+2253	zh first z/zh	end	祖上/主上	1	主上	祖上	我听到的是主上。	我听到的是祖上。
+2254	zh first z/zh	end	车组/车主	0	车组	车主	我听到的是车组。	我听到的是车主。
+2255	zh first z/zh	end	车组/车主	1	车主	车组	我听到的是车主。	我听到的是车组。
+2256	zh final en/eng	end	大臣/大成	0	大臣	大成	我听到的是大臣。	我听到的是大成。
+2257	zh final en/eng	end	大臣/大成	1	大成	大臣	我听到的是大成。	我听到的是大臣。
+2258	zh final en/eng	end	震中/正中	0	震中	正中	我听到的是震中。	我听到的是正中。
+2259	zh final en/eng	end	震中/正中	1	正中	震中	我听到的是正中。	我听到的是震中。
+2260	zh final en/eng	end	分隔/风格	0	分隔	风格	我听到的是分隔。	我听到的是风格。
+2261	zh final en/eng	end	分隔/风格	1	风格	分隔	我听到的是风格。	我听到的是分隔。
+2262	zh final en/eng	end	化身/化生	0	化身	化生	我听到的是化身。	我听到的是化生。
+2263	zh final en/eng	end	化身/化生	1	化生	化身	我听到的是化生。	我听到的是化身。
+2264	zh final en/eng	end	评分/屏风	0	评分	屏风	我听到的是评分。	我听到的是屏风。
+2265	zh final en/eng	end	评分/屏风	1	屏风	评分	我听到的是屏风。	我听到的是评分。
+2266	zh final en/eng	end	上身/上升	0	上身	上升	我听到的是上身。	我听到的是上升。
+2267	zh final en/eng	end	上身/上升	1	上升	上身	我听到的是上升。	我听到的是上身。
+2268	zh final en/eng	end	地震/地政	0	地震	地政	我听到的是地震。	我听到的是地政。
+2269	zh final en/eng	end	地震/地政	1	地政	地震	我听到的是地政。	我听到的是地震。
+2270	zh final en/eng	end	分地/封地	0	分地	封地	我听到的是分地。	我听到的是封地。
+2271	zh final en/eng	end	分地/封地	1	封地	分地	我听到的是封地。	我听到的是分地。
+2272	zh final en/eng	end	分馏/风流	0	分馏	风流	我听到的是分馏。	我听到的是风流。
+2273	zh final en/eng	end	分馏/风流	1	风流	分馏	我听到的是风流。	我听到的是分馏。
+2274	zh final en/eng	end	沉重/承重	0	沉重	承重	我听到的是沉重。	我听到的是承重。
+2275	zh final en/eng	end	沉重/承重	1	承重	沉重	我听到的是承重。	我听到的是沉重。
+2276	zh final en/eng	end	分化/风化	0	分化	风化	我听到的是分化。	我听到的是风化。
+2277	zh final en/eng	end	分化/风化	1	风化	分化	我听到的是风化。	我听到的是分化。
+2278	zh final en/eng	end	合身/和声	0	合身	和声	我听到的是合身。	我听到的是和声。
+2279	zh final en/eng	end	合身/和声	1	和声	合身	我听到的是和声。	我听到的是合身。
+2280	zh first h/0	end	大会/大卫	0	大会	大卫	我听到的是大会。	我听到的是大卫。
+2281	zh first h/0	end	大会/大卫	1	大卫	大会	我听到的是大卫。	我听到的是大会。
+2282	zh first h/0	end	大黄/大王	0	大黄	大王	我听到的是大黄。	我听到的是大王。
+2283	zh first h/0	end	大黄/大王	1	大王	大黄	我听到的是大王。	我听到的是大黄。
+2284	zh first h/0	end	汇合/为何	0	汇合	为何	我听到的是汇合。	我听到的是为何。
+2285	zh first h/0	end	汇合/为何	1	为何	汇合	我听到的是为何。	我听到的是汇合。
+2286	zh first h/0	end	汉中/暗中	0	汉中	暗中	我听到的是汉中。	我听到的是暗中。
+2287	zh first h/0	end	汉中/暗中	1	暗中	汉中	我听到的是暗中。	我听到的是汉中。
+2288	zh first h/0	end	皇冠/王冠	0	皇冠	王冠	我听到的是皇冠。	我听到的是王冠。
+2289	zh first h/0	end	皇冠/王冠	1	王冠	皇冠	我听到的是王冠。	我听到的是皇冠。
+2290	zh first h/0	end	女皇/女王	0	女皇	女王	我听到的是女皇。	我听到的是女王。
+2291	zh first h/0	end	女皇/女王	1	女王	女皇	我听到的是女王。	我听到的是女皇。
+2292	zh first h/0	end	地黄/帝王	0	地黄	帝王	我听到的是地黄。	我听到的是帝王。
+2293	zh first h/0	end	地黄/帝王	1	帝王	地黄	我听到的是帝王。	我听到的是地黄。
+2294	zh final ao/ou	end	少数/手术	0	少数	手术	我听到的是少数。	我听到的是手术。
+2295	zh final ao/ou	end	少数/手术	1	手术	少数	我听到的是手术。	我听到的是少数。
+2296	zh final ao/ou	end	逃奔/投奔	0	逃奔	投奔	我听到的是逃奔。	我听到的是投奔。
+2297	zh final ao/ou	end	逃奔/投奔	1	投奔	逃奔	我听到的是投奔。	我听到的是逃奔。
+2298	zh final ao/ou	end	大道/大豆	0	大道	大豆	我听到的是大道。	我听到的是大豆。
+2299	zh final ao/ou	end	大道/大豆	1	大豆	大道	我听到的是大豆。	我听到的是大道。
+2300	zh final an/ang	end	单于/长于	0	单于	长于	我听到的是单于。	我听到的是长于。
+2301	zh final an/ang	end	单于/长于	1	长于	单于	我听到的是长于。	我听到的是单于。
+2302	zh final an/ang	end	产地/场地	0	产地	场地	我听到的是产地。	我听到的是场地。
+2303	zh final an/ang	end	产地/场地	1	场地	产地	我听到的是场地。	我听到的是产地。
+2304	zh final an/ang	end	海扇/海上	0	海扇	海上	我听到的是海扇。	我听到的是海上。
+2305	zh final an/ang	end	海扇/海上	1	海上	海扇	我听到的是海上。	我听到的是海扇。
+2306	zh final an/ang	end	中产/中场	0	中产	中场	我听到的是中产。	我听到的是中场。
+2307	zh final an/ang	end	中产/中场	1	中场	中产	我听到的是中场。	我听到的是中产。
+2308	zh final an/ang	end	会谈/会堂	0	会谈	会堂	我听到的是会谈。	我听到的是会堂。
+2309	zh final an/ang	end	会谈/会堂	1	会堂	会谈	我听到的是会堂。	我听到的是会谈。
+2310	zh final an/ang	end	三藏/丧葬	0	三藏	丧葬	我听到的是三藏。	我听到的是丧葬。
+2311	zh final an/ang	end	三藏/丧葬	1	丧葬	三藏	我听到的是丧葬。	我听到的是三藏。
+2312	zh final an/ang	end	担心/当心	0	担心	当心	我听到的是担心。	我听到的是当心。
+2313	zh final an/ang	end	担心/当心	1	当心	担心	我听到的是当心。	我听到的是担心。
+2314	zh final an/ang	end	单极/当即	0	单极	当即	我听到的是单极。	我听到的是当即。
+2315	zh final an/ang	end	单极/当即	1	当即	单极	我听到的是当即。	我听到的是单极。
+2316	zh final an/ang	end	善恶/上颚	0	善恶	上颚	我听到的是善恶。	我听到的是上颚。
+2317	zh final an/ang	end	善恶/上颚	1	上颚	善恶	我听到的是上颚。	我听到的是善恶。
+2318	zh final an/ang	end	相反/相仿	0	相反	相仿	我听到的是相反。	我听到的是相仿。
+2319	zh final an/ang	end	相反/相仿	1	相仿	相反	我听到的是相仿。	我听到的是相反。
+2320	zh final an/ang	end	门扇/门上	0	门扇	门上	我听到的是门扇。	我听到的是门上。
+2321	zh final an/ang	end	门扇/门上	1	门上	门扇	我听到的是门上。	我听到的是门扇。
+2322	zh final an/ang	end	扇面/上面	0	扇面	上面	我听到的是扇面。	我听到的是上面。
+2323	zh final an/ang	end	扇面/上面	1	上面	扇面	我听到的是上面。	我听到的是扇面。
+2324	zh final ie/ve	end	协会/学会	0	协会	学会	我听到的是协会。	我听到的是学会。
+2325	zh final ie/ve	end	协会/学会	1	学会	协会	我听到的是学会。	我听到的是协会。
+2326	zh final ie/ve	end	茶叶/查阅	0	茶叶	查阅	我听到的是茶叶。	我听到的是查阅。
+2327	zh final ie/ve	end	茶叶/查阅	1	查阅	茶叶	我听到的是查阅。	我听到的是茶叶。
+2328	zh final ie/ve	end	结识/绝食	0	结识	绝食	我听到的是结识。	我听到的是绝食。
+2329	zh final ie/ve	end	结识/绝食	1	绝食	结识	我听到的是绝食。	我听到的是结识。
+2330	zh final ie/ve	end	大写/大雪	0	大写	大雪	我听到的是大写。	我听到的是大雪。
+2331	zh final ie/ve	end	大写/大雪	1	大雪	大写	我听到的是大雪。	我听到的是大写。
+2332	zh final ie/ve	end	止泻/止血	0	止泻	止血	我听到的是止泻。	我听到的是止血。
+2333	zh final ie/ve	end	止泻/止血	1	止血	止泻	我听到的是止血。	我听到的是止泻。
+2334	zh first n/0	end	年中/言中	0	年中	言中	我听到的是年中。	我听到的是言中。
+2335	zh first n/0	end	年中/言中	1	言中	年中	我听到的是言中。	我听到的是年中。
+2336	zh first n/0	end	妇女/赋予	0	妇女	赋予	我听到的是妇女。	我听到的是赋予。
+2337	zh first n/0	end	妇女/赋予	1	赋予	妇女	我听到的是赋予。	我听到的是妇女。
+2338	zh first n/0	end	尿道/要道	0	尿道	要道	我听到的是尿道。	我听到的是要道。
+2339	zh first n/0	end	尿道/要道	1	要道	尿道	我听到的是要道。	我听到的是尿道。
+2340	zh first n/0	end	年长/延长	0	年长	延长	我听到的是年长。	我听到的是延长。
+2341	zh first n/0	end	年长/延长	1	延长	年长	我听到的是延长。	我听到的是年长。
+2342	zh first n/0	end	尿素/要素	0	尿素	要素	我听到的是尿素。	我听到的是要素。
+2343	zh first n/0	end	尿素/要素	1	要素	尿素	我听到的是要素。	我听到的是尿素。
+2344	zh first n/0	end	年份/盐分	0	年份	盐分	我听到的是年份。	我听到的是盐分。
+2345	zh first n/0	end	年份/盐分	1	盐分	年份	我听到的是盐分。	我听到的是年份。
+2346	zh first b/p	end	切变/切片	0	切变	切片	我听到的是切变。	我听到的是切片。
+2347	zh first b/p	end	切变/切片	1	切片	切变	我听到的是切片。	我听到的是切变。
+2348	zh first b/p	end	被俘/佩服	0	被俘	佩服	我听到的是被俘。	我听到的是佩服。
+2349	zh first b/p	end	被俘/佩服	1	佩服	被俘	我听到的是佩服。	我听到的是被俘。
+2350	zh first b/p	end	辨识/片时	0	辨识	片时	我听到的是辨识。	我听到的是片时。
+2351	zh first b/p	end	辨识/片时	1	片时	辨识	我听到的是片时。	我听到的是辨识。
+2352	zh first b/p	end	孢子/泡子	0	孢子	泡子	我听到的是孢子。	我听到的是泡子。
+2353	zh first b/p	end	孢子/泡子	1	泡子	孢子	我听到的是泡子。	我听到的是孢子。
+2354	zh first b/p	end	大便/大片	0	大便	大片	我听到的是大便。	我听到的是大片。
+2355	zh first b/p	end	大便/大片	1	大片	大便	我听到的是大片。	我听到的是大便。
+2356	zh first b/p	end	大报/大炮	0	大报	大炮	我听到的是大报。	我听到的是大炮。
+2357	zh first b/p	end	大报/大炮	1	大炮	大报	我听到的是大炮。	我听到的是大报。
+2358	zh first b/p	end	捕食/朴实	0	捕食	朴实	我听到的是捕食。	我听到的是朴实。
+2359	zh first b/p	end	捕食/朴实	1	朴实	捕食	我听到的是朴实。	我听到的是捕食。
+2360	zh first b/p	end	长编/长篇	0	长编	长篇	我听到的是长编。	我听到的是长篇。
+2361	zh first b/p	end	长编/长篇	1	长篇	长编	我听到的是长篇。	我听到的是长编。
+2362	zh first g/k	end	过大/扩大	0	过大	扩大	我听到的是过大。	我听到的是扩大。
+2363	zh first g/k	end	过大/扩大	1	扩大	过大	我听到的是扩大。	我听到的是过大。
+2364	zh first g/k	end	上工/上空	0	上工	上空	我听到的是上工。	我听到的是上空。
+2365	zh first g/k	end	上工/上空	1	上空	上工	我听到的是上空。	我听到的是上工。
+2366	zh first g/k	end	石工/时空	0	石工	时空	我听到的是石工。	我听到的是时空。
+2367	zh first g/k	end	石工/时空	1	时空	石工	我听到的是时空。	我听到的是石工。
+2368	zh first g/k	end	个体/客体	0	个体	客体	我听到的是个体。	我听到的是客体。
+2369	zh first g/k	end	个体/客体	1	客体	个体	我听到的是客体。	我听到的是个体。
+2370	zh first g/k	end	公转/空转	0	公转	空转	我听到的是公转。	我听到的是空转。
+2371	zh first g/k	end	公转/空转	1	空转	公转	我听到的是空转。	我听到的是公转。
+2372	zh first g/k	end	攻占/空战	0	攻占	空战	我听到的是攻占。	我听到的是空战。
+2373	zh first g/k	end	攻占/空战	1	空战	攻占	我听到的是空战。	我听到的是攻占。
+2374	zh first l/r	end	衰落/衰弱	0	衰落	衰弱	我听到的是衰落。	我听到的是衰弱。
+2375	zh first l/r	end	衰落/衰弱	1	衰弱	衰落	我听到的是衰弱。	我听到的是衰落。
+2376	zh final uan/uang	end	旁观/膀胱	0	旁观	膀胱	我听到的是旁观。	我听到的是膀胱。
+2377	zh final uan/uang	end	旁观/膀胱	1	膀胱	旁观	我听到的是膀胱。	我听到的是旁观。
+2378	zh final uan/uang	end	传单/床单	0	传单	床单	我听到的是传单。	我听到的是床单。
+2379	zh final uan/uang	end	传单/床单	1	床单	传单	我听到的是床单。	我听到的是传单。
+2380	zh first d/t	end	东风/通风	0	东风	通风	我听到的是东风。	我听到的是通风。
+2381	zh first d/t	end	东风/通风	1	通风	东风	我听到的是通风。	我听到的是东风。
+2382	zh first d/t	end	底线/体现	0	底线	体现	我听到的是底线。	我听到的是体现。
+2383	zh first d/t	end	底线/体现	1	体现	底线	我听到的是体现。	我听到的是底线。
+2384	zh first d/t	end	耕地/更替	0	耕地	更替	我听到的是耕地。	我听到的是更替。
+2385	zh first d/t	end	耕地/更替	1	更替	耕地	我听到的是更替。	我听到的是耕地。
+2386	zh first d/t	end	调动/跳动	0	调动	跳动	我听到的是调动。	我听到的是跳动。
+2387	zh first d/t	end	调动/跳动	1	跳动	调动	我听到的是跳动。	我听到的是调动。
+2388	zh first d/t	end	大片/拓片	0	大片	拓片	我听到的是大片。	我听到的是拓片。
+2389	zh first d/t	end	大片/拓片	1	拓片	大片	我听到的是拓片。	我听到的是大片。
+2390	zh first n/l	end	大年/大连	0	大年	大连	我听到的是大年。	我听到的是大连。
+2391	zh first n/l	end	大年/大连	1	大连	大年	我听到的是大连。	我听到的是大年。
+2392	zh first n/l	end	懦夫/洛夫	0	懦夫	洛夫	我听到的是懦夫。	我听到的是洛夫。
+2393	zh first n/l	end	懦夫/洛夫	1	洛夫	懦夫	我听到的是洛夫。	我听到的是懦夫。
+2394	zh first n/l	end	粘结/联结	0	粘结	联结	我听到的是粘结。	我听到的是联结。
+2395	zh first n/l	end	粘结/联结	1	联结	粘结	我听到的是联结。	我听到的是粘结。
+2396	zh first n/l	end	泥水/丽水	0	泥水	丽水	我听到的是泥水。	我听到的是丽水。
+2397	zh first n/l	end	泥水/丽水	1	丽水	泥水	我听到的是丽水。	我听到的是泥水。
+2398	zh first n/l	end	石楠/石栏	0	石楠	石栏	我听到的是石楠。	我听到的是石栏。
+2399	zh first n/l	end	石楠/石栏	1	石栏	石楠	我听到的是石栏。	我听到的是石楠。
+2400	zh first z/c	end	子弟/此地	0	子弟	此地	我听到的是子弟。	我听到的是此地。
+2401	zh first z/c	end	子弟/此地	1	此地	子弟	我听到的是此地。	我听到的是子弟。
+2402	zh first z/c	end	大作/大错	0	大作	大错	我听到的是大作。	我听到的是大错。
+2403	zh first z/c	end	大作/大错	1	大错	大作	我听到的是大错。	我听到的是大作。
+2404	zh final ai/ei	end	奈何/内河	0	奈何	内河	我听到的是奈何。	我听到的是内河。
+2405	zh final ai/ei	end	奈何/内河	1	内河	奈何	我听到的是内河。	我听到的是奈何。
+2406	en first HH/F	end	hit/fit	0	hit	fit	我听到的是 hit。	我听到的是 fit。
+2407	en first HH/F	end	hit/fit	1	fit	hit	我听到的是 fit。	我听到的是 hit。
+2408	en first HH/F	end	hat/fat	0	hat	fat	我听到的是 hat。	我听到的是 fat。
+2409	en first HH/F	end	hat/fat	1	fat	hat	我听到的是 fat。	我听到的是 hat。
+2410	en first HH/F	end	hair/fair	0	hair	fair	我听到的是 hair。	我听到的是 fair。
+2411	en first HH/F	end	hair/fair	1	fair	hair	我听到的是 fair。	我听到的是 hair。
+2412	en first HH/F	end	heat/feet	0	heat	feet	我听到的是 heat。	我听到的是 feet。
+2413	en first HH/F	end	heat/feet	1	feet	heat	我听到的是 feet。	我听到的是 heat。
+2414	en first HH/F	end	horse/force	0	horse	force	我听到的是 horse。	我听到的是 force。
+2415	en first HH/F	end	horse/force	1	force	horse	我听到的是 force。	我听到的是 horse。
+2416	en first HH/F	end	head/fed	0	head	fed	我听到的是 head。	我听到的是 fed。
+2417	en first HH/F	end	head/fed	1	fed	head	我听到的是 fed。	我听到的是 head。
+2418	en first HH/F	end	hall/fall	0	hall	fall	我听到的是 hall。	我听到的是 fall。
+2419	en first HH/F	end	hall/fall	1	fall	hall	我听到的是 fall。	我听到的是 hall。
+2420	en first HH/F	end	harm/farm	0	harm	farm	我听到的是 harm。	我听到的是 farm。
+2421	en first HH/F	end	harm/farm	1	farm	harm	我听到的是 farm。	我听到的是 harm。
+2422	en first HH/F	end	hill/fill	0	hill	fill	我听到的是 hill。	我听到的是 fill。
+2423	en first HH/F	end	hill/fill	1	fill	hill	我听到的是 fill。	我听到的是 hill。
+2424	en first HH/F	end	hate/fate	0	hate	fate	我听到的是 hate。	我听到的是 fate。
+2425	en first HH/F	end	hate/fate	1	fate	hate	我听到的是 fate。	我听到的是 hate。
+2426	en first HH/F	end	height/fight	0	height	fight	我听到的是 height。	我听到的是 fight。
+2427	en first HH/F	end	height/fight	1	fight	height	我听到的是 fight。	我听到的是 height。
+2428	en first T/D	end	town/down	0	town	down	我听到的是 town。	我听到的是 down。
+2429	en first T/D	end	town/down	1	down	town	我听到的是 down。	我听到的是 town。
+2430	en first T/D	end	too/due	0	too	due	我听到的是 too。	我听到的是 due。
+2431	en first T/D	end	too/due	1	due	too	我听到的是 due。	我听到的是 too。
+2432	en first T/D	end	try/dry	0	try	dry	我听到的是 try。	我听到的是 dry。
+2433	en first T/D	end	try/dry	1	dry	try	我听到的是 dry。	我听到的是 try。
+2434	en first T/D	end	true/drew	0	true	drew	我听到的是 true。	我听到的是 drew。
+2435	en first T/D	end	true/drew	1	drew	true	我听到的是 drew。	我听到的是 true。
+2436	en first T/D	end	tried/dried	0	tried	dried	我听到的是 tried。	我听到的是 dried。
+2437	en first T/D	end	tried/dried	1	dried	tried	我听到的是 dried。	我听到的是 tried。
+2438	en first T/D	end	tear/dare	0	tear	dare	我听到的是 tear。	我听到的是 dare。
+2439	en first T/D	end	tear/dare	1	dare	tear	我听到的是 dare。	我听到的是 tear。
+2440	en first T/D	end	tore/door	0	tore	door	我听到的是 tore。	我听到的是 door。
+2441	en first T/D	end	tore/door	1	door	tore	我听到的是 door。	我听到的是 tore。
+2442	en first S/SH	end	see/she	0	see	she	我听到的是 see。	我听到的是 she。
+2443	en first S/SH	end	see/she	1	she	see	我听到的是 she。	我听到的是 see。
+2444	en first S/SH	end	sort/short	0	sort	short	我听到的是 sort。	我听到的是 short。
+2445	en first S/SH	end	sort/short	1	short	sort	我听到的是 short。	我听到的是 sort。
+2446	en first S/SH	end	self/shelf	0	self	shelf	我听到的是 self。	我听到的是 shelf。
+2447	en first S/SH	end	self/shelf	1	shelf	self	我听到的是 shelf。	我听到的是 self。
+2448	en first S/SH	end	same/shame	0	same	shame	我听到的是 same。	我听到的是 shame。
+2449	en first S/SH	end	same/shame	1	shame	same	我听到的是 shame。	我听到的是 same。
+2450	en first S/SH	end	sake/shake	0	sake	shake	我听到的是 sake。	我听到的是 shake。
+2451	en first S/SH	end	sake/shake	1	shake	sake	我听到的是 shake。	我听到的是 sake。
+2452	en first S/SH	end	sore/shore	0	sore	shore	我听到的是 sore。	我听到的是 shore。
+2453	en first S/SH	end	sore/shore	1	shore	sore	我听到的是 shore。	我听到的是 sore。
+2454	en first S/SH	end	said/shed	0	said	shed	我听到的是 said。	我听到的是 shed。
+2455	en first S/SH	end	said/shed	1	shed	said	我听到的是 shed。	我听到的是 said。
+2456	en first S/SH	end	seat/sheet	0	seat	sheet	我听到的是 seat。	我听到的是 sheet。
+2457	en first S/SH	end	seat/sheet	1	sheet	seat	我听到的是 sheet。	我听到的是 seat。
+2458	en first S/SH	end	sign/shine	0	sign	shine	我听到的是 sign。	我听到的是 shine。
+2459	en first S/SH	end	sign/shine	1	shine	sign	我听到的是 shine。	我听到的是 sign。
+2460	en vowel EH/IH	end	well/will	0	well	will	我听到的是 well。	我听到的是 will。
+2461	en vowel EH/IH	end	well/will	1	will	well	我听到的是 will。	我听到的是 well。
+2462	en vowel EH/IH	end	when/win	0	when	win	我听到的是 when。	我听到的是 win。
+2463	en vowel EH/IH	end	when/win	1	win	when	我听到的是 win。	我听到的是 when。
+2464	en vowel EH/IH	end	set/sit	0	set	sit	我听到的是 set。	我听到的是 sit。
+2465	en vowel EH/IH	end	set/sit	1	sit	set	我听到的是 sit。	我听到的是 set。
+2466	en vowel EH/IH	end	sense/since	0	sense	since	我听到的是 sense。	我听到的是 since。
+2467	en vowel EH/IH	end	sense/since	1	since	sense	我听到的是 since。	我听到的是 sense。
+2468	en vowel EH/IH	end	head/hid	0	head	hid	我听到的是 head。	我听到的是 hid。
+2469	en vowel EH/IH	end	head/hid	1	hid	head	我听到的是 hid。	我听到的是 head。
+2470	en vowel EH/IH	end	fair/fear	0	fair	fear	我听到的是 fair。	我听到的是 fear。
+2471	en vowel EH/IH	end	fair/fear	1	fear	fair	我听到的是 fear。	我听到的是 fair。
+2472	en vowel EH/IH	end	mess/miss	0	mess	miss	我听到的是 mess。	我听到的是 miss。
+2473	en vowel EH/IH	end	mess/miss	1	miss	mess	我听到的是 miss。	我听到的是 mess。
+2474	en vowel EH/IH	end	tell/till	0	tell	till	我听到的是 tell。	我听到的是 till。
+2475	en vowel EH/IH	end	tell/till	1	till	tell	我听到的是 till。	我听到的是 tell。
+2476	en vowel EH/IH	end	read/rid	0	read	rid	我听到的是 read。	我听到的是 rid。
+2477	en vowel EH/IH	end	read/rid	1	rid	read	我听到的是 rid。	我听到的是 read。
+2478	en vowel EH/IH	end	bet/bit	0	bet	bit	我听到的是 bet。	我听到的是 bit。
+2479	en vowel EH/IH	end	bet/bit	1	bit	bet	我听到的是 bit。	我听到的是 bet。
+2480	en vowel EH/IH	end	left/lift	0	left	lift	我听到的是 left。	我听到的是 lift。
+2481	en vowel EH/IH	end	left/lift	1	lift	left	我听到的是 lift。	我听到的是 left。
+2482	en vowel EH/IH	end	fell/fill	0	fell	fill	我听到的是 fell。	我听到的是 fill。
+2483	en vowel EH/IH	end	fell/fill	1	fill	fell	我听到的是 fill。	我听到的是 fell。
+2484	en last T/D	end	hurt/heard	0	hurt	heard	我听到的是 hurt。	我听到的是 heard。
+2485	en last T/D	end	hurt/heard	1	heard	hurt	我听到的是 heard。	我听到的是 hurt。
+2486	en last T/D	end	heart/hard	0	heart	hard	我听到的是 heart。	我听到的是 hard。
+2487	en last T/D	end	heart/hard	1	hard	heart	我听到的是 hard。	我听到的是 heart。
+2488	en last T/D	end	set/said	0	set	said	我听到的是 set。	我听到的是 said。
+2489	en last T/D	end	set/said	1	said	set	我听到的是 said。	我听到的是 set。
+2490	en last T/D	end	spent/spend	0	spent	spend	我听到的是 spent。	我听到的是 spend。
+2491	en last T/D	end	spent/spend	1	spend	spent	我听到的是 spend。	我听到的是 spent。
+2492	en last T/D	end	wrote/road	0	wrote	road	我听到的是 wrote。	我听到的是 road。
+2493	en last T/D	end	wrote/road	1	road	wrote	我听到的是 road。	我听到的是 wrote。
+2494	en last T/D	end	hat/had	0	hat	had	我听到的是 hat。	我听到的是 had。
+2495	en last T/D	end	hat/had	1	had	hat	我听到的是 had。	我听到的是 hat。
+2496	en last T/D	end	state/stayed	0	state	stayed	我听到的是 state。	我听到的是 stayed。
+2497	en last T/D	end	state/stayed	1	stayed	state	我听到的是 stayed。	我听到的是 state。
+2498	en last T/D	end	sat/sad	0	sat	sad	我听到的是 sat。	我听到的是 sad。
+2499	en last T/D	end	sat/sad	1	sad	sat	我听到的是 sad。	我听到的是 sat。
+2500	en last T/D	end	right/ride	0	right	ride	我听到的是 right。	我听到的是 ride。
+2501	en last T/D	end	right/ride	1	ride	right	我听到的是 ride。	我听到的是 right。
+2502	en last T/D	end	sent/send	0	sent	send	我听到的是 sent。	我听到的是 send。
+2503	en last T/D	end	sent/send	1	send	sent	我听到的是 send。	我听到的是 sent。
+2504	en last T/D	end	light/lied	0	light	lied	我听到的是 light。	我听到的是 lied。
+2505	en last T/D	end	light/lied	1	lied	light	我听到的是 lied。	我听到的是 light。
+2506	en last T/D	end	sight/side	0	sight	side	我听到的是 sight。	我听到的是 side。
+2507	en last T/D	end	sight/side	1	side	sight	我听到的是 side。	我听到的是 sight。
+2508	en last L/N	end	well/when	0	well	when	我听到的是 well。	我听到的是 when。
+2509	en last L/N	end	well/when	1	when	well	我听到的是 when。	我听到的是 well。
+2510	en last L/N	end	will/win	0	will	win	我听到的是 will。	我听到的是 win。
+2511	en last L/N	end	will/win	1	win	will	我听到的是 win。	我听到的是 will。
+2512	en last L/N	end	tell/ten	0	tell	ten	我听到的是 tell。	我听到的是 ten。
+2513	en last L/N	end	tell/ten	1	ten	tell	我听到的是 ten。	我听到的是 tell。
+2514	en last L/N	end	while/wine	0	while	wine	我听到的是 while。	我听到的是 wine。
+2515	en last L/N	end	while/wine	1	wine	while	我听到的是 wine。	我听到的是 while。
+2516	en last L/N	end	meal/mean	0	meal	mean	我听到的是 meal。	我听到的是 mean。
+2517	en last L/N	end	meal/mean	1	mean	meal	我听到的是 mean。	我听到的是 meal。
+2518	en last L/N	end	bill/been	0	bill	been	我听到的是 bill。	我听到的是 been。
+2519	en last L/N	end	bill/been	1	been	bill	我听到的是 been。	我听到的是 bill。
+2520	en last L/N	end	mail/main	0	mail	main	我听到的是 mail。	我听到的是 main。
+2521	en last L/N	end	mail/main	1	main	mail	我听到的是 main。	我听到的是 mail。
+2522	en last L/N	end	stole/stone	0	stole	stone	我听到的是 stole。	我听到的是 stone。
+2523	en last L/N	end	stole/stone	1	stone	stole	我听到的是 stone。	我听到的是 stole。
+2524	en last L/N	end	pale/pain	0	pale	pain	我听到的是 pale。	我听到的是 pain。
+2525	en last L/N	end	pale/pain	1	pain	pale	我听到的是 pain。	我听到的是 pale。
+2526	en last L/N	end	trail/train	0	trail	train	我听到的是 trail。	我听到的是 train。
+2527	en last L/N	end	trail/train	1	train	trail	我听到的是 train。	我听到的是 trail。
+2528	en last L/N	end	file/fine	0	file	fine	我听到的是 file。	我听到的是 fine。
+2529	en last L/N	end	file/fine	1	fine	file	我听到的是 fine。	我听到的是 file。
+2530	en last L/N	end	doll/don	0	doll	don	我听到的是 doll。	我听到的是 don。
+2531	en last L/N	end	doll/don	1	don	doll	我听到的是 don。	我听到的是 doll。
+2532	en last N/NG	end	ran/rang	0	ran	rang	我听到的是 ran。	我听到的是 rang。
+2533	en last N/NG	end	ran/rang	1	rang	ran	我听到的是 rang。	我听到的是 ran。
+2534	en last N/NG	end	thin/thing	0	thin	thing	我听到的是 thin。	我听到的是 thing。
+2535	en last N/NG	end	thin/thing	1	thing	thin	我听到的是 thing。	我听到的是 thin。
+2536	en last N/NG	end	lawn/long	0	lawn	long	我听到的是 lawn。	我听到的是 long。
+2537	en last N/NG	end	lawn/long	1	long	lawn	我听到的是 long。	我听到的是 lawn。
+2538	en last N/NG	end	win/wing	0	win	wing	我听到的是 win。	我听到的是 wing。
+2539	en last N/NG	end	win/wing	1	wing	win	我听到的是 wing。	我听到的是 win。
+2540	en last N/NG	end	sin/sing	0	sin	sing	我听到的是 sin。	我听到的是 sing。
+2541	en last N/NG	end	sin/sing	1	sing	sin	我听到的是 sing。	我听到的是 sin。
+2542	en first N/L	end	not/lot	0	not	lot	我听到的是 not。	我听到的是 lot。
+2543	en first N/L	end	not/lot	1	lot	not	我听到的是 lot。	我听到的是 not。
+2544	en first N/L	end	night/light	0	night	light	我听到的是 night。	我听到的是 light。
+2545	en first N/L	end	night/light	1	light	night	我听到的是 light。	我听到的是 night。
+2546	en first N/L	end	news/lose	0	news	lose	我听到的是 news。	我听到的是 lose。
+2547	en first N/L	end	news/lose	1	lose	news	我听到的是 lose。	我听到的是 news。
+2548	en first N/L	end	knife/life	0	knife	life	我听到的是 knife。	我听到的是 life。
+2549	en first N/L	end	knife/life	1	life	knife	我听到的是 life。	我听到的是 knife。
+2550	en first N/L	end	know/low	0	know	low	我听到的是 know。	我听到的是 low。
+2551	en first N/L	end	know/low	1	low	know	我听到的是 low。	我听到的是 know。
+2552	en first N/L	end	nine/line	0	nine	line	我听到的是 nine。	我听到的是 line。
+2553	en first N/L	end	nine/line	1	line	nine	我听到的是 line。	我听到的是 nine。
+2554	en first N/L	end	knocked/locked	0	knocked	locked	我听到的是 knocked。	我听到的是 locked。
+2555	en first N/L	end	knocked/locked	1	locked	knocked	我听到的是 locked。	我听到的是 knocked。
+2556	en first N/L	end	needs/leads	0	needs	leads	我听到的是 needs。	我听到的是 leads。
+2557	en first N/L	end	needs/leads	1	leads	needs	我听到的是 leads。	我听到的是 needs。
+2558	en first N/L	end	nights/lights	0	nights	lights	我听到的是 nights。	我听到的是 lights。
+2559	en first N/L	end	nights/lights	1	lights	nights	我听到的是 lights。	我听到的是 nights。
+2560	en first N/L	end	known/loan	0	known	loan	我听到的是 known。	我听到的是 loan。
+2561	en first N/L	end	known/loan	1	loan	known	我听到的是 loan。	我听到的是 known。
+2562	en first N/L	end	knock/lock	0	knock	lock	我听到的是 knock。	我听到的是 lock。
+2563	en first N/L	end	knock/lock	1	lock	knock	我听到的是 lock。	我听到的是 knock。
+2564	en first K/G	end	could/good	0	could	good	我听到的是 could。	我听到的是 good。
+2565	en first K/G	end	could/good	1	good	could	我听到的是 good。	我听到的是 could。
+2566	en first K/G	end	came/game	0	came	game	我听到的是 came。	我听到的是 game。
+2567	en first K/G	end	came/game	1	game	came	我听到的是 game。	我听到的是 came。
+2568	en first K/G	end	caught/got	0	caught	got	我听到的是 caught。	我听到的是 got。
+2569	en first K/G	end	caught/got	1	got	caught	我听到的是 got。	我听到的是 caught。
+2570	en first K/G	end	class/glass	0	class	glass	我听到的是 class。	我听到的是 glass。
+2571	en first K/G	end	class/glass	1	glass	class	我听到的是 glass。	我听到的是 class。
+2572	en first K/G	end	cold/gold	0	cold	gold	我听到的是 cold。	我听到的是 gold。
+2573	en first K/G	end	cold/gold	1	gold	cold	我听到的是 gold。	我听到的是 cold。
+2574	en first K/G	end	card/guard	0	card	guard	我听到的是 card。	我听到的是 guard。
+2575	en first K/G	end	card/guard	1	guard	card	我听到的是 guard。	我听到的是 card。
+2576	en first K/G	end	cave/gave	0	cave	gave	我听到的是 cave。	我听到的是 gave。
+2577	en first K/G	end	cave/gave	1	gave	cave	我听到的是 gave。	我听到的是 cave。
+2578	en first K/G	end	coat/goat	0	coat	goat	我听到的是 coat。	我听到的是 goat。
+2579	en first K/G	end	coat/goat	1	goat	coat	我听到的是 goat。	我听到的是 coat。
+2580	en first K/G	end	coast/ghost	0	coast	ghost	我听到的是 coast。	我听到的是 ghost。
+2581	en first K/G	end	coast/ghost	1	ghost	coast	我听到的是 ghost。	我听到的是 coast。
+2582	en first K/G	end	cards/guards	0	cards	guards	我听到的是 cards。	我听到的是 guards。
+2583	en first K/G	end	cards/guards	1	guards	cards	我听到的是 guards。	我听到的是 cards。
+2584	en first K/G	end	crew/grew	0	crew	grew	我听到的是 crew。	我听到的是 grew。
+2585	en first K/G	end	crew/grew	1	grew	crew	我听到的是 grew。	我听到的是 crew。
+2586	en first P/B	end	path/bath	0	path	bath	我听到的是 path。	我听到的是 bath。
+2587	en first P/B	end	path/bath	1	bath	path	我听到的是 bath。	我听到的是 path。
+2588	en first P/B	end	pair/bear	0	pair	bear	我听到的是 pair。	我听到的是 bear。
+2589	en first P/B	end	pair/bear	1	bear	pair	我听到的是 bear。	我听到的是 pair。
+2590	en first P/B	end	poured/board	0	poured	board	我听到的是 poured。	我听到的是 board。
+2591	en first P/B	end	poured/board	1	board	poured	我听到的是 board。	我听到的是 poured。
+2592	en first P/B	end	pet/bet	0	pet	bet	我听到的是 pet。	我听到的是 bet。
+2593	en first P/B	end	pet/bet	1	bet	pet	我听到的是 bet。	我听到的是 pet。
+2594	en first P/B	end	pack/back	0	pack	back	我听到的是 pack。	我听到的是 back。
+2595	en first P/B	end	pack/back	1	back	pack	我听到的是 back。	我听到的是 pack。
+2596	en first P/B	end	pie/buy	0	pie	buy	我听到的是 pie。	我听到的是 buy。
+2597	en first P/B	end	pie/buy	1	buy	pie	我听到的是 buy。	我听到的是 pie。
+2598	en first P/B	end	pot/bought	0	pot	bought	我听到的是 pot。	我听到的是 bought。
+2599	en first P/B	end	pot/bought	1	bought	pot	我听到的是 bought。	我听到的是 pot。
+2600	en first P/B	end	pig/big	0	pig	big	我听到的是 pig。	我听到的是 big。
+2601	en first P/B	end	pig/big	1	big	pig	我听到的是 big。	我听到的是 pig。
+2602	en first P/B	end	pills/bills	0	pills	bills	我听到的是 pills。	我听到的是 bills。
+2603	en first P/B	end	pills/bills	1	bills	pills	我听到的是 bills。	我听到的是 pills。
+2604	en first P/B	end	pace/base	0	pace	base	我听到的是 pace。	我听到的是 base。
+2605	en first P/B	end	pace/base	1	base	pace	我听到的是 base。	我听到的是 pace。
+2606	en first P/B	end	park/bark	0	park	bark	我听到的是 park。	我听到的是 bark。
+2607	en first P/B	end	park/bark	1	bark	park	我听到的是 bark。	我听到的是 park。
+2608	en first P/B	end	packed/backed	0	packed	backed	我听到的是 packed。	我听到的是 backed。
+2609	en first P/B	end	packed/backed	1	backed	packed	我听到的是 backed。	我听到的是 packed。
+2610	en last T/K	end	light/like	0	light	like	我听到的是 light。	我听到的是 like。
+2611	en last T/K	end	light/like	1	like	light	我听到的是 like。	我听到的是 light。
+2612	en last T/K	end	part/park	0	part	park	我听到的是 part。	我听到的是 park。
+2613	en last T/K	end	part/park	1	park	part	我听到的是 park。	我听到的是 part。
+2614	en last T/K	end	sit/sick	0	sit	sick	我听到的是 sit。	我听到的是 sick。
+2615	en last T/K	end	sit/sick	1	sick	sit	我听到的是 sick。	我听到的是 sit。
+2616	en last T/K	end	taught/talk	0	taught	talk	我听到的是 taught。	我听到的是 talk。
+2617	en last T/K	end	taught/talk	1	talk	taught	我听到的是 talk。	我听到的是 taught。
+2618	en last T/K	end	wait/wake	0	wait	wake	我听到的是 wait。	我听到的是 wake。
+2619	en last T/K	end	wait/wake	1	wake	wait	我听到的是 wake。	我听到的是 wait。
+2620	en last T/K	end	late/lake	0	late	lake	我听到的是 late。	我听到的是 lake。
+2621	en last T/K	end	late/lake	1	lake	late	我听到的是 lake。	我听到的是 late。
+2622	en last T/K	end	quit/quick	0	quit	quick	我听到的是 quit。	我听到的是 quick。
+2623	en last T/K	end	quit/quick	1	quick	quit	我听到的是 quick。	我听到的是 quit。
+2624	en last T/K	end	lot/lock	0	lot	lock	我听到的是 lot。	我听到的是 lock。
+2625	en last T/K	end	lot/lock	1	lock	lot	我听到的是 lock。	我听到的是 lot。
+2626	en last T/K	end	bite/bike	0	bite	bike	我听到的是 bite。	我听到的是 bike。
+2627	en last T/K	end	bite/bike	1	bike	bite	我听到的是 bike。	我听到的是 bite。
+2628	en last T/K	end	seat/seek	0	seat	seek	我听到的是 seat。	我听到的是 seek。
+2629	en last T/K	end	seat/seek	1	seek	seat	我听到的是 seek。	我听到的是 seat。
+2630	en last T/K	end	fate/fake	0	fate	fake	我听到的是 fate。	我听到的是 fake。
+2631	en last T/K	end	fate/fake	1	fake	fate	我听到的是 fake。	我听到的是 fate。
+2632	en last T/K	end	state/steak	0	state	steak	我听到的是 state。	我听到的是 steak。
+2633	en last T/K	end	state/steak	1	steak	state	我听到的是 steak。	我听到的是 state。
+2634	en first L/R	end	long/wrong	0	long	wrong	我听到的是 long。	我听到的是 wrong。
+2635	en first L/R	end	long/wrong	1	wrong	long	我听到的是 wrong。	我听到的是 long。
+2636	en first L/R	end	light/right	0	light	right	我听到的是 light。	我听到的是 right。
+2637	en first L/R	end	light/right	1	right	light	我听到的是 right。	我听到的是 light。
+2638	en first L/R	end	lied/ride	0	lied	ride	我听到的是 lied。	我听到的是 ride。
+2639	en first L/R	end	lied/ride	1	ride	lied	我听到的是 ride。	我听到的是 lied。
+2640	en first L/R	end	lead/read	0	lead	read	我听到的是 lead。	我听到的是 read。
+2641	en first L/R	end	lead/read	1	read	lead	我听到的是 read。	我听到的是 lead。
+2642	en first L/R	end	led/red	0	led	red	我听到的是 led。	我听到的是 red。
+2643	en first L/R	end	led/red	1	red	led	我听到的是 red。	我听到的是 led。
+2644	en first L/R	end	lights/rights	0	lights	rights	我听到的是 lights。	我听到的是 rights。
+2645	en first L/R	end	lights/rights	1	rights	lights	我听到的是 rights。	我听到的是 lights。
+2646	en first L/R	end	lies/rise	0	lies	rise	我听到的是 lies。	我听到的是 rise。
+2647	en first L/R	end	lies/rise	1	rise	lies	我听到的是 rise。	我听到的是 lies。
+2648	en first L/R	end	lock/rock	0	lock	rock	我听到的是 lock。	我听到的是 rock。
+2649	en first L/R	end	lock/rock	1	rock	lock	我听到的是 rock。	我听到的是 lock。
+2650	en first L/R	end	late/rate	0	late	rate	我听到的是 late。	我听到的是 rate。
+2651	en first L/R	end	late/rate	1	rate	late	我听到的是 rate。	我听到的是 late。
+2652	en first L/R	end	lent/rent	0	lent	rent	我听到的是 lent。	我听到的是 rent。
+2653	en first L/R	end	lent/rent	1	rent	lent	我听到的是 rent。	我听到的是 lent。
+2654	en first L/R	end	leads/reads	0	leads	reads	我听到的是 leads。	我听到的是 reads。
+2655	en first L/R	end	leads/reads	1	reads	leads	我听到的是 reads。	我听到的是 leads。
+2656	en first L/R	end	low/row	0	low	row	我听到的是 low。	我听到的是 row。
+2657	en first L/R	end	low/row	1	row	low	我听到的是 row。	我听到的是 low。
+2658	en vowel AE/EH	end	than/then	0	than	then	我听到的是 than。	我听到的是 then。
+2659	en vowel AE/EH	end	than/then	1	then	than	我听到的是 then。	我听到的是 than。
+2660	en vowel AE/EH	end	bad/bed	0	bad	bed	我听到的是 bad。	我听到的是 bed。
+2661	en vowel AE/EH	end	bad/bed	1	bed	bad	我听到的是 bed。	我听到的是 bad。
+2662	en vowel AE/EH	end	had/head	0	had	head	我听到的是 had。	我听到的是 head。
+2663	en vowel AE/EH	end	had/head	1	head	had	我听到的是 head。	我听到的是 had。
+2664	en vowel AE/EH	end	man/men	0	man	men	我听到的是 man。	我听到的是 men。
+2665	en vowel AE/EH	end	man/men	1	men	man	我听到的是 men。	我听到的是 man。
+2666	en vowel AE/EH	end	sat/set	0	sat	set	我听到的是 sat。	我听到的是 set。
+2667	en vowel AE/EH	end	sat/set	1	set	sat	我听到的是 set。	我听到的是 sat。
+2668	en vowel AE/EH	end	sad/said	0	sad	said	我听到的是 sad。	我听到的是 said。
+2669	en vowel AE/EH	end	sad/said	1	said	sad	我听到的是 said。	我听到的是 sad。
+2670	en vowel AE/EH	end	gas/guess	0	gas	guess	我听到的是 gas。	我听到的是 guess。
+2671	en vowel AE/EH	end	gas/guess	1	guess	gas	我听到的是 guess。	我听到的是 gas。
+2672	en vowel AE/EH	end	laughed/left	0	laughed	left	我听到的是 laughed。	我听到的是 left。
+2673	en vowel AE/EH	end	laughed/left	1	left	laughed	我听到的是 left。	我听到的是 laughed。
+2674	en vowel AE/EH	end	land/lend	0	land	lend	我听到的是 land。	我听到的是 lend。
+2675	en vowel AE/EH	end	land/lend	1	lend	land	我听到的是 lend。	我听到的是 land。
+2676	en vowel AE/EH	end	sand/send	0	sand	send	我听到的是 sand。	我听到的是 send。
+2677	en vowel AE/EH	end	sand/send	1	send	sand	我听到的是 send。	我听到的是 sand。
+2678	en vowel AE/EH	end	mass/mess	0	mass	mess	我听到的是 mass。	我听到的是 mess。
+2679	en vowel AE/EH	end	mass/mess	1	mess	mass	我听到的是 mess。	我听到的是 mass。
+2680	en vowel AE/EH	end	bat/bet	0	bat	bet	我听到的是 bat。	我听到的是 bet。
+2681	en vowel AE/EH	end	bat/bet	1	bet	bat	我听到的是 bet。	我听到的是 bat。
+2682	en first S/TH	end	sing/thing	0	sing	thing	我听到的是 sing。	我听到的是 thing。
+2683	en first S/TH	end	sing/thing	1	thing	sing	我听到的是 thing。	我听到的是 sing。
+2684	en first S/TH	end	sick/thick	0	sick	thick	我听到的是 sick。	我听到的是 thick。
+2685	en first S/TH	end	sick/thick	1	thick	sick	我听到的是 thick。	我听到的是 sick。
+2686	en first S/TH	end	sink/think	0	sink	think	我听到的是 sink。	我听到的是 think。
+2687	en first S/TH	end	sink/think	1	think	sink	我听到的是 think。	我听到的是 sink。
+2688	en first S/TH	end	sings/things	0	sings	things	我听到的是 sings。	我听到的是 things。
+2689	en first S/TH	end	sings/things	1	things	sings	我听到的是 things。	我听到的是 sings。
+2690	en first S/TH	end	sin/thin	0	sin	thin	我听到的是 sin。	我听到的是 thin。
+2691	en first S/TH	end	sin/thin	1	thin	sin	我听到的是 thin。	我听到的是 sin。
+2692	en vowel AE/AH	end	ran/run	0	ran	run	我听到的是 ran。	我听到的是 run。
+2693	en vowel AE/AH	end	ran/run	1	run	ran	我听到的是 run。	我听到的是 ran。
+2694	en vowel AE/AH	end	cat/cut	0	cat	cut	我听到的是 cat。	我听到的是 cut。
+2695	en vowel AE/AH	end	cat/cut	1	cut	cat	我听到的是 cut。	我听到的是 cat。
+2696	en vowel AE/AH	end	match/much	0	match	much	我听到的是 match。	我听到的是 much。
+2697	en vowel AE/AH	end	match/much	1	much	match	我听到的是 much。	我听到的是 match。
+2698	en vowel AE/AH	end	lack/luck	0	lack	luck	我听到的是 lack。	我听到的是 luck。
+2699	en vowel AE/AH	end	lack/luck	1	luck	lack	我听到的是 luck。	我听到的是 lack。
+2700	en vowel AE/AH	end	hang/hung	0	hang	hung	我听到的是 hang。	我听到的是 hung。
+2701	en vowel AE/AH	end	hang/hung	1	hung	hang	我听到的是 hung。	我听到的是 hang。
+2702	en vowel AE/AH	end	fan/fun	0	fan	fun	我听到的是 fan。	我听到的是 fun。
+2703	en vowel AE/AH	end	fan/fun	1	fun	fan	我听到的是 fun。	我听到的是 fan。
+2704	en vowel AE/AH	end	track/truck	0	track	truck	我听到的是 track。	我听到的是 truck。
+2705	en vowel AE/AH	end	track/truck	1	truck	track	我听到的是 truck。	我听到的是 track。
+2706	en vowel AE/AH	end	crash/crush	0	crash	crush	我听到的是 crash。	我听到的是 crush。
+2707	en vowel AE/AH	end	crash/crush	1	crush	crash	我听到的是 crush。	我听到的是 crash。
+2708	en vowel AE/AH	end	cap/cup	0	cap	cup	我听到的是 cap。	我听到的是 cup。
+2709	en vowel AE/AH	end	cap/cup	1	cup	cap	我听到的是 cup。	我听到的是 cap。
+2710	en vowel AE/AH	end	staff/stuff	0	staff	stuff	我听到的是 staff。	我听到的是 stuff。
+2711	en vowel AE/AH	end	staff/stuff	1	stuff	staff	我听到的是 stuff。	我听到的是 staff。
+2712	en vowel AE/AH	end	mad/mud	0	mad	mud	我听到的是 mad。	我听到的是 mud。
+2713	en vowel AE/AH	end	mad/mud	1	mud	mad	我听到的是 mud。	我听到的是 mad。
+2714	en vowel AE/AH	end	bat/but	0	bat	but	我听到的是 bat。	我听到的是 but。
+2715	en vowel AE/AH	end	bat/but	1	but	bat	我听到的是 but。	我听到的是 bat。
+2716	en vowel AH/AA	end	but/bought	0	but	bought	我听到的是 but。	我听到的是 bought。
+2717	en vowel AH/AA	end	but/bought	1	bought	but	我听到的是 bought。	我听到的是 but。
+2718	en vowel AH/AA	end	cut/caught	0	cut	caught	我听到的是 cut。	我听到的是 caught。
+2719	en vowel AH/AA	end	cut/caught	1	caught	cut	我听到的是 caught。	我听到的是 cut。
+2720	en vowel AH/AA	end	bus/boss	0	bus	boss	我听到的是 bus。	我听到的是 boss。
+2721	en vowel AH/AA	end	bus/boss	1	boss	bus	我听到的是 boss。	我听到的是 bus。
+2722	en vowel AH/AA	end	come/calm	0	come	calm	我听到的是 come。	我听到的是 calm。
+2723	en vowel AH/AA	end	come/calm	1	calm	come	我听到的是 calm。	我听到的是 come。
+2724	en vowel AH/AA	end	luck/lock	0	luck	lock	我听到的是 luck。	我听到的是 lock。
+2725	en vowel AH/AA	end	luck/lock	1	lock	luck	我听到的是 lock。	我听到的是 luck。
+2726	en vowel AH/AA	end	none/non	0	none	non	我听到的是 none。	我听到的是 non。
+2727	en vowel AH/AA	end	none/non	1	non	none	我听到的是 non。	我听到的是 none。
+2728	en vowel AH/AA	end	done/don	0	done	don	我听到的是 done。	我听到的是 don。
+2729	en vowel AH/AA	end	done/don	1	don	done	我听到的是 don。	我听到的是 done。
+2730	en vowel AH/AA	end	stuck/stock	0	stuck	stock	我听到的是 stuck。	我听到的是 stock。
+2731	en vowel AH/AA	end	stuck/stock	1	stock	stuck	我听到的是 stock。	我听到的是 stuck。
+2732	en vowel AH/AA	end	cup/cop	0	cup	cop	我听到的是 cup。	我听到的是 cop。
+2733	en vowel AH/AA	end	cup/cop	1	cop	cup	我听到的是 cop。	我听到的是 cup。
+2734	en vowel AH/AA	end	cups/cops	0	cups	cops	我听到的是 cups。	我听到的是 cops。
+2735	en vowel AH/AA	end	cups/cops	1	cops	cups	我听到的是 cops。	我听到的是 cups。
+2736	en vowel AH/AA	end	mum/mom	0	mum	mom	我听到的是 mum。	我听到的是 mom。
+2737	en vowel AH/AA	end	mum/mom	1	mom	mum	我听到的是 mom。	我听到的是 mum。
+2738	en vowel EY/EH	end	late/let	0	late	let	我听到的是 late。	我听到的是 let。
+2739	en vowel EY/EH	end	late/let	1	let	late	我听到的是 let。	我听到的是 late。
+2740	en vowel EY/EH	end	main/men	0	main	men	我听到的是 main。	我听到的是 men。
+2741	en vowel EY/EH	end	main/men	1	men	main	我听到的是 men。	我听到的是 main。
+2742	en vowel EY/EH	end	taste/test	0	taste	test	我听到的是 taste。	我听到的是 test。
+2743	en vowel EY/EH	end	taste/test	1	test	taste	我听到的是 test。	我听到的是 taste。
+2744	en vowel EY/EH	end	pain/pen	0	pain	pen	我听到的是 pain。	我听到的是 pen。
+2745	en vowel EY/EH	end	pain/pen	1	pen	pain	我听到的是 pen。	我听到的是 pain。
+2746	en vowel EY/EH	end	wait/wet	0	wait	wet	我听到的是 wait。	我听到的是 wet。
+2747	en vowel EY/EH	end	wait/wet	1	wet	wait	我听到的是 wet。	我听到的是 wait。
+2748	en vowel EY/EH	end	based/best	0	based	best	我听到的是 based。	我听到的是 best。
+2749	en vowel EY/EH	end	based/best	1	best	based	我听到的是 best。	我听到的是 based。
+2750	en vowel EY/EH	end	laid/lead	0	laid	lead	我听到的是 laid。	我听到的是 lead。
+2751	en vowel EY/EH	end	laid/lead	1	lead	laid	我听到的是 lead。	我听到的是 laid。
+2752	en vowel EY/EH	end	gate/get	0	gate	get	我听到的是 gate。	我听到的是 get。
+2753	en vowel EY/EH	end	gate/get	1	get	gate	我听到的是 get。	我听到的是 gate。
+2754	en vowel EY/EH	end	fail/fell	0	fail	fell	我听到的是 fail。	我听到的是 fell。
+2755	en vowel EY/EH	end	fail/fell	1	fell	fail	我听到的是 fell。	我听到的是 fail。
+2756	en vowel EY/EH	end	age/edge	0	age	edge	我听到的是 age。	我听到的是 edge。
+2757	en vowel EY/EH	end	age/edge	1	edge	age	我听到的是 edge。	我听到的是 age。
+2758	en vowel EY/EH	end	sale/cell	0	sale	cell	我听到的是 sale。	我听到的是 cell。
+2759	en vowel EY/EH	end	sale/cell	1	cell	sale	我听到的是 cell。	我听到的是 sale。
+2760	en vowel EY/EH	end	date/debt	0	date	debt	我听到的是 date。	我听到的是 debt。
+2761	en vowel EY/EH	end	date/debt	1	debt	date	我听到的是 debt。	我听到的是 date。
+2762	en vowel IY/IH	end	least/list	0	least	list	我听到的是 least。	我听到的是 list。
+2763	en vowel IY/IH	end	least/list	1	list	least	我听到的是 list。	我听到的是 least。
+2764	en vowel IY/IH	end	leaves/lives	0	leaves	lives	我听到的是 leaves。	我听到的是 lives。
+2765	en vowel IY/IH	end	leaves/lives	1	lives	leaves	我听到的是 lives。	我听到的是 leaves。
+2766	en vowel IY/IH	end	seat/sit	0	seat	sit	我听到的是 seat。	我听到的是 sit。
+2767	en vowel IY/IH	end	seat/sit	1	sit	seat	我听到的是 sit。	我听到的是 seat。
+2768	en vowel IY/IH	end	beat/bit	0	beat	bit	我听到的是 beat。	我听到的是 bit。
+2769	en vowel IY/IH	end	beat/bit	1	bit	beat	我听到的是 bit。	我听到的是 beat。
+2770	en vowel IY/IH	end	eats/its	0	eats	its	我听到的是 eats。	我听到的是 its。
+2771	en vowel IY/IH	end	eats/its	1	its	eats	我听到的是 its。	我听到的是 eats。
+2772	en vowel IY/IH	end	field/filled	0	field	filled	我听到的是 field。	我听到的是 filled。
+2773	en vowel IY/IH	end	field/filled	1	filled	field	我听到的是 filled。	我听到的是 field。
+2774	en vowel IY/IH	end	reach/rich	0	reach	rich	我听到的是 reach。	我听到的是 rich。
+2775	en vowel IY/IH	end	reach/rich	1	rich	reach	我听到的是 rich。	我听到的是 reach。
+2776	en vowel IY/IH	end	feet/fit	0	feet	fit	我听到的是 feet。	我听到的是 fit。
+2777	en vowel IY/IH	end	feet/fit	1	fit	feet	我听到的是 fit。	我听到的是 feet。
+2778	en vowel IY/IH	end	heat/hit	0	heat	hit	我听到的是 heat。	我听到的是 hit。
+2779	en vowel IY/IH	end	heat/hit	1	hit	heat	我听到的是 hit。	我听到的是 heat。
+2780	en vowel IY/IH	end	sheep/ship	0	sheep	ship	我听到的是 sheep。	我听到的是 ship。
+2781	en vowel IY/IH	end	sheep/ship	1	ship	sheep	我听到的是 ship。	我听到的是 sheep。
+2782	en vowel IY/IH	end	steal/still	0	steal	still	我听到的是 steal。	我听到的是 still。
+2783	en vowel IY/IH	end	steal/still	1	still	steal	我听到的是 still。	我听到的是 steal。
+2784	en vowel IY/IH	end	seek/sick	0	seek	sick	我听到的是 seek。	我听到的是 sick。
+2785	en vowel IY/IH	end	seek/sick	1	sick	seek	我听到的是 sick。	我听到的是 seek。
+2786	en first F/V	end	few/view	0	few	view	我听到的是 few。	我听到的是 view。
+2787	en first F/V	end	few/view	1	view	few	我听到的是 view。	我听到的是 few。
+2788	en first F/V	end	fan/van	0	fan	van	我听到的是 fan。	我听到的是 van。
+2789	en first F/V	end	fan/van	1	van	fan	我听到的是 van。	我听到的是 fan。
+2790	en first F/V	end	fast/vast	0	fast	vast	我听到的是 fast。	我听到的是 vast。
+2791	en first F/V	end	fast/vast	1	vast	fast	我听到的是 vast。	我听到的是 fast。
+2792	en first F/V	end	face/vase	0	face	vase	我听到的是 face。	我听到的是 vase。
+2793	en first F/V	end	face/vase	1	vase	face	我听到的是 vase。	我听到的是 face。
+2794	en last P/T	end	cup/cut	0	cup	cut	我听到的是 cup。	我听到的是 cut。
+2795	en last P/T	end	cup/cut	1	cut	cup	我听到的是 cut。	我听到的是 cup。
+2796	en last P/T	end	soup/suit	0	soup	suit	我听到的是 soup。	我听到的是 suit。
+2797	en last P/T	end	soup/suit	1	suit	soup	我听到的是 suit。	我听到的是 soup。
+2798	en last P/T	end	type/tight	0	type	tight	我听到的是 type。	我听到的是 tight。
+2799	en last P/T	end	type/tight	1	tight	type	我听到的是 tight。	我听到的是 type。
+2800	en last P/T	end	rope/wrote	0	rope	wrote	我听到的是 rope。	我听到的是 wrote。
+2801	en last P/T	end	rope/wrote	1	wrote	rope	我听到的是 wrote。	我听到的是 rope。
+2802	en last P/T	end	cap/cat	0	cap	cat	我听到的是 cap。	我听到的是 cat。
+2803	en last P/T	end	cap/cat	1	cat	cap	我听到的是 cat。	我听到的是 cap。
+2804	en last P/T	end	cop/caught	0	cop	caught	我听到的是 cop。	我听到的是 caught。
+2805	en last P/T	end	cop/caught	1	caught	cop	我听到的是 caught。	我听到的是 cop。
+2806	en last P/T	end	pop/pot	0	pop	pot	我听到的是 pop。	我听到的是 pot。
+2807	en last P/T	end	pop/pot	1	pot	pop	我听到的是 pot。	我听到的是 pop。
+2808	en last P/T	end	sheep/sheet	0	sheep	sheet	我听到的是 sheep。	我听到的是 sheet。
+2809	en last P/T	end	sheep/sheet	1	sheet	sheep	我听到的是 sheet。	我听到的是 sheep。
+2810	en last P/T	end	cheap/cheat	0	cheap	cheat	我听到的是 cheap。	我听到的是 cheat。
+2811	en last P/T	end	cheap/cheat	1	cheat	cheap	我听到的是 cheat。	我听到的是 cheap。
+2812	en last P/T	end	cope/coat	0	cope	coat	我听到的是 cope。	我听到的是 coat。
+2813	en last P/T	end	cope/coat	1	coat	cope	我听到的是 coat。	我听到的是 cope。
+2814	en first CH/SH	end	chair/share	0	chair	share	我听到的是 chair。	我听到的是 share。
+2815	en first CH/SH	end	chair/share	1	share	chair	我听到的是 share。	我听到的是 chair。
+2816	en first CH/SH	end	choose/shoes	0	choose	shoes	我听到的是 choose。	我听到的是 shoes。
+2817	en first CH/SH	end	choose/shoes	1	shoes	choose	我听到的是 shoes。	我听到的是 choose。
+2818	en first CH/SH	end	cheap/sheep	0	cheap	sheep	我听到的是 cheap。	我听到的是 sheep。
+2819	en first CH/SH	end	cheap/sheep	1	sheep	cheap	我听到的是 sheep。	我听到的是 cheap。
+2820	en first CH/SH	end	chose/shows	0	chose	shows	我听到的是 chose。	我听到的是 shows。
+2821	en first CH/SH	end	chose/shows	1	shows	chose	我听到的是 shows。	我听到的是 chose。
+2822	en first CH/SH	end	chips/ships	0	chips	ships	我听到的是 chips。	我听到的是 ships。
+2823	en first CH/SH	end	chips/ships	1	ships	chips	我听到的是 ships。	我听到的是 chips。
+2824	en first CH/SH	end	cheat/sheet	0	cheat	sheet	我听到的是 cheat。	我听到的是 sheet。
+2825	en first CH/SH	end	cheat/sheet	1	sheet	cheat	我听到的是 sheet。	我听到的是 cheat。
+2826	en last M/N	end	seem/seen	0	seem	seen	我听到的是 seem。	我听到的是 seen。
+2827	en last M/N	end	seem/seen	1	seen	seem	我听到的是 seen。	我听到的是 seem。
+2828	en last M/N	end	them/then	0	them	then	我听到的是 them。	我听到的是 then。
+2829	en last M/N	end	them/then	1	then	them	我听到的是 then。	我听到的是 them。
+2830	en last M/N	end	some/son	0	some	son	我听到的是 some。	我听到的是 son。
+2831	en last M/N	end	some/son	1	son	some	我听到的是 son。	我听到的是 some。
+2832	en last M/N	end	term/turn	0	term	turn	我听到的是 term。	我听到的是 turn。
+2833	en last M/N	end	term/turn	1	turn	term	我听到的是 turn。	我听到的是 term。
+2834	en last M/N	end	warm/worn	0	warm	worn	我听到的是 warm。	我听到的是 worn。
+2835	en last M/N	end	warm/worn	1	worn	warm	我听到的是 worn。	我听到的是 warm。
+2836	en last M/N	end	game/gain	0	game	gain	我听到的是 game。	我听到的是 gain。
+2837	en last M/N	end	game/gain	1	gain	game	我听到的是 gain。	我听到的是 game。
+2838	en last M/N	end	dumb/done	0	dumb	done	我听到的是 dumb。	我听到的是 done。
+2839	en last M/N	end	dumb/done	1	done	dumb	我听到的是 done。	我听到的是 dumb。
+2840	en last M/N	end	scream/screen	0	scream	screen	我听到的是 scream。	我听到的是 screen。
+2841	en last M/N	end	scream/screen	1	screen	scream	我听到的是 screen。	我听到的是 scream。
+2842	en last M/N	end	sum/sun	0	sum	sun	我听到的是 sum。	我听到的是 sun。
+2843	en last M/N	end	sum/sun	1	sun	sum	我听到的是 sun。	我听到的是 sum。
+2844	en first T/TH	end	true/through	0	true	through	我听到的是 true。	我听到的是 through。
+2845	en first T/TH	end	true/through	1	through	true	我听到的是 through。	我听到的是 true。
+2846	en first T/TH	end	tree/three	0	tree	three	我听到的是 tree。	我听到的是 three。
+2847	en first T/TH	end	tree/three	1	three	tree	我听到的是 three。	我听到的是 tree。
+2848	en first T/TH	end	taught/thought	0	taught	thought	我听到的是 taught。	我听到的是 thought。
+2849	en first T/TH	end	taught/thought	1	thought	taught	我听到的是 thought。	我听到的是 taught。
+2850	en first T/TH	end	tank/thank	0	tank	thank	我听到的是 tank。	我听到的是 thank。
+2851	en first T/TH	end	tank/thank	1	thank	tank	我听到的是 thank。	我听到的是 tank。
+2852	en first F/TH	end	free/three	0	free	three	我听到的是 free。	我听到的是 three。
+2853	en first F/TH	end	free/three	1	three	free	我听到的是 three。	我听到的是 free。
+2854	en first F/TH	end	fought/thought	0	fought	thought	我听到的是 fought。	我听到的是 thought。
+2855	en first F/TH	end	fought/thought	1	thought	fought	我听到的是 thought。	我听到的是 fought。
+2856	en last K/G	end	back/bag	0	back	bag	我听到的是 back。	我听到的是 bag。
+2857	en last K/G	end	back/bag	1	bag	back	我听到的是 bag。	我听到的是 back。
+2858	en last K/G	end	pick/pig	0	pick	pig	我听到的是 pick。	我听到的是 pig。
+2859	en last K/G	end	pick/pig	1	pig	pick	我听到的是 pig。	我听到的是 pick。
+2860	en vowel AO/OW	end	called/cold	0	called	cold	我听到的是 called。	我听到的是 cold。
+2861	en vowel AO/OW	end	called/cold	1	cold	called	我听到的是 cold。	我听到的是 called。
+2862	en vowel AO/OW	end	walk/woke	0	walk	woke	我听到的是 walk。	我听到的是 woke。
+2863	en vowel AO/OW	end	walk/woke	1	woke	walk	我听到的是 woke。	我听到的是 walk。
+2864	en vowel AO/OW	end	law/low	0	law	low	我听到的是 law。	我听到的是 low。
+2865	en vowel AO/OW	end	law/low	1	low	law	我听到的是 low。	我听到的是 law。
+2866	en vowel AO/OW	end	hall/hole	0	hall	hole	我听到的是 hall。	我听到的是 hole。
+2867	en vowel AO/OW	end	hall/hole	1	hole	hall	我听到的是 hole。	我听到的是 hall。
+2868	en vowel AO/OW	end	lawn/loan	0	lawn	loan	我听到的是 lawn。	我听到的是 loan。
+2869	en vowel AO/OW	end	lawn/loan	1	loan	lawn	我听到的是 loan。	我听到的是 lawn。
+2870	en vowel AO/OW	end	ball/bowl	0	ball	bowl	我听到的是 ball。	我听到的是 bowl。
+2871	en vowel AO/OW	end	ball/bowl	1	bowl	ball	我听到的是 bowl。	我听到的是 ball。
+2872	en last S/TH	end	worse/worth	0	worse	worth	我听到的是 worse。	我听到的是 worth。
+2873	en last S/TH	end	worse/worth	1	worth	worse	我听到的是 worth。	我听到的是 worse。
+2874	en last S/TH	end	pass/path	0	pass	path	我听到的是 pass。	我听到的是 path。
+2875	en last S/TH	end	pass/path	1	path	pass	我听到的是 path。	我听到的是 pass。
+2876	en last S/TH	end	face/faith	0	face	faith	我听到的是 face。	我听到的是 faith。
+2877	en last S/TH	end	face/faith	1	faith	face	我听到的是 faith。	我听到的是 face。
+2878	en last S/TH	end	use/youth	0	use	youth	我听到的是 use。	我听到的是 youth。
+2879	en last S/TH	end	use/youth	1	youth	use	我听到的是 youth。	我听到的是 use。
+2880	en last S/TH	end	mouse/mouth	0	mouse	mouth	我听到的是 mouse。	我听到的是 mouth。
+2881	en last S/TH	end	mouse/mouth	1	mouth	mouse	我听到的是 mouth。	我听到的是 mouse。
+2882	en last S/TH	end	force/forth	0	force	forth	我听到的是 force。	我听到的是 forth。
+2883	en last S/TH	end	force/forth	1	forth	force	我听到的是 forth。	我听到的是 force。
+2884	en last S/TH	end	mass/math	0	mass	math	我听到的是 mass。	我听到的是 math。
+2885	en last S/TH	end	mass/math	1	math	mass	我听到的是 math。	我听到的是 mass。
+2886	en last S/Z	end	ice/eyes	0	ice	eyes	我听到的是 ice。	我听到的是 eyes。
+2887	en last S/Z	end	ice/eyes	1	eyes	ice	我听到的是 eyes。	我听到的是 ice。
+2888	en last S/Z	end	once/ones	0	once	ones	我听到的是 once。	我听到的是 ones。
+2889	en last S/Z	end	once/ones	1	ones	once	我听到的是 ones。	我听到的是 once。
+2890	en last S/Z	end	place/plays	0	place	plays	我听到的是 place。	我听到的是 plays。
+2891	en last S/Z	end	place/plays	1	plays	place	我听到的是 plays。	我听到的是 place。
+2892	en last S/Z	end	race/raise	0	race	raise	我听到的是 race。	我听到的是 raise。
+2893	en last S/Z	end	race/raise	1	raise	race	我听到的是 raise。	我听到的是 race。
+2894	en last S/Z	end	rice/rise	0	rice	rise	我听到的是 rice。	我听到的是 rise。
+2895	en last S/Z	end	rice/rise	1	rise	rice	我听到的是 rise。	我听到的是 rice。
+2896	en last S/Z	end	loss/laws	0	loss	laws	我听到的是 loss。	我听到的是 laws。
+2897	en last S/Z	end	loss/laws	1	laws	loss	我听到的是 laws。	我听到的是 loss。
+2898	en last S/Z	end	price/prize	0	price	prize	我听到的是 price。	我听到的是 prize。
+2899	en last S/Z	end	price/prize	1	prize	price	我听到的是 prize。	我听到的是 price。
+2900	en last S/Z	end	loose/lose	0	loose	lose	我听到的是 loose。	我听到的是 lose。
+2901	en last S/Z	end	loose/lose	1	lose	loose	我听到的是 lose。	我听到的是 loose。
+2902	en last S/Z	end	false/falls	0	false	falls	我听到的是 false。	我听到的是 falls。
+2903	en last S/Z	end	false/falls	1	falls	false	我听到的是 falls。	我听到的是 false。
+2904	en last S/Z	end	pace/pays	0	pace	pays	我听到的是 pace。	我听到的是 pays。
+2905	en last S/Z	end	pace/pays	1	pays	pace	我听到的是 pays。	我听到的是 pace。
+2906	en vowel UW/UH	end	fool/full	0	fool	full	我听到的是 fool。	我听到的是 full。
+2907	en vowel UW/UH	end	fool/full	1	full	fool	我听到的是 full。	我听到的是 fool。
+2908	en vowel UW/UH	end	pool/pull	0	pool	pull	我听到的是 pool。	我听到的是 pull。
+2909	en vowel UW/UH	end	pool/pull	1	pull	pool	我听到的是 pull。	我听到的是 pool。

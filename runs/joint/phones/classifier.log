@@ -1,0 +1,28 @@
+epoch 6: loss 1.1625
+held-out phones: 1107/1528 (72.4%)
+S/Z forced choice: 45/47, 17/22
+T/D forced choice: 55/61, 14/21
+N/NG forced choice: 33/33, 4/9
+K/G forced choice: 32/32, 11/13
+in/ing forced choice: 10/12, 8/8
+epoch 12: loss 0.9685
+held-out phones: 1167/1528 (76.4%)
+S/Z forced choice: 45/47, 18/22
+T/D forced choice: 52/61, 16/21
+N/NG forced choice: 33/33, 8/9
+K/G forced choice: 32/32, 11/13
+in/ing forced choice: 10/12, 7/8
+epoch 18: loss 0.8695
+held-out phones: 1211/1528 (79.3%)
+S/Z forced choice: 44/47, 19/22
+T/D forced choice: 55/61, 15/21
+N/NG forced choice: 33/33, 9/9
+K/G forced choice: 32/32, 11/13
+in/ing forced choice: 11/12, 8/8
+epoch 24: loss 0.8321
+held-out phones: 1219/1528 (79.8%)
+S/Z forced choice: 44/47, 19/22
+T/D forced choice: 55/61, 16/21
+N/NG forced choice: 33/33, 9/9
+K/G forced choice: 32/32, 11/13
+in/ing forced choice: 9/12, 8/8

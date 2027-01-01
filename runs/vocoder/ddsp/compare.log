@@ -1,0 +1,5 @@
+Mandarin (20): mel L1 current=0.2563 DDSP=0.3203
+English (20): mel L1 current=0.2728 DDSP=0.3369
+mixed (20): mel L1 current=0.2535 DDSP=0.3172
+all (60): mel L1 current=0.2609 DDSP=0.3248
+6 blind comparisons: reference, A, B. 12 styles in runs/vocoder/ddsp

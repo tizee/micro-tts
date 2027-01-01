@@ -1,0 +1,34 @@
+13209 clips and parts, 21 too short, context=False, cuda
+0 2s held-out vocoder=0.2741 together=0.7097 mel=0.7164 pitch=0.3443 voice=0.2026 length=0.0539
+gradient on the text network: its own losses 0.279, the sound 0.493
+1000 119s held-out vocoder=0.2735 together=0.7046 mel=0.6769 pitch=0.3288 voice=0.1997 length=0.0550
+2000 240s held-out vocoder=0.2699 together=0.6968 mel=0.6987 pitch=0.3284 voice=0.2012 length=0.0541
+3000 362s held-out vocoder=0.2767 together=0.6985 mel=0.7016 pitch=0.3328 voice=0.2025 length=0.0539
+4000 484s held-out vocoder=0.2699 together=0.6976 mel=0.7017 pitch=0.3409 voice=0.2011 length=0.0552
+5000 605s held-out vocoder=0.2710 together=0.7051 mel=0.7047 pitch=0.3263 voice=0.2030 length=0.0541
+6000 727s held-out vocoder=0.2731 together=0.7023 mel=0.7075 pitch=0.3431 voice=0.2015 length=0.0546
+7000 849s held-out vocoder=0.2711 together=0.7105 mel=0.7096 pitch=0.3474 voice=0.1995 length=0.0547
+8000 970s held-out vocoder=0.2734 together=0.7120 mel=0.7127 pitch=0.3386 voice=0.2020 length=0.0538
+9000 1092s held-out vocoder=0.2706 together=0.7024 mel=0.7039 pitch=0.3317 voice=0.2045 length=0.0556
+10000 1218s held-out vocoder=0.2718 together=0.7054 mel=0.7057 pitch=0.3389 voice=0.2011 length=0.0549
+11000 1341s held-out vocoder=0.2718 together=0.7064 mel=0.7081 pitch=0.3405 voice=0.2015 length=0.0544
+12000 1462s held-out vocoder=0.2724 together=0.7068 mel=0.7089 pitch=0.3341 voice=0.1994 length=0.0543
+13000 1583s held-out vocoder=0.2732 together=0.7088 mel=0.7098 pitch=0.3299 voice=0.2003 length=0.0546
+14000 1704s held-out vocoder=0.2750 together=0.7079 mel=0.7095 pitch=0.3446 voice=0.2027 length=0.0554
+15000 1826s held-out vocoder=0.2727 together=0.7136 mel=0.7166 pitch=0.3348 voice=0.1998 length=0.0551
+16000 1947s held-out vocoder=0.2724 together=0.7134 mel=0.7140 pitch=0.3486 voice=0.1990 length=0.0545
+17000 2068s held-out vocoder=0.2724 together=0.7103 mel=0.7160 pitch=0.3441 voice=0.1969 length=0.0545
+18000 2192s held-out vocoder=0.2735 together=0.7087 mel=0.7166 pitch=0.3369 voice=0.2012 length=0.0555
+19000 2313s held-out vocoder=0.2737 together=0.7094 mel=0.7159 pitch=0.3354 voice=0.1997 length=0.0547
+20000 2436s held-out vocoder=0.2736 together=0.7092 mel=0.7125 pitch=0.3451 voice=0.1993 length=0.0542
+21000 2557s held-out vocoder=0.2733 together=0.7240 mel=0.7248 pitch=0.3415 voice=0.1991 length=0.0541
+22000 2678s held-out vocoder=0.2732 together=0.7151 mel=0.7198 pitch=0.3422 voice=0.2007 length=0.0544
+23000 2799s held-out vocoder=0.2727 together=0.7108 mel=0.7160 pitch=0.3424 voice=0.1994 length=0.0540
+24000 2921s held-out vocoder=0.2725 together=0.7018 mel=0.7072 pitch=0.3411 voice=0.2001 length=0.0539
+25000 3042s held-out vocoder=0.2723 together=0.7115 mel=0.7158 pitch=0.3422 voice=0.2005 length=0.0543
+26000 3164s held-out vocoder=0.2736 together=0.7096 mel=0.7141 pitch=0.3454 voice=0.2008 length=0.0545
+27000 3286s held-out vocoder=0.2722 together=0.7042 mel=0.7099 pitch=0.3407 voice=0.1994 length=0.0541
+28000 3409s held-out vocoder=0.2721 together=0.7119 mel=0.7153 pitch=0.3437 voice=0.2002 length=0.0541
+29000 3530s held-out vocoder=0.2720 together=0.7120 mel=0.7137 pitch=0.3460 voice=0.1996 length=0.0543
+29575 3601s held-out vocoder=0.2720 together=0.7101 mel=0.7119 pitch=0.3451 voice=0.2001 length=0.0543
+29575 steps, text.bin 414482 bytes, vocoder.bin 480797 bytes

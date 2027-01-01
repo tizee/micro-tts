@@ -3,7 +3,7 @@
 P='env PYTHONPATH=training:runs/bench/run .venv/bin/python runs/bench/run/minimal.py'
 $P pick              writes runs/seed/minimal.tsv: clip, contrast, place, pair, side, word, other word, text, text with the other word
 $P say NAME          a pair from joint.py, or now for the voice in use, says runs/seed/NAME-minimal
-minimal.sh NAME...   Whisper on the PC gives both texts of every clip a score, in runs/seed/NAME-minimal/score.tsv
+minimal.sh runs/seed/NAME-minimal...   Whisper on the PC gives both texts of every clip a score, in runs/seed/NAME-minimal/score.tsv
 $P report NAME...    only pairs that all of them have said, sorted by the last one. teacher shows what one can hope for
 
 Plain dictation cannot test this: a recognizer guesses the more common word. Here it only chooses between two texts.
@@ -20,8 +20,8 @@ import numpy as np
 
 LIST = Path('runs/seed/minimal.tsv')
 PAIRS = 12  # For every contrast.
-CARRIERS = {'zh': {'start': '{}这个词很常见。', 'middle': '他刚才说{}的时候很小声。'},
-            'en': {'start': '{} 这个词很常见。', 'middle': '他刚才说 {} 的时候很小声。'}}
+CARRIERS = {'zh': {'start': '{}这个词很常见。', 'middle': '他刚才说{}的时候很小声。', 'end': '我听到的是{}。'},
+            'en': {'start': '{} 这个词很常见。', 'middle': '他刚才说 {} 的时候很小声。', 'end': '我听到的是 {}。'}}
 # '' is a syllable without a first consonant. The names are those of lexicon.parts.
 FIRST = 'z zh|c ch|s sh|zh ch|z c|j q|b p|d t|g k|n l|l r|f h|zh j|ch q|sh x|h |g |n '.split('|')
 FINAL = 'in ing|en eng|an ang|ian iang|uan uang|uen ong|ai ei|ao ou|e uo|an ai|ie ve|i v'.split('|')
@@ -100,17 +100,19 @@ def english():
 
 
 def pick():
-    lines, n = [], 0
-    for language, groups in (('zh', mandarin()), ('en', english())):
-        for kind, name, pairs in groups:
-            print(language, kind, name.replace(' ', '/') + ('0' if name.endswith(' ') else ''), len(pairs), ' '.join('/'.join(p) for p in pairs))
+    lines, n, chosen = [], 0, [(language, *g) for language, groups in (('zh', mandarin()), ('en', english())) for g in groups]
+    for places in (('start', 'middle'), ('end',)):  # The end came later. The numbers of the older clips stay.
+        for language, kind, name, pairs in chosen:
             for a, b in pairs:
-                for place, carrier in CARRIERS[language].items():
+                for place in places:
+                    carrier = CARRIERS[language][place]
                     for side, (w, o) in enumerate(((a, b), (b, a))):
                         lines.append('\t'.join((f'{n:04d}', f'{language} {kind} {"/".join(x or "0" for x in name.split(" "))}', place,
                                                 f'{a}/{b}', str(side), w, o, carrier.format(w), carrier.format(o))))
                         n += 1
     LIST.write_text('\n'.join(lines) + '\n')
+    for language, kind, name, pairs in chosen:
+        print(language, kind, name.replace(' ', '/') + ('0' if name.endswith(' ') else ''), len(pairs), ' '.join('/'.join(p) for p in pairs))
     print(n, 'clips')
 
 

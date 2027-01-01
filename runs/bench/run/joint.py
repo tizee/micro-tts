@@ -4,6 +4,8 @@ python joint.py train --minutes 60 --name joint               same networks as n
 python joint.py train --minutes 60 --name context --context   the encoder also sees further, and a loss on pitch movement
 python joint.py train --minutes 60 --name hard --init runs/joint/joint --data runs/joint/hard.pt     go on, with more clips
 
+python joint.py train --minutes 60 --name phones --init runs/joint/start --data runs/joint/brief.pt --phones runs/joint/phones.pt
+
 Needs runs/vocoder/match/data.pt from match.py and runs/acoustic/round3/float.pt. Writes runs/joint/NAME/.
 """
 import argparse
@@ -56,9 +58,12 @@ def load(context, path):
     return net
 
 
-def train(minutes, name, context, init, source):
+def train(minutes, name, context, init, source, phone_path=None):
     device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
     torch.manual_seed(42)
+    if phone_path is not None:
+        import phones
+        classifier = phones.frozen(phone_path, device)
     out = Path('runs/joint') / name
     out.mkdir(parents=True, exist_ok=True)
     data = torch.load(source, weights_only=True)
@@ -143,6 +148,8 @@ def train(minutes, name, context, init, source):
                 b = acoustic.collate(checks[k:k + 20], device)
                 mel, parts = acoustic.losses(text, b)
                 heard = np.mean([mel_loss(voice(x), y).item() for x, y in (predicted(mel, b, checks[k:k + 20]) for _ in range(4))])
+                if phone_path is not None:
+                    parts['phones'] = phones.loss(classifier, mel, b)
                 rows.append([heard, *(float(v) for v in parts.values())])
             real = np.mean([mel_loss(voice(x), y).item() for x, y in
                             (crop(torch.arange(0, len(c['f0']) - CROP + 1, CROP) + c['at']) for c in checks)])
@@ -152,7 +159,7 @@ def train(minutes, name, context, init, source):
         if not np.isfinite(error).all():
             raise ValueError('Training diverged')
         print(f'{step} {perf_counter()-start:.0f}s held-out ' + ' '.join(
-            f'{n}={e:.4f}' for n, e in zip(('vocoder', 'together', 'mel', 'pitch', 'voice', 'length'), error)), flush=True)
+            f'{n}={e:.4f}' for n, e in zip(('vocoder', 'together', 'mel', 'pitch', 'voice', 'length', 'phones'), error)), flush=True)
 
     def save():
         for net, file in ((text, 'text'), (voice, 'vocoder')):
@@ -194,12 +201,18 @@ def train(minutes, name, context, init, source):
         if step >= WARM:
             plain = plain + mel_g(0.1, 0.4)
         heard = 15 * mel_loss(fake, real) + sound_g(1, 2)
+        objectives = {'its own losses': plain, 'the sound': heard}
+        if phone_path is not None:
+            objectives['phones'] = 0.08 * phones.loss(classifier, mel, b)
         if step == 0:
-            sizes = [torch.cat([g.flatten() for g in torch.autograd.grad(loss, list(text.decoder.parameters()), retain_graph=True)]).norm().item()
-                     for loss in (plain, heard)]
-            print(f'gradient on the text network: its own losses {sizes[0]:.3f}, the sound {sizes[1]:.3f}', flush=True)
+            sizes = []
+            for label, loss in objectives.items():
+                gradients = torch.autograd.grad(loss, list(text.decoder.parameters()), retain_graph=True)
+                norm = torch.cat([g.flatten() for g in gradients]).norm().item()
+                sizes.append(f'{label} {norm:.3f}')
+            print('gradient on the text network: ' + ', '.join(sizes), flush=True)
         g_opt.zero_grad()
-        (plain + heard).backward()
+        sum(objectives.values()).backward()
         nn.utils.clip_grad_norm_(text.parameters(), 1)
         nn.utils.clip_grad_norm_(voice.parameters(), 10)
         g_opt.step()
@@ -220,5 +233,6 @@ if __name__ == '__main__':
     command.add_argument('--context', action='store_true')
     command.add_argument('--init', type=Path, help='folder with text.pt and vocoder.pt')
     command.add_argument('--data', type=Path, default='runs/vocoder/match/data.pt')
+    command.add_argument('--phones', type=Path, help='frozen frame classifier from phones.py')
     args = parser.parse_args()
-    train(args.minutes, args.name, args.context, args.init, args.data)
+    train(args.minutes, args.name, args.context, args.init, args.data, args.phones)
