@@ -170,3 +170,30 @@ pub extern "C" fn note() -> *const u8 {
 pub extern "C" fn note_size() -> usize {
     with(|s| s.note.len())
 }
+
+/// Score records followed by the UTF-8 lyrics in `room`. Does not consume the speech stream.
+#[unsafe(no_mangle)]
+pub extern "C" fn sing(count: usize, vibrato: f32) -> i32 {
+    with(|s| {
+        let render = || {
+            if count > 64 || s.input.len() < count * 3 {
+                return Err(Error::Score("invalid score length"));
+            }
+            let (score, text) = s.input.split_at(count * 3);
+            let notes: Vec<_> =
+                score.as_chunks::<3>().0.iter().map(|b| tomorin::Note { midi: b[0], end: u16::from_le_bytes([b[1], b[2]]) as usize }).collect();
+            let lyrics = std::str::from_utf8(text).map_err(|_| Error::Score("invalid lyrics"))?;
+            s.voice.as_ref().ok_or(Error::Corrupt("not loaded"))?.sing(lyrics, &notes, vibrato)
+        };
+        match render() {
+            Ok(sound) => {
+                s.sound = sound;
+                s.sound.len() as i32
+            }
+            Err(error) => {
+                s.note = error.to_string();
+                -1
+            }
+        }
+    })
+}

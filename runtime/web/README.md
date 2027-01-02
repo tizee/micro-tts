@@ -1,14 +1,34 @@
 # tomorin for the web
 
-Mandarin and English speech in the browser, with one DDSP voice and 12 presets. No inference server or runtime dependencies. The WASM includes the weights (662,858 bytes gzipped).
+Mandarin and English speech in the browser, with one DDSP voice and 12 presets. No inference server or runtime dependencies. The WASM includes the weights.
 This file is all that a person or a coding agent needs to add the voice to an app.
+
+## Singing
+
+After loading, start a complete phrase in a click handler:
+
+```js
+const song = { lyrics: '微风吹过山谷', notes: '1 3 5 4 2 1-', key: 'C4', bpm: 96 }
+const playback = voice.sing(song)
+await playback.done // Rejects on invalid input. playback.stop() ends playback early.
+```
+
+Like speech, this stops previous playback. No streaming writes. For raw 24 kHz mono samples use
+`engine.sing(song)` after `open(bytes)`; it returns a Float32Array and leaves pending speech alone.
+
+- Use one note per Mandarin syllable or English vowel. Punctuation adds no beats. Lyrics: up to 512 UTF-8 bytes and 384 phones.
+- Space-separated major scale degrees 1–7, one beat each. Each trailing hyphen adds one beat. Key: A–G plus octave 2–5 (default C4).
+- Alternatively use absolute pitches: `notes: [{ midi: 60, beats: 0.5 }, { midi: 64, beats: 1 }]`. Fractional beats are allowed; key is ignored.
+- MIDI 40–79, 1–64 notes, at least 100 ms each, up to 30 seconds total on a 10 ms clock. Default bpm: 96.
+- Optional `preset` affects timbre and layering only. `vibrato` is delayed depth in semitones (0–1.5, default 0.25).
+- Experimental: no rests or multiple notes per syllable. Try short phrases before long holds.
 
 ## Install
 
-Copy `tomorin-0.5.1.tgz` into your project, so that the install also works on other machines:
+Copy `tomorin-0.6.0.tgz` into your project, so that the install also works on other machines:
 
 ```sh
-npm install ./vendor/tomorin-0.5.1.tgz
+npm install ./vendor/tomorin-0.6.0.tgz
 ```
 
 Do not link the source folder: the Vite development server refuses files outside the project (HTTP 403).

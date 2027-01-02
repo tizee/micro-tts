@@ -122,17 +122,26 @@ impl SourceFilter {
     /// Render a whole piece. Pitch edits affect the source, not the envelope network.
     #[inline(never)]
     pub fn run(&self, frames: &Frames, style: Style) -> Vec<f32> {
+        self.render(frames, style, None)
+    }
+
+    #[inline(never)]
+    pub(crate) fn render(&self, frames: &Frames, style: Style, melody: Option<&[f32]>) -> Vec<f32> {
         if !style.valid() || frames.hz.len() < 2 || frames.hz.len() != frames.mel.len() {
             return Vec::new();
         }
         let mut pitch = fill(&frames.hz);
         let bands = self.envelopes(frames, &pitch);
-        let mut voiced = frames.hz.iter().copied().filter(|v| *v > 0.);
-        let count = voiced.clone().count();
-        let center = if count == 0 { ln(300.) } else { voiced.by_ref().map(ln).sum::<f32>() / count as f32 };
-        for (i, hz) in pitch.iter_mut().enumerate() {
-            let shift = style.pitch + style.shake * sin_cos(TAU * 5.4 * i as f32 / 100.).0;
-            *hz = exp(center + (ln(*hz) - center) * style.range + shift * (LN_2 / 12.)).clamp(65., 850.);
+        if let Some(melody) = melody {
+            pitch.copy_from_slice(melody);
+        } else {
+            let mut voiced = frames.hz.iter().copied().filter(|v| *v > 0.);
+            let count = voiced.clone().count();
+            let center = if count == 0 { ln(300.) } else { voiced.by_ref().map(ln).sum::<f32>() / count as f32 };
+            for (i, hz) in pitch.iter_mut().enumerate() {
+                let shift = style.pitch + style.shake * sin_cos(TAU * 5.4 * i as f32 / 100.).0;
+                *hz = exp(center + (ln(*hz) - center) * style.range + shift * (LN_2 / 12.)).clamp(65., 850.);
+            }
         }
         let n = (pitch.len() - 1) * HOP;
         let mut mix = vec![0.; n + (style.voices as usize - 1) * DELAY];

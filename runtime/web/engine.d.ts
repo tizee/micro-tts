@@ -28,7 +28,20 @@ export interface SpeakOptions {
 /** Unpack the voice from the bytes of tomorin.wasm. It blocks while it speaks, so use it in a worker. */
 export function open(bytes: BufferSource): Promise<Engine>
 
+export interface Song {
+  lyrics: string
+  /** Space-separated major scale degrees with optional holds, or absolute MIDI notes. */
+  notes: string | readonly { midi: number; beats: number }[]
+  bpm?: number
+  /** Tonic for numbered notation only. Default C4. */
+  key?: string
+  preset?: Preset
+  /** Delayed vibrato depth in semitones, 0 to 1.5. Default 0.25. */
+  vibrato?: number
+}
+
 export interface Engine {
+  sing(song: Song): Float32Array<ArrayBuffer>
   /** Forget all text, for a new reading. */
   clear(): void
   /** Add text of any size, such as one token. */

@@ -1,19 +1,39 @@
 {
   "name": "tomorin",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
-  "description": "Offline Mandarin and English speech in the browser, with 12 DDSP presets",
+  "description": "Offline Mandarin and English speech and score-driven singing in the browser",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "exports": {
-    ".": { "types": "./tomorin.d.ts", "default": "./tomorin.js" },
+    ".": {
+      "types": "./tomorin.d.ts",
+      "default": "./tomorin.js"
+    },
     "./tomorin.wasm": "./tomorin.wasm",
-    "./engine": { "types": "./engine.d.ts", "default": "./engine.js" }
+    "./engine": {
+      "types": "./engine.d.ts",
+      "default": "./engine.js"
+    }
   },
-  "files": ["tomorin.js", "tomorin.d.ts", "worker.js", "engine.js", "engine.d.ts", "tomorin.wasm", "NOTICE"],
+  "files": [
+    "tomorin.js",
+    "tomorin.d.ts",
+    "worker.js",
+    "engine.js",
+    "engine.d.ts",
+    "tomorin.wasm",
+    "NOTICE"
+  ],
   "scripts": {
     "build": "./build.sh",
-    "test": "node --test test.mjs"
+    "test": "node --test test.mjs",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit --strict --module nodenext --target es2022 api.test.ts"
   },
-  "devDependencies": { "binaryen": "134.0.0" }
+  "devDependencies": {
+    "binaryen": "134.0.0",
+    "oxlint": "1.99.0",
+    "typescript": "7.1.2"
+  }
 }

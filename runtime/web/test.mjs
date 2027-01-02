@@ -94,3 +94,44 @@ test('smoothSwitch only changes adjacent languages and preserves stream marks', 
   assert.deepEqual(render(text), [after])
   assert.throws(() => voice.next({ smoothSwitch: 'false' }), TypeError)
 })
+
+test('singing follows the cumulative clock and does not consume pending speech', () => {
+  const song = { lyrics: '微风吹过山谷', notes: '1 3 5 4 2 1-', bpm: 97 }
+  const baseline = render('你好。', {})
+  voice.clear()
+  voice.write('你好。')
+  const samples = voice.sing(song)
+  assert.equal(samples.length, Math.round(7 * 6000 / 97) * 240)
+  assert.ok(samples.every(x => Number.isFinite(x) && Math.abs(x) <= 1))
+  assert.ok(samples.some(x => Math.abs(x) > 0.1))
+  const notes = [60, 64, 67, 65, 62, 60].map((midi, i) => ({ midi, beats: i === 5 ? 2 : 1 }))
+  assert.deepEqual(voice.sing({ ...song, notes }), samples)
+  assert.equal(voice.sing({ lyrics: '你好 hello', notes: '1 2 3 4', preset: 'chorus', bpm: 120 }).length, 48000)
+  voice.end()
+  assert.deepEqual(voice.next(), baseline[0])
+})
+
+test('long vowel holds the requested pitch in the second second', () => {
+  for (const [key, hz] of [['A3', 220], ['C4', 261.63], ['E4', 329.63]]) {
+    const sound = voice.sing({ lyrics: '啊', notes: '1-', key, bpm: 60, vibrato: 0 })
+    const power = frequency => {
+      let re = 0, im = 0
+      for (let i = 24000; i < 45600; i++) {
+        const angle = 2 * Math.PI * frequency * i / 24000
+        re += sound[i] * Math.cos(angle)
+        im += sound[i] * Math.sin(angle)
+      }
+      return re * re + im * im
+    }
+    assert.ok(power(hz) > 10 * Math.max(power(hz - 5), power(hz + 5)), key)
+  }
+})
+
+test('invalid scores fail without poisoning the next song', () => {
+  const song = { lyrics: '风', notes: '1' }
+  for (const bad of [{ notes: '1 2' }, { notes: '0' }, { bpm: Infinity }, { bpm: 800 }, { bpm: 1 },
+    { key: 'Cb' }, { vibrato: NaN }, { notes: [{ midi: 300, beats: 1 }] }, { lyrics: '' }, { notes: Array(65) }]) {
+    assert.throws(() => voice.sing({ ...song, ...bad }))
+  }
+  assert.equal(voice.sing({ ...song, bpm: 120 }).length, 12000)
+})

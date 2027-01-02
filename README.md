@@ -23,6 +23,11 @@ The presets share one model. Neither renderer needs runtime dependencies.
 
 Raw data: [results.csv](runs/bench/results.csv). [AGENTS.md](AGENTS.md#measure-again) lists the commands.
 
+### Web 0.6.0 · Singing (experimental)
+
+In a click handler, call `await voice.sing({ lyrics: '微风吹过山谷', notes: '1 3 5 4 2 1-', bpm: 96 }).done`.
+One note per Mandarin syllable or English vowel. The [score API](runtime/web/README.md#singing) uses the [existing DDSP weights](runtime/SINGING.md). The speech scores below are from earlier releases.
+
 ### Web 0.5.1 · Bilingual timing
 
 DDSP now enables `smoothSwitch` by default. For the previous timing, use `voice.speak('请用 Slack 打开文件。', { smoothSwitch: false })`. At normal speed, it extends
@@ -113,8 +118,8 @@ not network or playback latency.
 | **Classic voice** | **994,543** |
 | `runs/vocoder/ddsp/filter.bin` instead of `vocoder.bin` (web) | 62,034 |
 | **DDSP voice** | **575,514** |
-| `tomorin.wasm`: the voice and all code | 794,154 |
-| `tomorin.wasm`, gzip | 662,858 |
+| `tomorin.wasm`: the voice and all code | 799,076 |
+| `tomorin.wasm`, gzip | 667,018 |
 | Native program with the voice in it | 1,591,952 |
 
 ## Quick start
@@ -141,10 +146,10 @@ cd runtime/web
 npm ci && npm run build && npm test && npm pack
 ```
 
-Copy `tomorin-0.5.1.tgz` into the frontend project’s `vendor/` folder, then run:
+Copy `tomorin-0.6.0.tgz` into the frontend project’s `vendor/` folder, then run:
 
 ```sh
-npm install ./vendor/tomorin-0.5.1.tgz
+npm install ./vendor/tomorin-0.6.0.tgz
 ```
 
 Load once on the client. Connect a button such as `<button id="say">Play</button>`:

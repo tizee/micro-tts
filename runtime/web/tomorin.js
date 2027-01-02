@@ -34,16 +34,26 @@ export class Voice {
 
   /** Start to speak, and stop what is still playing. Without `text`, use `write` and `end`. */
   speak(text, options = {}) {
+    const speech = this.#start({ options })
+    if (text !== undefined) {
+      speech.write(text)
+      speech.end()
+    }
+    return speech
+  }
+
+  sing(song) {
+    if (!song || typeof song !== 'object') throw new TypeError('Expected a song')
+    return this.#start({ song })
+  }
+
+  #start(request) {
     this.stop()
     this.#context ??= new AudioContext({ sampleRate: 24000 })
     this.#context.resume()
     const id = ++this.#count
     const post = (type, more) => this.#worker.postMessage({ type, id, ...more })
-    this.#speech = new Speech(id, this.#context, post, options)
-    if (text !== undefined) {
-      this.#speech.write(text)
-      this.#speech.end()
-    }
+    this.#speech = new Speech(id, this.#context, post, request)
     return this.#speech
   }
 
@@ -78,13 +88,13 @@ class Speech {
   #over = false
   #settle
 
-  constructor(id, context, post, options) {
+  constructor(id, context, post, request) {
     this.#id = id
     this.#context = context
     this.#post = post
     /** Settles when everything was heard, or after `stop`. */
     this.done = new Promise((resolve, reject) => (this.#settle = { resolve, reject }))
-    post('speak', { options })
+    post('speak', request)
     this.#ask()
   }
 

@@ -21,6 +21,11 @@
 
 原始数据在 [results.csv](runs/bench/results.csv)。重测命令在 [AGENTS.md](AGENTS.md#measure-again)。
 
+### 网页版 0.6.0 · 唱歌（实验）
+
+在点击事件中调用 `await voice.sing({ lyrics: '微风吹过山谷', notes: '1 3 5 4 2 1-', bpm: 96 }).done`。
+每个中文音节或英文元音对应一个音符。[乐谱接口](runtime/web/README.md#singing)复用[现有 DDSP 权重](runtime/SINGING.md)。下面的朗读成绩来自旧版。
+
 ### 网页版 0.5.1 · 中英衔接
 
 DDSP 默认开启中英衔接。用 `voice.speak('请用 Slack 打开文件。', { smoothSwitch: false })` 恢复原节奏。正常语速下，
@@ -105,8 +110,8 @@ Apple M5 单核，经典版原生合成约为实时的 500 倍。Web 0.4.1 在 N
 | **经典版声音合计** | **994,543** |
 | 网页版用 `runs/vocoder/ddsp/filter.bin` 替代 `vocoder.bin` | 62,034 |
 | **DDSP 声音合计** | **575,514** |
-| `tomorin.wasm`：声音和全部代码 | 794,154 |
-| `tomorin.wasm`，gzip 压缩后 | 662,858 |
+| `tomorin.wasm`：声音和全部代码 | 799,076 |
+| `tomorin.wasm`，gzip 压缩后 | 667,018 |
 | 本机程序，包含声音 | 1,591,952 |
 
 ## 快速开始
@@ -133,10 +138,10 @@ cd runtime/web
 npm ci && npm run build && npm test && npm pack
 ```
 
-把 `tomorin-0.5.1.tgz` 复制到前端项目的 `vendor/` 目录，在前端项目中执行：
+把 `tomorin-0.6.0.tgz` 复制到前端项目的 `vendor/` 目录，在前端项目中执行：
 
 ```sh
-npm install ./vendor/tomorin-0.5.1.tgz
+npm install ./vendor/tomorin-0.6.0.tgz
 ```
 
 在浏览器中只加载一次，绑定按钮，例如 `<button id="say">试听</button>`：

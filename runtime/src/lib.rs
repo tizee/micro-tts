@@ -17,11 +17,12 @@
 #![forbid(unsafe_code)]
 
 mod lexicon;
+mod singing;
 mod stream;
 mod text;
 
 pub use stream::Reader;
-pub use tomorin_engine::{Frames, Phone, RATE, SYMBOLS, Style};
+pub use tomorin_engine::{Frames, Note, Phone, RATE, SYMBOLS, Style};
 
 use lexicon::Lexicon;
 use std::fmt;
@@ -41,6 +42,8 @@ pub enum Error {
     Empty,
     /// The speed is not between 0.5 and 2.
     Speed,
+    /// Invalid lyrics or score.
+    Score(&'static str),
     /// Invalid DDSP controls, or an attempt to style a classic voice.
     Style,
 }
@@ -53,6 +56,7 @@ impl fmt::Display for Error {
             Self::Time(text) => write!(f, "not a time: {text}"),
             Self::Empty => write!(f, "nothing to say"),
             Self::Style => write!(f, "invalid or unsupported DDSP style"),
+            Self::Score(reason) => f.write_str(reason),
             Self::Speed => write!(f, "speed must be between 0.5 and 2"),
         }
     }

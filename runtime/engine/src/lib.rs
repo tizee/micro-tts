@@ -5,6 +5,7 @@
 
 mod acoustic;
 mod ddsp;
+mod singing;
 mod fft;
 mod lzma;
 mod math;
@@ -16,6 +17,7 @@ mod vocoder;
 
 pub use acoustic::{Acoustic, Frames};
 pub use ddsp::{SourceFilter, Style};
+pub use singing::Note;
 pub use pack::read;
 pub use phone::{Phone, SYMBOLS};
 pub use speller::Speller;

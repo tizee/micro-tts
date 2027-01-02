@@ -4,7 +4,7 @@ import { open, RATE } from './engine.js'
 
 let voice
 let id // The current speech.
-let options, ended, asked
+let options, song, ended, asked
 
 async function load() {
   const response = await fetch(new URL('./tomorin.wasm', import.meta.url))
@@ -15,7 +15,8 @@ async function load() {
 
 function answer() {
   if (!asked) return
-  const piece = voice.next(options)
+  const piece = song ? { sound: voice.sing(song) } : voice.next(options)
+  song = undefined
   if (!piece && !ended) return // More text will come.
   asked = false
   if (!piece) return postMessage({ id, finished: true })
@@ -25,8 +26,9 @@ function answer() {
 const actions = {
   speak(message) {
     voice.clear()
-    ;({ id, options } = message)
-    ended = asked = false
+    ;({ id, options, song } = message)
+    asked = false
+    ended = !!song
   },
   write({ text }) {
     voice.write(text)
@@ -39,6 +41,7 @@ const actions = {
     asked = true
   },
   stop() {
+    song = undefined
     voice.clear()
     asked = false
   },
@@ -59,6 +62,8 @@ onmessage = async ({ data }) => {
     actions[data.type](data)
     answer()
   } catch (error) {
+    asked = false
+    song = undefined
     postMessage({ id, error: String(error) }) // The page does not see errors in here by itself.
   }
 }

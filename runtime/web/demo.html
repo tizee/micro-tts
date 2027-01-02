@@ -18,6 +18,12 @@
   <button id="whole">整段读</button>
   <button id="stop">停止</button>
 </p>
+<fieldset>
+  <legend>唱一句（每个音节一个音，短横线延长一拍）</legend>
+  <label>歌词 <input id="lyrics" value="微风吹过山谷"></label>
+  <label>简谱 <input id="notes" value="1 3 5 4 2 1-"></label>
+  <button id="sing">唱歌</button>
+</fieldset>
 <p id="state" role="status">正在加载声音</p>
 <script type="module">
   import { Voice, presets } from './tomorin.js'
@@ -35,7 +41,7 @@
     button.onclick = () => (text.value = lines.join('\n'))
     document.getElementById('examples').append(button, ' ')
   }
-  const show = (promise) => promise.then(() => (state.textContent = '读完了'), (error) => (state.textContent = String(error)))
+  const show = (promise) => promise.then(() => (state.textContent = '播放结束'), (error) => (state.textContent = String(error)))
   const voice = await Voice.load()
   state.textContent = '可以开始'
   live.onclick = async () => {
@@ -51,6 +57,12 @@
   whole.onclick = () => {
     state.textContent = '正在读'
     show(voice.speak(text.value, options()).done)
+  }
+  document.getElementById('sing').onclick = () => {
+    state.textContent = '正在唱'
+    const lyrics = document.getElementById('lyrics').value
+    const notes = document.getElementById('notes').value
+    show(voice.sing({ lyrics, notes, preset: preset.value }).done)
   }
   stop.onclick = () => voice.stop()
 </script>

@@ -1,5 +1,5 @@
-import type { SpeakOptions } from './engine.js'
-export { presets, type Preset, type SpeakOptions } from './engine.js'
+import type { Song, SpeakOptions } from './engine.js'
+export { presets, type Preset, type Song, type SpeakOptions } from './engine.js'
 
 export class Voice {
   private constructor()
@@ -7,6 +7,8 @@ export class Voice {
   static load(): Promise<Voice>
   /** Start to speak, and stop what is still playing. Without `text`, use `write` and `end`. `speed` is 0.5 to 2. */
   speak(text?: string, options?: SpeakOptions): Speech
+  /** Play a complete score, stopping any previous playback. */
+  sing(song: Song): Pick<Speech, 'stop' | 'done'>
   stop(): void
   pause(): Promise<void> | undefined
   resume(): Promise<void> | undefined
