@@ -11,7 +11,7 @@ use std::f32::consts::{LN_2, PI, TAU};
 
 const FFT: usize = 1024;
 const WIDTH: usize = 64;
-const BANDS: usize = 64 + 24;
+pub(crate) const BANDS: usize = 64 + 24;
 const DELAY: usize = RATE * 18 / 1000;
 const LANES: usize = 4;
 type Lane = [f32; LANES];
@@ -103,7 +103,7 @@ impl SourceFilter {
         Ok(net)
     }
 
-    fn envelopes(&self, frames: &Frames, pitch: &[f32]) -> Vec<[f32; BANDS]> {
+    pub(crate) fn envelopes(&self, frames: &Frames, pitch: &[f32]) -> Vec<[f32; BANDS]> {
         let mut input = vec![[0.; MELS + 2]; pitch.len()];
         for (i, row) in input.iter_mut().enumerate() {
             row.iter_mut().zip(frames.mel[i]).for_each(|(v, m)| *v = (m + 5.) / 3.);
@@ -122,35 +122,31 @@ impl SourceFilter {
     /// Render a whole piece. Pitch edits affect the source, not the envelope network.
     #[inline(never)]
     pub fn run(&self, frames: &Frames, style: Style) -> Vec<f32> {
-        self.render(frames, style, None)
-    }
-
-    #[inline(never)]
-    pub(crate) fn render(&self, frames: &Frames, style: Style, melody: Option<&[f32]>) -> Vec<f32> {
         if !style.valid() || frames.hz.len() < 2 || frames.hz.len() != frames.mel.len() {
             return Vec::new();
         }
         let mut pitch = fill(&frames.hz);
         let bands = self.envelopes(frames, &pitch);
-        if let Some(melody) = melody {
-            pitch.copy_from_slice(melody);
-        } else {
-            let mut voiced = frames.hz.iter().copied().filter(|v| *v > 0.);
-            let count = voiced.clone().count();
-            let center = if count == 0 { ln(300.) } else { voiced.by_ref().map(ln).sum::<f32>() / count as f32 };
-            for (i, hz) in pitch.iter_mut().enumerate() {
-                let shift = style.pitch + style.shake * sin_cos(TAU * 5.4 * i as f32 / 100.).0;
-                *hz = exp(center + (ln(*hz) - center) * style.range + shift * (LN_2 / 12.)).clamp(65., 850.);
-            }
+        let mut voiced = frames.hz.iter().copied().filter(|v| *v > 0.);
+        let count = voiced.clone().count();
+        let center = if count == 0 { ln(300.) } else { voiced.by_ref().map(ln).sum::<f32>() / count as f32 };
+        for (i, hz) in pitch.iter_mut().enumerate() {
+            let shift = style.pitch + style.shake * sin_cos(TAU * 5.4 * i as f32 / 100.).0;
+            *hz = exp(center + (ln(*hz) - center) * style.range + shift * (LN_2 / 12.)).clamp(65., 850.);
         }
+        self.render(&bands, &pitch, style, &[])
+    }
+
+    #[inline(never)]
+    pub(crate) fn render(&self, bands: &[[f32; BANDS]], pitch: &[f32], style: Style, notes: &[crate::Note]) -> Vec<f32> {
         let n = (pitch.len() - 1) * HOP;
         let mut mix = vec![0.; n + (style.voices as usize - 1) * DELAY];
         let mut noise = gaussian(42);
         for v in 0..style.voices as usize {
             let spread = v as f32 - (style.voices - 1) as f32 * 0.5;
             let tract = style.tract * (1. + spread * 0.018);
-            let pulse = excitation(&pitch, exp(spread * LN_2 / 30.));
-            let hiss: Vec<_> = (0..n).map(|_| noise()).collect();
+            let mut hiss: Vec<_> = (0..n).map(|_| noise()).collect();
+            let pulse = excitation(pitch, exp(spread * LN_2 / 30.), if notes.is_empty() { &mut [] } else { &mut hiss });
             let out = &mut mix[v * DELAY..][..n];
             let bank = [interpolation(64, tract), interpolation(24, tract)];
             let mut response = vec![ZERO; FFT];
@@ -194,6 +190,10 @@ impl SourceFilter {
                     }
                 }
             }
+        }
+        if !notes.is_empty() {
+            mix.truncate(n);
+            crate::singing::balance(&mut mix, notes);
         }
         let peak = mix.iter().map(|v| v.abs()).fold(0., f32::max);
         if peak > 0. {
@@ -283,7 +283,7 @@ fn interpolation(size: usize, tract: f32) -> Vec<(usize, f32)> {
         .collect()
 }
 
-fn excitation(pitch: &[f32], shift: f32) -> Vec<f32> {
+fn excitation(pitch: &[f32], shift: f32, breath: &mut [f32]) -> Vec<f32> {
     let mut phase = 0_f64;
     let mut pulse = Vec::with_capacity((pitch.len() - 1) * HOP);
     for pair in pitch.windows(2) {
@@ -291,6 +291,11 @@ fn excitation(pitch: &[f32], shift: f32) -> Vec<f32> {
             let hz = pair[0] + (pair[1] - pair[0]) * ((i as f32 + 0.5) / HOP as f32);
             let turns = hz * shift / RATE as f32;
             phase = (phase + f64::from(turns)).fract();
+            // Couple air to the glottal cycle at constant expected noise power.
+            if let Some(sample) = breath.get_mut(pulse.len()) {
+                let depth = 0.45;
+                *sample *= (1. + depth * sin_cos(TAU * phase as f32).0) / (1. + 0.5 * depth * depth).sqrt();
+            }
             let limit = 0.47 / turns;
             let count = limit.floor();
             let angle = PI * (phase as f32 - 0.5);

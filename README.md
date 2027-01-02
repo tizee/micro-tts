@@ -23,7 +23,7 @@ The presets share one model. Neither renderer needs runtime dependencies.
 
 Raw data: [results.csv](runs/bench/results.csv). [AGENTS.md](AGENTS.md#measure-again) lists the commands.
 
-### Web 0.6.0 · Singing (experimental)
+### Web 0.6.1 · Singing (experimental)
 
 In a click handler, call `await voice.sing({ lyrics: '微风吹过山谷', notes: '1 3 5 4 2 1-', bpm: 96 }).done`.
 One note per Mandarin syllable or English vowel. The [score API](runtime/web/README.md#singing) uses the [existing DDSP weights](runtime/SINGING.md). The speech scores below are from earlier releases.
@@ -118,8 +118,8 @@ not network or playback latency.
 | **Classic voice** | **994,543** |
 | `runs/vocoder/ddsp/filter.bin` instead of `vocoder.bin` (web) | 62,034 |
 | **DDSP voice** | **575,514** |
-| `tomorin.wasm`: the voice and all code | 799,076 |
-| `tomorin.wasm`, gzip | 667,018 |
+| `tomorin.wasm`: the voice and all code | 803,426 |
+| `tomorin.wasm`, gzip | 668,825 |
 | Native program with the voice in it | 1,591,952 |
 
 ## Quick start
@@ -146,10 +146,10 @@ cd runtime/web
 npm ci && npm run build && npm test && npm pack
 ```
 
-Copy `tomorin-0.6.0.tgz` into the frontend project’s `vendor/` folder, then run:
+Copy `tomorin-0.6.1.tgz` into the frontend project’s `vendor/` folder, then run:
 
 ```sh
-npm install ./vendor/tomorin-0.6.0.tgz
+npm install ./vendor/tomorin-0.6.1.tgz
 ```
 
 Load once on the client. Connect a button such as `<button id="say">Play</button>`:

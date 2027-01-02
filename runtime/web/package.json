@@ -1,6 +1,6 @@
 {
   "name": "tomorin",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Offline Mandarin and English speech and score-driven singing in the browser",
   "license": "SEE LICENSE IN LICENSE",

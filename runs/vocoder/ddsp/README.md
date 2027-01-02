@@ -43,3 +43,11 @@ PYTHONPATH=training .venv/bin/python experiments/ddsp_listen.py serve \
 
 Open http://127.0.0.1:8138/ and choose a sentence and preset. Use the two paths from another
 DDSP row to switch variants. The phone classifier, training recordings and GPU are not needed.
+
+## Spoken diction control (2027-01-02)
+
+The singing listener reported blurred words. To separate singing from rendering, we ran `runtime/examples/stages.rs` at speed 1 with the same six spoken lines in Classic and DDSP: three Mandarin (two from the singing comparison and one sibilant contrast) and three English (stops, rhotics and sibilants). The phone sequences, mel bytes and pitch bytes matched for every pair; so did sample counts. This isolates the renderers, not the full apps: the example bypasses Classic's extra breath and final gain. Paired listening files were RMS matched with peak headroom and randomized. No spoken preference has been collected yet.
+
+For each line, group 10 ms waveform windows centered on frame times by predicted pitch (zero versus positive). Drop the first and last two frames and frames whose neighbors change voicing. The unvoiced/voiced RMS ratio differed by at most 0.4 dB between renderers at one decimal precision. This includes silence; it cannot measure articulation, spectral detail or timing of individual consonants. There is no evidence here for raising all noise gain. Listen for specific confusions before changing either model.
+
+Architecture only: Mili-TTS 0.3.7 and chibi-tts (3434ee5) both describe separate duration and frame-level pitch, voicing and energy prediction followed by source-filter synthesis. Our acoustic model supplies mel and pitch to DDSP. Neither reference checkout contained the voice weights for this comparison; chibi-tts targets Japanese. No cross-model listening result is implied.

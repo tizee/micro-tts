@@ -25,10 +25,10 @@ Like speech, this stops previous playback. No streaming writes. For raw 24 kHz m
 
 ## Install
 
-Copy `tomorin-0.6.0.tgz` into your project, so that the install also works on other machines:
+Copy `tomorin-0.6.1.tgz` into your project, so that the install also works on other machines:
 
 ```sh
-npm install ./vendor/tomorin-0.6.0.tgz
+npm install ./vendor/tomorin-0.6.1.tgz
 ```
 
 Do not link the source folder: the Vite development server refuses files outside the project (HTTP 403).

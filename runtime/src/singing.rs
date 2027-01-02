@@ -36,7 +36,7 @@ impl Voice {
         if vowels.len() != notes.len() {
             return Err(Error::Score("expected one note per Mandarin syllable or English vowel"));
         }
-        let frames = self.acoustic.run(&phones, 1.0);
+        let frames = self.acoustic.for_song(&phones, &vowels, notes);
         let mut offsets = vec![0];
         for (i, len) in frames.lengths.iter().enumerate() {
             offsets.push(offsets[i] + len);

@@ -97,6 +97,16 @@ impl Acoustic {
     /// Optional bilingual timing, before frame expansion so pitch and marks follow the new lengths.
     #[inline(never)]
     pub fn run_with_switches(&self, phones: &[Phone], speed: f32, smooth: bool) -> Frames {
+        self.decode(phones, speed, smooth, &[], &[])
+    }
+
+    /// Keep speech timing, but let voiced vowels follow the register of the song.
+    #[inline(never)]
+    pub fn for_song(&self, phones: &[Phone], vowels: &[usize], notes: &[crate::Note]) -> Frames {
+        self.decode(phones, 1.0, false, vowels, notes)
+    }
+
+    fn decode(&self, phones: &[Phone], speed: f32, smooth: bool, vowels: &[usize], notes: &[crate::Note]) -> Frames {
         let (codes, mut counts) = self.encode(phones, speed);
         if smooth {
             // Median residuals in 10 ms frames from aligned mixed speech. Never cross a pause.
@@ -114,7 +124,19 @@ impl Acoustic {
         self.melody.iter().for_each(|b| b.apply(&mut x));
         let mut tune = vec![0.0; 2 * frames];
         self.tune.apply(x.as_flattened(), WIDTH, &mut tune);
-        let hz: Vec<f32> = tune.as_chunks().0.iter().map(|[pitch, voice]| if *voice > 0.0 { 300.0 * exp(pitch / 4.0) } else { 0.0 }).collect();
+        let mut hz: Vec<f32> = tune.as_chunks().0.iter().map(|[pitch, voice]| if *voice > 0.0 { 300.0 * exp(pitch / 4.0) } else { 0.0 }).collect();
+        let mut phone = 0;
+        let mut at = 0;
+        for (&vowel, note) in vowels.iter().zip(notes) {
+            at += counts[phone..vowel].iter().sum::<usize>();
+            phone = vowel;
+            let target = note.hz().clamp(185., 400.);
+            for f in &mut hz[at..at + counts[vowel]] {
+                if *f > 0. {
+                    *f = (*f * target).sqrt();
+                }
+            }
+        }
         // The spectrum follows a known pitch, or its harmonics blur and sound breathy.
         let comb: Vec<[f32; COMB + 2]> = hz.iter().map(|hz| self.harmonics(*hz)).collect();
         let mut part = vec![0.0; WIDTH * BATCH];

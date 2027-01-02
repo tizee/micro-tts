@@ -2,7 +2,7 @@
 
 **Do you want to add the voice to another app?** Then you need none of the rules below, and no change in this repository:
 
-- Web page: follow [runtime/web/README.md](runtime/web/README.md). Install the local `tomorin-0.5.1.tgz`; the same guide ships in the package.
+- Web page: follow [runtime/web/README.md](runtime/web/README.md). Install the local `tomorin-0.6.1.tgz`; the same guide ships in the package.
   Load `Voice` once on the client. Start `voice.speak(text, { preset: 'calm' })` in a user gesture and handle `speech.done`.
   For streams, use `voice.speak(undefined, options)`, then `write()` and `end()`. Call `voice.close()` on teardown.
 - Any other program: run `tomorin read` and see [Command line](README.md#command-line). Write UTF-8 text to
@@ -64,7 +64,7 @@ rebuild them and the web package after a change to a model or to the dictionary.
 
 ## Web package
 
-- Web 0.5 embeds only `voice/{lexicon,text}.bin` and `runs/vocoder/ddsp/filter.bin` (575,514 bytes together).
+- Web 0.6 embeds only `voice/{lexicon,text}.bin` and `runs/vocoder/ddsp/filter.bin` (575,514 bytes together).
   Keep this approved pairing unless the listener approves a replacement. The CLI still uses `voice/vocoder.bin`.
 - From `runtime/web`: `npm ci && npm run build && npm test && npm pack`. Install the tarball in a separate app for browser tests.
   Keep package and lock versions, both root READMEs, package README, TypeScript declarations and demo in sync.

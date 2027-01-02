@@ -135,3 +135,21 @@ test('invalid scores fail without poisoning the next song', () => {
   }
   assert.equal(voice.sing({ ...song, bpm: 120 }).length, 12000)
 })
+
+test('sustained vowels avoid large internal swells and level gaps', () => {
+  const samples = voice.sing({ lyrics: '微风吹过山谷', notes: '1 3 5 4 2 1-', bpm: 96 })
+  const level = (a, b) => {
+    const window = samples.subarray(a * 240, b * 240)
+    return 10 * Math.log10(window.reduce((sum, x) => sum + x * x, 0) / window.length)
+  }
+  const ends = [0, 63, 125, 188, 250, 313, 438]
+  const levels = []
+  for (let i = 1; i < ends.length; i++) {
+    const begin = ends[i - 1] + 14, end = ends[i] - 14
+    const windows = []
+    for (let t = begin; t + 4 <= end; t++) windows.push(level(t, t + 4))
+    assert.ok(Math.max(...windows) - Math.min(...windows) < 7, `unstable note ${i}`)
+    levels.push(level(begin, end))
+  }
+  assert.ok(Math.max(...levels) - Math.min(...levels) < 8)
+})
