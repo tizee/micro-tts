@@ -23,6 +23,8 @@
 
 ### 网页版 0.6.1 · 唱歌（实验）
 
+Tomorin 根据歌词和乐谱合成歌声，不对真人演唱录音做变声。试听时，普通朗读的咬字清楚，唱歌时则较难听清。试听者认为，Tomorin 的歌声不如基于真人演唱录音的变声翻唱自然。
+
 在点击事件中调用 `await voice.sing({ lyrics: '微风吹过山谷', notes: '1 3 5 4 2 1-', bpm: 96 }).done`。
 每个中文音节或英文元音对应一个音符。[乐谱接口](runtime/web/README.md#singing)复用[现有 DDSP 权重](runtime/SINGING.md)。下面的朗读成绩来自旧版。
 

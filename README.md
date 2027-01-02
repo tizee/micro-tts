@@ -25,6 +25,8 @@ Raw data: [results.csv](runs/bench/results.csv). [AGENTS.md](AGENTS.md#measure-a
 
 ### Web 0.6.1 · Singing (experimental)
 
+Tomorin sings from lyrics and a score. It does not convert a recorded vocal performance. In listening tests, the words were clear in speech but harder to distinguish in song. The listener found the singing less natural than covers made by applying a dedicated singing voice conversion model to a human vocal recording.
+
 In a click handler, call `await voice.sing({ lyrics: '微风吹过山谷', notes: '1 3 5 4 2 1-', bpm: 96 }).done`.
 One note per Mandarin syllable or English vowel. The [score API](runtime/web/README.md#singing) uses the [existing DDSP weights](runtime/SINGING.md). The speech scores below are from earlier releases.
 

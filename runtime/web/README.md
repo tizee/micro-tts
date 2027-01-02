@@ -5,6 +5,8 @@ This file is all that a person or a coding agent needs to add the voice to an ap
 
 ## Singing
 
+Tomorin sings from lyrics and a score. It does not convert a recorded vocal performance. In listening tests, the words were clear in speech but harder to distinguish in song. The listener found the singing less natural than covers made by applying a dedicated singing voice conversion model to a human vocal recording.
+
 After loading, start a complete phrase in a click handler:
 
 ```js
